@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-11-30T17:05:39.935987+08:00",
+  "fetched_at": "2026-11-30T17:34:34.524408+08:00",
   "timezone": "Asia/Taipei",
   "session": {
-    "now": "2026-11-30T17:05:39.935987+08:00",
+    "now": "2026-11-30T17:34:34.524408+08:00",
     "timezone": "Asia/Taipei",
     "is_trading_day": true,
     "in_session": false,
@@ -29,12 +29,12 @@
   },
   "summary": {
     "total": 372,
-    "valid": 323,
+    "valid": 0,
     "anomaly": 1,
-    "stale": 44,
+    "stale": 367,
     "missing_or_invalid": 4,
     "premium_alert_candidates": 0,
-    "discount_alert_candidates": 1
+    "discount_alert_candidates": 0
   },
   "notifications_sent": [],
   "locks_cleared": [],
@@ -58,9 +58,11 @@
       "calculated_premium_discount_pct": 0.256,
       "cross_check_diff_pp": 0.004,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -82,9 +84,11 @@
       "calculated_premium_discount_pct": -0.3463,
       "cross_check_diff_pp": 0.0363,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -106,9 +110,11 @@
       "calculated_premium_discount_pct": 1.4371,
       "cross_check_diff_pp": 0.0029,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -130,9 +136,11 @@
       "calculated_premium_discount_pct": -0.2398,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T16:59:53+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -154,9 +162,11 @@
       "calculated_premium_discount_pct": -0.1227,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T16:59:39+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -178,9 +188,11 @@
       "calculated_premium_discount_pct": -0.2933,
       "cross_check_diff_pp": 0.0033,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -228,9 +240,11 @@
       "calculated_premium_discount_pct": 0.3916,
       "cross_check_diff_pp": 0.0016,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -252,9 +266,11 @@
       "calculated_premium_discount_pct": -0.2541,
       "cross_check_diff_pp": 0.0041,
       "data_time_iso": "2026-11-30T17:00:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -276,9 +292,11 @@
       "calculated_premium_discount_pct": 0.2937,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -326,9 +344,11 @@
       "calculated_premium_discount_pct": 0.2364,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T16:59:53+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -376,9 +396,11 @@
       "calculated_premium_discount_pct": -0.1037,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -426,9 +448,11 @@
       "calculated_premium_discount_pct": 0.3676,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -450,9 +474,11 @@
       "calculated_premium_discount_pct": 0.2215,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -466,17 +492,19 @@
       "official_premium_discount_pct": 0.0,
       "prev_nav": 10.23,
       "data_date": "20261130",
-      "data_time": "17:05:32",
+      "data_time": "17:09:51",
       "category": "1",
       "issuer_ref_url": "https://www.schroders.com/zh-tw/tw/individual/fund-centre/etf/?language=zh-tw&location=tw&channel=etf&clientId=schdr&clientVersion=v1&r=%2Ffund%2Fsearch%2Ffilter%2F&tabIndex=2&pageIndex=0&searchText=",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.0,
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
-      "data_time_iso": "2026-11-30T17:05:32+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:51+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -490,17 +518,19 @@
       "official_premium_discount_pct": -1.24,
       "prev_nav": 9.73,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "2",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -1.2393,
       "calculated_premium_discount_pct": -1.2393,
       "cross_check_diff_pp": 0.0007,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -628,9 +658,11 @@
       "calculated_premium_discount_pct": -0.8323,
       "cross_check_diff_pp": 0.0023,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -730,9 +762,11 @@
       "calculated_premium_discount_pct": -0.6169,
       "cross_check_diff_pp": 0.0031,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -754,9 +788,11 @@
       "calculated_premium_discount_pct": -1.746,
       "cross_check_diff_pp": 0.004,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -856,9 +892,11 @@
       "calculated_premium_discount_pct": -0.8765,
       "cross_check_diff_pp": 0.0035,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -880,9 +918,11 @@
       "calculated_premium_discount_pct": -0.8565,
       "cross_check_diff_pp": 0.0035,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -904,9 +944,11 @@
       "calculated_premium_discount_pct": -1.0201,
       "cross_check_diff_pp": 0.0001,
       "data_time_iso": "2026-11-30T16:59:51+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -928,9 +970,11 @@
       "calculated_premium_discount_pct": -0.6082,
       "cross_check_diff_pp": 0.0018,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -952,9 +996,11 @@
       "calculated_premium_discount_pct": 1.2392,
       "cross_check_diff_pp": 0.0008,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1028,9 +1074,11 @@
       "calculated_premium_discount_pct": -0.0737,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1052,9 +1100,11 @@
       "calculated_premium_discount_pct": -1.173,
       "cross_check_diff_pp": 0.003,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1076,9 +1126,11 @@
       "calculated_premium_discount_pct": 0.2406,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1100,9 +1152,11 @@
       "calculated_premium_discount_pct": -1.0728,
       "cross_check_diff_pp": 0.0028,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1124,9 +1178,11 @@
       "calculated_premium_discount_pct": -0.2525,
       "cross_check_diff_pp": 0.0025,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1148,9 +1204,11 @@
       "calculated_premium_discount_pct": -0.4103,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1172,9 +1230,11 @@
       "calculated_premium_discount_pct": -0.2721,
       "cross_check_diff_pp": 0.0021,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1196,9 +1256,11 @@
       "calculated_premium_discount_pct": -1.0957,
       "cross_check_diff_pp": 0.0043,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1220,9 +1282,11 @@
       "calculated_premium_discount_pct": 0.0724,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1244,9 +1308,11 @@
       "calculated_premium_discount_pct": -0.5249,
       "cross_check_diff_pp": 0.0049,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1268,9 +1334,11 @@
       "calculated_premium_discount_pct": 0.7385,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1292,9 +1360,11 @@
       "calculated_premium_discount_pct": -0.8883,
       "cross_check_diff_pp": 0.0017,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1316,55 +1386,13 @@
       "calculated_premium_discount_pct": -6.2893,
       "cross_check_diff_pp": 0.0007,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
-      "alert_direction": "discount",
-      "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant",
-      "convergence": {
-        "code": "00643K",
-        "history_source": "twse_eod",
-        "history_points": 103,
-        "wantgoo_error": "WantGoo discount-premium-data HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
-        "wantgoo_page": "https://www.wantgoo.com/stock/etf/00643k/discount-premium",
-        "stats": {
-          "sample_size": 2,
-          "abs_threshold": 3.0,
-          "direction": "discount",
-          "converge_rate": 1.0,
-          "strong_converge_rate": 1.0,
-          "worsen_rate": 0.0,
-          "avg_next_pct": -0.151,
-          "avg_abs_next_pct": 0.151,
-          "avg_abs_change_toward_zero": 3.1775,
-          "label": "歷史上較容易收斂",
-          "events_tail": [
-            {
-              "date": "2026-08-05",
-              "next_date": "2026-08-06",
-              "pct": -3.2828,
-              "next_pct": 0.0,
-              "change_pp": 3.2828,
-              "moved_toward_zero": true,
-              "strong_converge": true,
-              "worsened": false
-            },
-            {
-              "date": "2026-11-04",
-              "next_date": "2026-11-05",
-              "pct": -3.3742,
-              "next_pct": -0.3021,
-              "change_pp": 3.0721,
-              "moved_toward_zero": true,
-              "strong_converge": true,
-              "worsened": false
-            }
-          ]
-        },
-        "disclaimer": "隔日收斂統計僅供參考，非投資建議；不保證未來表現。即時告警仍以 TWSE 為準；歷史優先玩股網，失敗時用本系統累積之 TWSE 日結。"
-      },
-      "convergence_brief": "隔日收斂參考：歷史上較容易收斂｜收斂率 100%（n=2，來源 twse_eod）",
-      "wantgoo_page": "https://www.wantgoo.com/stock/etf/00643k/discount-premium"
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
+      "alert_direction": null,
+      "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
     {
       "code": "00645",
@@ -1384,9 +1412,11 @@
       "calculated_premium_discount_pct": 0.0726,
       "cross_check_diff_pp": 0.0026,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1408,9 +1438,11 @@
       "calculated_premium_discount_pct": 0.8192,
       "cross_check_diff_pp": 0.0008,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1432,9 +1464,11 @@
       "calculated_premium_discount_pct": 0.3685,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1456,9 +1490,11 @@
       "calculated_premium_discount_pct": -0.2421,
       "cross_check_diff_pp": 0.0021,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1480,9 +1516,11 @@
       "calculated_premium_discount_pct": -0.0711,
       "cross_check_diff_pp": 0.0011,
       "data_time_iso": "2026-11-30T16:59:51+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1504,9 +1542,11 @@
       "calculated_premium_discount_pct": -0.8696,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T16:59:51+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1516,21 +1556,23 @@
       "units": 52035000.0,
       "unit_change": 0.0,
       "market_price": 37.43,
-      "estimated_nav": 38.04,
-      "official_premium_discount_pct": -1.6,
+      "estimated_nav": 38.05,
+      "official_premium_discount_pct": -1.63,
       "prev_nav": 37.44,
       "data_date": "20261130",
       "data_time": "17:05:00",
       "category": "2",
       "issuer_ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx",
       "user_delay_ms": 15000.0,
-      "premium_discount_pct": -1.6036,
-      "calculated_premium_discount_pct": -1.6036,
-      "cross_check_diff_pp": 0.0036,
+      "premium_discount_pct": -1.6294,
+      "calculated_premium_discount_pct": -1.6294,
+      "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1552,9 +1594,11 @@
       "calculated_premium_discount_pct": -1.1289,
       "cross_check_diff_pp": 0.0011,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1576,9 +1620,11 @@
       "calculated_premium_discount_pct": 0.9449,
       "cross_check_diff_pp": 0.0049,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1600,9 +1646,11 @@
       "calculated_premium_discount_pct": -0.0353,
       "cross_check_diff_pp": 0.0047,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1624,9 +1672,11 @@
       "calculated_premium_discount_pct": -0.9231,
       "cross_check_diff_pp": 0.0031,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1648,9 +1698,11 @@
       "calculated_premium_discount_pct": -0.2096,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1672,9 +1724,11 @@
       "calculated_premium_discount_pct": -0.5064,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1696,9 +1750,11 @@
       "calculated_premium_discount_pct": -0.4014,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1720,9 +1776,11 @@
       "calculated_premium_discount_pct": -0.5638,
       "cross_check_diff_pp": 0.0038,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1744,9 +1802,11 @@
       "calculated_premium_discount_pct": 1.1973,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1768,9 +1828,11 @@
       "calculated_premium_discount_pct": -0.463,
       "cross_check_diff_pp": 0.003,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1792,9 +1854,11 @@
       "calculated_premium_discount_pct": 0.5814,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1816,9 +1880,11 @@
       "calculated_premium_discount_pct": -0.5057,
       "cross_check_diff_pp": 0.0043,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1840,9 +1906,11 @@
       "calculated_premium_discount_pct": -0.3024,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1864,9 +1932,11 @@
       "calculated_premium_discount_pct": 0.4585,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1888,9 +1958,11 @@
       "calculated_premium_discount_pct": 0.0539,
       "cross_check_diff_pp": 0.0039,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1912,9 +1984,11 @@
       "calculated_premium_discount_pct": -0.361,
       "cross_check_diff_pp": 0.001,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1924,21 +1998,23 @@
       "units": 92645000.0,
       "unit_change": 0.0,
       "market_price": 160.6,
-      "estimated_nav": 160.61,
-      "official_premium_discount_pct": -0.01,
+      "estimated_nav": 160.45,
+      "official_premium_discount_pct": 0.09,
       "prev_nav": 157.14,
       "data_date": "20261130",
       "data_time": "17:05:00",
       "category": "3",
       "issuer_ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx",
       "user_delay_ms": 15000.0,
-      "premium_discount_pct": -0.0062,
-      "calculated_premium_discount_pct": -0.0062,
-      "cross_check_diff_pp": 0.0038,
+      "premium_discount_pct": 0.0935,
+      "calculated_premium_discount_pct": 0.0935,
+      "cross_check_diff_pp": 0.0035,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1960,9 +2036,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -1984,9 +2062,11 @@
       "calculated_premium_discount_pct": -0.625,
       "cross_check_diff_pp": 0.005,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2008,9 +2088,11 @@
       "calculated_premium_discount_pct": -0.3286,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2032,9 +2114,11 @@
       "calculated_premium_discount_pct": -0.9234,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2056,9 +2140,11 @@
       "calculated_premium_discount_pct": 0.5111,
       "cross_check_diff_pp": 0.0011,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2080,9 +2166,11 @@
       "calculated_premium_discount_pct": 0.9564,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2104,9 +2192,11 @@
       "calculated_premium_discount_pct": -0.5018,
       "cross_check_diff_pp": 0.0018,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2128,9 +2218,11 @@
       "calculated_premium_discount_pct": -1.1086,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2152,9 +2244,11 @@
       "calculated_premium_discount_pct": 0.2555,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2176,9 +2270,11 @@
       "calculated_premium_discount_pct": -0.9686,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2200,9 +2296,11 @@
       "calculated_premium_discount_pct": -0.5046,
       "cross_check_diff_pp": 0.0046,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2224,9 +2322,11 @@
       "calculated_premium_discount_pct": -0.2755,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2300,9 +2400,11 @@
       "calculated_premium_discount_pct": -0.4585,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2324,9 +2426,11 @@
       "calculated_premium_discount_pct": -0.2592,
       "cross_check_diff_pp": 0.0008,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2348,9 +2452,11 @@
       "calculated_premium_discount_pct": -0.9948,
       "cross_check_diff_pp": 0.0048,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2372,9 +2478,11 @@
       "calculated_premium_discount_pct": -0.0914,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2396,9 +2504,11 @@
       "calculated_premium_discount_pct": -0.2766,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T16:59:48+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2420,9 +2530,11 @@
       "calculated_premium_discount_pct": -0.486,
       "cross_check_diff_pp": 0.004,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2444,9 +2556,11 @@
       "calculated_premium_discount_pct": -0.2601,
       "cross_check_diff_pp": 0.0099,
       "data_time_iso": "2026-11-30T17:01:15+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2468,9 +2582,11 @@
       "calculated_premium_discount_pct": 0.063,
       "cross_check_diff_pp": 0.003,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2492,9 +2608,11 @@
       "calculated_premium_discount_pct": -0.0383,
       "cross_check_diff_pp": 0.0017,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2504,21 +2622,23 @@
       "units": 598681000.0,
       "unit_change": -3000000.0,
       "market_price": 28.69,
-      "estimated_nav": 28.7896,
-      "official_premium_discount_pct": -0.35,
+      "estimated_nav": 28.7893,
+      "official_premium_discount_pct": -0.34,
       "prev_nav": 28.761,
       "data_date": "20261130",
       "data_time": "17:05:00",
       "category": "3",
       "issuer_ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx",
       "user_delay_ms": 15000.0,
-      "premium_discount_pct": -0.346,
-      "calculated_premium_discount_pct": -0.346,
-      "cross_check_diff_pp": 0.004,
+      "premium_discount_pct": -0.3449,
+      "calculated_premium_discount_pct": -0.3449,
+      "cross_check_diff_pp": 0.0049,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2540,9 +2660,11 @@
       "calculated_premium_discount_pct": -0.0304,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2564,9 +2686,11 @@
       "calculated_premium_discount_pct": -0.3023,
       "cross_check_diff_pp": 0.0023,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2588,9 +2712,11 @@
       "calculated_premium_discount_pct": -0.2563,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2612,9 +2738,11 @@
       "calculated_premium_discount_pct": -0.6481,
       "cross_check_diff_pp": 0.0019,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2636,9 +2764,11 @@
       "calculated_premium_discount_pct": -0.3344,
       "cross_check_diff_pp": 0.0244,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2660,9 +2790,11 @@
       "calculated_premium_discount_pct": 0.1612,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2684,9 +2816,11 @@
       "calculated_premium_discount_pct": -1.0664,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2708,9 +2842,11 @@
       "calculated_premium_discount_pct": 0.4444,
       "cross_check_diff_pp": 0.0044,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2732,9 +2868,11 @@
       "calculated_premium_discount_pct": 0.0501,
       "cross_check_diff_pp": 0.0001,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2756,9 +2894,11 @@
       "calculated_premium_discount_pct": 0.1586,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T16:59:51+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2780,9 +2920,11 @@
       "calculated_premium_discount_pct": 0.0645,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T16:59:51+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2804,9 +2946,11 @@
       "calculated_premium_discount_pct": 0.289,
       "cross_check_diff_pp": 0.001,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2854,9 +2998,11 @@
       "calculated_premium_discount_pct": 0.2237,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2878,9 +3024,11 @@
       "calculated_premium_discount_pct": 1.3806,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:01:15+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2902,9 +3050,11 @@
       "calculated_premium_discount_pct": 0.3663,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2926,9 +3076,11 @@
       "calculated_premium_discount_pct": -0.0433,
       "cross_check_diff_pp": 0.0033,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2950,9 +3102,11 @@
       "calculated_premium_discount_pct": -0.1998,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2974,9 +3128,11 @@
       "calculated_premium_discount_pct": 0.1203,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -2998,9 +3154,11 @@
       "calculated_premium_discount_pct": 0.1834,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3022,9 +3180,11 @@
       "calculated_premium_discount_pct": -0.0064,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3046,9 +3206,11 @@
       "calculated_premium_discount_pct": 0.048,
       "cross_check_diff_pp": 0.002,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3070,9 +3232,11 @@
       "calculated_premium_discount_pct": 0.1535,
       "cross_check_diff_pp": 0.0035,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3094,9 +3258,11 @@
       "calculated_premium_discount_pct": 0.2657,
       "cross_check_diff_pp": 0.0043,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3118,9 +3284,11 @@
       "calculated_premium_discount_pct": -0.6837,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T17:00:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3142,9 +3310,11 @@
       "calculated_premium_discount_pct": -0.3786,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3166,9 +3336,11 @@
       "calculated_premium_discount_pct": -0.2998,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3190,9 +3362,11 @@
       "calculated_premium_discount_pct": -0.1303,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3214,9 +3388,11 @@
       "calculated_premium_discount_pct": -0.3222,
       "cross_check_diff_pp": 0.0078,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3238,9 +3414,11 @@
       "calculated_premium_discount_pct": -0.9352,
       "cross_check_diff_pp": 0.0048,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3262,9 +3440,11 @@
       "calculated_premium_discount_pct": -1.8812,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3286,9 +3466,11 @@
       "calculated_premium_discount_pct": 1.0065,
       "cross_check_diff_pp": 0.0035,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3310,9 +3492,11 @@
       "calculated_premium_discount_pct": 0.435,
       "cross_check_diff_pp": 0.005,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3334,9 +3518,11 @@
       "calculated_premium_discount_pct": -1.285,
       "cross_check_diff_pp": 0.005,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3358,9 +3544,11 @@
       "calculated_premium_discount_pct": 0.1136,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3382,9 +3570,11 @@
       "calculated_premium_discount_pct": -0.0711,
       "cross_check_diff_pp": 0.0011,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3406,9 +3596,11 @@
       "calculated_premium_discount_pct": 0.1134,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3430,9 +3622,11 @@
       "calculated_premium_discount_pct": 0.8803,
       "cross_check_diff_pp": 0.0103,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3454,9 +3648,11 @@
       "calculated_premium_discount_pct": 0.0956,
       "cross_check_diff_pp": 0.0156,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3478,9 +3674,11 @@
       "calculated_premium_discount_pct": -0.128,
       "cross_check_diff_pp": 0.002,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3502,9 +3700,11 @@
       "calculated_premium_discount_pct": -0.0474,
       "cross_check_diff_pp": 0.0026,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3526,9 +3726,11 @@
       "calculated_premium_discount_pct": 0.1368,
       "cross_check_diff_pp": 0.0032,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3550,9 +3752,11 @@
       "calculated_premium_discount_pct": 0.0044,
       "cross_check_diff_pp": 0.0044,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3574,9 +3778,11 @@
       "calculated_premium_discount_pct": 0.1534,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3598,9 +3804,11 @@
       "calculated_premium_discount_pct": 0.0542,
       "cross_check_diff_pp": 0.0042,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3622,9 +3830,11 @@
       "calculated_premium_discount_pct": 1.2995,
       "cross_check_diff_pp": 0.0005,
       "data_time_iso": "2026-11-30T16:59:53+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3646,9 +3856,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T16:59:51+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3670,9 +3882,11 @@
       "calculated_premium_discount_pct": -0.0745,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3694,9 +3908,11 @@
       "calculated_premium_discount_pct": -0.3106,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3718,9 +3934,11 @@
       "calculated_premium_discount_pct": 0.2038,
       "cross_check_diff_pp": 0.0038,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3742,9 +3960,11 @@
       "calculated_premium_discount_pct": -0.0324,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3766,9 +3986,11 @@
       "calculated_premium_discount_pct": 0.4142,
       "cross_check_diff_pp": 0.0042,
       "data_time_iso": "2026-11-30T17:01:15+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3790,9 +4012,11 @@
       "calculated_premium_discount_pct": -0.107,
       "cross_check_diff_pp": 0.003,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3814,9 +4038,11 @@
       "calculated_premium_discount_pct": 0.0303,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3838,9 +4064,11 @@
       "calculated_premium_discount_pct": 1.3283,
       "cross_check_diff_pp": 0.0017,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3862,9 +4090,11 @@
       "calculated_premium_discount_pct": -1.4825,
       "cross_check_diff_pp": 0.0025,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3886,9 +4116,11 @@
       "calculated_premium_discount_pct": -0.1939,
       "cross_check_diff_pp": 0.0039,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3910,9 +4142,11 @@
       "calculated_premium_discount_pct": -0.185,
       "cross_check_diff_pp": 0.005,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3934,9 +4168,11 @@
       "calculated_premium_discount_pct": -0.7306,
       "cross_check_diff_pp": 0.0094,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3958,9 +4194,11 @@
       "calculated_premium_discount_pct": 0.0316,
       "cross_check_diff_pp": 0.0084,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -3982,9 +4220,11 @@
       "calculated_premium_discount_pct": 0.0596,
       "cross_check_diff_pp": 0.0096,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4006,9 +4246,11 @@
       "calculated_premium_discount_pct": -0.2144,
       "cross_check_diff_pp": 0.0156,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4030,9 +4272,11 @@
       "calculated_premium_discount_pct": 0.1109,
       "cross_check_diff_pp": 0.0009,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4054,9 +4298,11 @@
       "calculated_premium_discount_pct": 0.0313,
       "cross_check_diff_pp": 0.0013,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4078,9 +4324,11 @@
       "calculated_premium_discount_pct": -0.0074,
       "cross_check_diff_pp": 0.0026,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4102,9 +4350,11 @@
       "calculated_premium_discount_pct": -1.6807,
       "cross_check_diff_pp": 0.0007,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4126,9 +4376,11 @@
       "calculated_premium_discount_pct": 0.3202,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4150,9 +4402,11 @@
       "calculated_premium_discount_pct": -0.186,
       "cross_check_diff_pp": 0.004,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4174,9 +4428,11 @@
       "calculated_premium_discount_pct": -0.1619,
       "cross_check_diff_pp": 0.0019,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4198,9 +4454,11 @@
       "calculated_premium_discount_pct": -0.4012,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4222,9 +4480,11 @@
       "calculated_premium_discount_pct": 0.198,
       "cross_check_diff_pp": 0.002,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4246,9 +4506,11 @@
       "calculated_premium_discount_pct": 0.1083,
       "cross_check_diff_pp": 0.0017,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4270,9 +4532,11 @@
       "calculated_premium_discount_pct": 0.0273,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4294,9 +4558,11 @@
       "calculated_premium_discount_pct": -0.4337,
       "cross_check_diff_pp": 0.0037,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4318,9 +4584,11 @@
       "calculated_premium_discount_pct": 0.1906,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4342,9 +4610,11 @@
       "calculated_premium_discount_pct": 2.4339,
       "cross_check_diff_pp": 0.0039,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4366,9 +4636,11 @@
       "calculated_premium_discount_pct": -0.4127,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T17:00:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4416,9 +4688,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4440,9 +4714,11 @@
       "calculated_premium_discount_pct": 0.1085,
       "cross_check_diff_pp": 0.0185,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4464,9 +4740,11 @@
       "calculated_premium_discount_pct": -0.5435,
       "cross_check_diff_pp": 0.0135,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4488,9 +4766,11 @@
       "calculated_premium_discount_pct": -0.5188,
       "cross_check_diff_pp": 0.0112,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4512,9 +4792,11 @@
       "calculated_premium_discount_pct": 0.0562,
       "cross_check_diff_pp": 0.0038,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4536,9 +4818,11 @@
       "calculated_premium_discount_pct": -0.178,
       "cross_check_diff_pp": 0.002,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4560,9 +4844,11 @@
       "calculated_premium_discount_pct": -0.1125,
       "cross_check_diff_pp": 0.0025,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4584,9 +4870,11 @@
       "calculated_premium_discount_pct": -0.0003,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4634,9 +4922,11 @@
       "calculated_premium_discount_pct": 1.2658,
       "cross_check_diff_pp": 0.0058,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4658,9 +4948,11 @@
       "calculated_premium_discount_pct": 0.3114,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4682,9 +4974,11 @@
       "calculated_premium_discount_pct": -0.2204,
       "cross_check_diff_pp": 0.0396,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4784,9 +5078,11 @@
       "calculated_premium_discount_pct": 0.0404,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4808,9 +5104,11 @@
       "calculated_premium_discount_pct": -0.0676,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4832,9 +5130,11 @@
       "calculated_premium_discount_pct": -0.8027,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4856,9 +5156,11 @@
       "calculated_premium_discount_pct": -0.0501,
       "cross_check_diff_pp": 0.0001,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4880,9 +5182,11 @@
       "calculated_premium_discount_pct": -0.0576,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4904,9 +5208,11 @@
       "calculated_premium_discount_pct": 0.2526,
       "cross_check_diff_pp": 0.0026,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4928,9 +5234,11 @@
       "calculated_premium_discount_pct": -0.0613,
       "cross_check_diff_pp": 0.0013,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4952,9 +5260,11 @@
       "calculated_premium_discount_pct": -0.5755,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -4976,9 +5286,11 @@
       "calculated_premium_discount_pct": -0.442,
       "cross_check_diff_pp": 0.002,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5000,9 +5312,11 @@
       "calculated_premium_discount_pct": 1.6155,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5024,9 +5338,11 @@
       "calculated_premium_discount_pct": -1.1202,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5048,9 +5364,11 @@
       "calculated_premium_discount_pct": -1.6835,
       "cross_check_diff_pp": 0.0035,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5072,9 +5390,11 @@
       "calculated_premium_discount_pct": -0.3673,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5096,9 +5416,11 @@
       "calculated_premium_discount_pct": 0.2098,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5120,9 +5442,11 @@
       "calculated_premium_discount_pct": -0.3268,
       "cross_check_diff_pp": 0.0032,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5144,9 +5468,11 @@
       "calculated_premium_discount_pct": 0.0834,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5168,9 +5494,11 @@
       "calculated_premium_discount_pct": -0.7501,
       "cross_check_diff_pp": 0.0001,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5270,9 +5598,11 @@
       "calculated_premium_discount_pct": -0.3209,
       "cross_check_diff_pp": 0.0009,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5320,9 +5650,11 @@
       "calculated_premium_discount_pct": -0.0342,
       "cross_check_diff_pp": 0.0042,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5344,9 +5676,11 @@
       "calculated_premium_discount_pct": 0.624,
       "cross_check_diff_pp": 0.004,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5394,9 +5728,11 @@
       "calculated_premium_discount_pct": 0.584,
       "cross_check_diff_pp": 0.004,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5444,9 +5780,11 @@
       "calculated_premium_discount_pct": 0.5755,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5468,9 +5806,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5492,9 +5832,11 @@
       "calculated_premium_discount_pct": -0.5894,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5516,9 +5858,11 @@
       "calculated_premium_discount_pct": -0.6414,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5566,9 +5910,11 @@
       "calculated_premium_discount_pct": -1.0204,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5590,9 +5936,11 @@
       "calculated_premium_discount_pct": 0.8343,
       "cross_check_diff_pp": 0.0043,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5614,9 +5962,11 @@
       "calculated_premium_discount_pct": 0.0604,
       "cross_check_diff_pp": 0.0096,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5638,9 +5988,11 @@
       "calculated_premium_discount_pct": -0.3586,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5688,9 +6040,11 @@
       "calculated_premium_discount_pct": 0.2,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5712,9 +6066,11 @@
       "calculated_premium_discount_pct": 2.0246,
       "cross_check_diff_pp": 0.0046,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5736,9 +6092,11 @@
       "calculated_premium_discount_pct": -0.3906,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:00:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5760,9 +6118,11 @@
       "calculated_premium_discount_pct": 1.9971,
       "cross_check_diff_pp": 0.0029,
       "data_time_iso": "2026-11-30T16:59:47+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5810,9 +6170,11 @@
       "calculated_premium_discount_pct": 0.0256,
       "cross_check_diff_pp": 0.0044,
       "data_time_iso": "2026-11-30T16:59:48+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5834,9 +6196,11 @@
       "calculated_premium_discount_pct": -0.6718,
       "cross_check_diff_pp": 0.0018,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5858,9 +6222,11 @@
       "calculated_premium_discount_pct": 0.6494,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5882,9 +6248,11 @@
       "calculated_premium_discount_pct": 0.4312,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5906,9 +6274,11 @@
       "calculated_premium_discount_pct": -0.3255,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T16:59:59+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5956,9 +6326,11 @@
       "calculated_premium_discount_pct": 0.5571,
       "cross_check_diff_pp": 0.0029,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -5980,9 +6352,11 @@
       "calculated_premium_discount_pct": -0.5728,
       "cross_check_diff_pp": 0.0028,
       "data_time_iso": "2026-11-30T16:59:48+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6004,9 +6378,11 @@
       "calculated_premium_discount_pct": -0.5103,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6054,9 +6430,11 @@
       "calculated_premium_discount_pct": 0.5786,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6078,9 +6456,11 @@
       "calculated_premium_discount_pct": 0.9112,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6154,9 +6534,11 @@
       "calculated_premium_discount_pct": -0.1278,
       "cross_check_diff_pp": 0.0022,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6204,9 +6586,11 @@
       "calculated_premium_discount_pct": -0.4478,
       "cross_check_diff_pp": 0.0022,
       "data_time_iso": "2026-11-30T16:59:47+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6228,9 +6612,11 @@
       "calculated_premium_discount_pct": -0.3268,
       "cross_check_diff_pp": 0.0032,
       "data_time_iso": "2026-11-30T16:59:48+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6252,9 +6638,11 @@
       "calculated_premium_discount_pct": 0.2812,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6294,17 +6682,19 @@
       "official_premium_discount_pct": -0.29,
       "prev_nav": 44.88,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "1",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.2932,
       "calculated_premium_discount_pct": -0.2932,
       "cross_check_diff_pp": 0.0032,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6326,9 +6716,11 @@
       "calculated_premium_discount_pct": -0.6967,
       "cross_check_diff_pp": 0.0133,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6350,9 +6742,11 @@
       "calculated_premium_discount_pct": 0.059,
       "cross_check_diff_pp": 0.001,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6374,9 +6768,11 @@
       "calculated_premium_discount_pct": -0.2906,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6398,9 +6794,11 @@
       "calculated_premium_discount_pct": 0.1354,
       "cross_check_diff_pp": 0.0046,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6448,9 +6846,11 @@
       "calculated_premium_discount_pct": 0.6596,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6472,9 +6872,11 @@
       "calculated_premium_discount_pct": -0.0716,
       "cross_check_diff_pp": 0.0316,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6496,9 +6898,11 @@
       "calculated_premium_discount_pct": 0.1133,
       "cross_check_diff_pp": 0.0033,
       "data_time_iso": "2026-11-30T16:59:48+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6512,17 +6916,19 @@
       "official_premium_discount_pct": -0.47,
       "prev_nav": 18.67,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "1",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.4744,
       "calculated_premium_discount_pct": -0.4744,
       "cross_check_diff_pp": 0.0044,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6544,9 +6950,11 @@
       "calculated_premium_discount_pct": 0.0688,
       "cross_check_diff_pp": 0.0312,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6594,9 +7002,11 @@
       "calculated_premium_discount_pct": 0.885,
       "cross_check_diff_pp": 0.005,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6618,9 +7028,11 @@
       "calculated_premium_discount_pct": -0.2998,
       "cross_check_diff_pp": 0.0002,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6642,9 +7054,11 @@
       "calculated_premium_discount_pct": -0.0512,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6666,9 +7080,11 @@
       "calculated_premium_discount_pct": -0.072,
       "cross_check_diff_pp": 0.032,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6690,9 +7106,11 @@
       "calculated_premium_discount_pct": -0.8145,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6714,9 +7132,11 @@
       "calculated_premium_discount_pct": -0.1412,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6738,9 +7158,11 @@
       "calculated_premium_discount_pct": 0.2194,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6762,9 +7184,11 @@
       "calculated_premium_discount_pct": -0.6466,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6786,9 +7210,11 @@
       "calculated_premium_discount_pct": 0.4348,
       "cross_check_diff_pp": 0.0048,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6810,9 +7236,11 @@
       "calculated_premium_discount_pct": 0.5904,
       "cross_check_diff_pp": 0.0004,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6834,9 +7262,11 @@
       "calculated_premium_discount_pct": -0.1535,
       "cross_check_diff_pp": 0.0165,
       "data_time_iso": "2026-11-30T16:59:47+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6884,9 +7314,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.05,
       "data_time_iso": "2026-11-30T16:59:59+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6900,17 +7332,19 @@
       "official_premium_discount_pct": 0.33,
       "prev_nav": 20.95,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "4",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.3325,
       "calculated_premium_discount_pct": 0.3325,
       "cross_check_diff_pp": 0.0025,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6932,9 +7366,11 @@
       "calculated_premium_discount_pct": -0.9039,
       "cross_check_diff_pp": 0.0039,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6956,9 +7392,11 @@
       "calculated_premium_discount_pct": -0.9129,
       "cross_check_diff_pp": 0.0071,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -6980,9 +7418,11 @@
       "calculated_premium_discount_pct": 0.3234,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7004,9 +7444,11 @@
       "calculated_premium_discount_pct": 0.1533,
       "cross_check_diff_pp": 0.0033,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7028,9 +7470,11 @@
       "calculated_premium_discount_pct": -0.3545,
       "cross_check_diff_pp": 0.0045,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7052,9 +7496,11 @@
       "calculated_premium_discount_pct": -0.0736,
       "cross_check_diff_pp": 0.0036,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7076,9 +7522,11 @@
       "calculated_premium_discount_pct": -0.449,
       "cross_check_diff_pp": 0.001,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7100,9 +7548,11 @@
       "calculated_premium_discount_pct": -0.1505,
       "cross_check_diff_pp": 0.0005,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7124,9 +7574,11 @@
       "calculated_premium_discount_pct": -0.8914,
       "cross_check_diff_pp": 0.0014,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7148,9 +7600,11 @@
       "calculated_premium_discount_pct": -0.2212,
       "cross_check_diff_pp": 0.0488,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7164,17 +7618,19 @@
       "official_premium_discount_pct": 1.06,
       "prev_nav": 17.01,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "3",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 1.057,
       "calculated_premium_discount_pct": 1.057,
       "cross_check_diff_pp": 0.003,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7188,17 +7644,19 @@
       "official_premium_discount_pct": -0.04,
       "prev_nav": 22.3,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "2",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.0446,
       "calculated_premium_discount_pct": -0.0446,
       "cross_check_diff_pp": 0.0046,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7220,9 +7678,11 @@
       "calculated_premium_discount_pct": 1.1447,
       "cross_check_diff_pp": 0.0047,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7244,9 +7704,11 @@
       "calculated_premium_discount_pct": 1.0806,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7268,9 +7730,11 @@
       "calculated_premium_discount_pct": -0.5376,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7292,9 +7756,11 @@
       "calculated_premium_discount_pct": -0.3266,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7316,9 +7782,11 @@
       "calculated_premium_discount_pct": -0.6958,
       "cross_check_diff_pp": 0.0042,
       "data_time_iso": "2026-11-30T17:00:05+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7340,9 +7808,11 @@
       "calculated_premium_discount_pct": 0.722,
       "cross_check_diff_pp": 0.018,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7364,9 +7834,11 @@
       "calculated_premium_discount_pct": 0.3826,
       "cross_check_diff_pp": 0.0174,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7388,9 +7860,11 @@
       "calculated_premium_discount_pct": 0.9675,
       "cross_check_diff_pp": 0.0075,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7438,9 +7912,11 @@
       "calculated_premium_discount_pct": -0.2478,
       "cross_check_diff_pp": 0.0022,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7454,17 +7930,19 @@
       "official_premium_discount_pct": -0.21,
       "prev_nav": 17.73,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "1",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.2123,
       "calculated_premium_discount_pct": -0.2123,
       "cross_check_diff_pp": 0.0023,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7486,9 +7964,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7510,9 +7990,11 @@
       "calculated_premium_discount_pct": -0.0588,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7534,9 +8016,11 @@
       "calculated_premium_discount_pct": 0.3481,
       "cross_check_diff_pp": 0.0019,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7558,9 +8042,11 @@
       "calculated_premium_discount_pct": 0.3897,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7582,9 +8068,11 @@
       "calculated_premium_discount_pct": 0.7053,
       "cross_check_diff_pp": 0.0047,
       "data_time_iso": "2026-11-30T16:59:56+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7598,17 +8086,19 @@
       "official_premium_discount_pct": 0.0,
       "prev_nav": 12.47,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "2",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.0,
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7622,17 +8112,19 @@
       "official_premium_discount_pct": 0.57,
       "prev_nav": 10.91,
       "data_date": "20261130",
-      "data_time": "17:05:30",
+      "data_time": "17:09:45",
       "category": "3",
       "issuer_ref_url": "https://www.blackrock.com/tw/ishares/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.5484,
       "calculated_premium_discount_pct": 0.5484,
       "cross_check_diff_pp": 0.0216,
-      "data_time_iso": "2026-11-30T17:05:30+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:45+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7654,9 +8146,11 @@
       "calculated_premium_discount_pct": 0.8985,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7678,9 +8172,11 @@
       "calculated_premium_discount_pct": 1.3072,
       "cross_check_diff_pp": 0.0028,
       "data_time_iso": "2026-11-30T16:59:59+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7702,9 +8198,11 @@
       "calculated_premium_discount_pct": -0.4205,
       "cross_check_diff_pp": 0.0005,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7726,9 +8224,11 @@
       "calculated_premium_discount_pct": -0.9547,
       "cross_check_diff_pp": 0.0047,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7750,9 +8250,11 @@
       "calculated_premium_discount_pct": 0.663,
       "cross_check_diff_pp": 0.003,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7774,9 +8276,11 @@
       "calculated_premium_discount_pct": 1.1468,
       "cross_check_diff_pp": 0.0032,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7798,9 +8302,11 @@
       "calculated_premium_discount_pct": -0.0434,
       "cross_check_diff_pp": 0.0034,
       "data_time_iso": "2026-11-30T16:59:56+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7822,9 +8328,11 @@
       "calculated_premium_discount_pct": -0.0157,
       "cross_check_diff_pp": 0.0043,
       "data_time_iso": "2026-11-30T17:00:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7846,9 +8354,11 @@
       "calculated_premium_discount_pct": -0.0476,
       "cross_check_diff_pp": 0.0024,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7870,9 +8380,11 @@
       "calculated_premium_discount_pct": -0.4413,
       "cross_check_diff_pp": 0.0013,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7894,9 +8406,11 @@
       "calculated_premium_discount_pct": 1.2373,
       "cross_check_diff_pp": 0.0027,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7910,17 +8424,19 @@
       "official_premium_discount_pct": 0.28,
       "prev_nav": 10.75,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "4",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.2773,
       "calculated_premium_discount_pct": 0.2773,
       "cross_check_diff_pp": 0.0027,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7942,9 +8458,11 @@
       "calculated_premium_discount_pct": -0.8653,
       "cross_check_diff_pp": 0.0047,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7966,9 +8484,11 @@
       "calculated_premium_discount_pct": 0.5848,
       "cross_check_diff_pp": 0.0048,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -7990,9 +8510,11 @@
       "calculated_premium_discount_pct": 0.2193,
       "cross_check_diff_pp": 0.0007,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8014,9 +8536,11 @@
       "calculated_premium_discount_pct": -1.6393,
       "cross_check_diff_pp": 0.0007,
       "data_time_iso": "2026-11-30T17:00:05+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8030,17 +8554,19 @@
       "official_premium_discount_pct": 0.38,
       "prev_nav": 9.75,
       "data_date": "20261130",
-      "data_time": "17:05:30",
+      "data_time": "17:09:45",
       "category": "4",
       "issuer_ref_url": "https://www.blackrock.com/tw/ishares/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.4077,
       "calculated_premium_discount_pct": 0.4077,
       "cross_check_diff_pp": 0.0277,
-      "data_time_iso": "2026-11-30T17:05:30+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:45+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8062,9 +8588,11 @@
       "calculated_premium_discount_pct": 1.7978,
       "cross_check_diff_pp": 0.0022,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8086,9 +8614,11 @@
       "calculated_premium_discount_pct": 0.4161,
       "cross_check_diff_pp": 0.0039,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8110,9 +8640,11 @@
       "calculated_premium_discount_pct": -1.7668,
       "cross_check_diff_pp": 0.0032,
       "data_time_iso": "2026-11-30T16:59:59+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8160,9 +8692,11 @@
       "calculated_premium_discount_pct": -1.1482,
       "cross_check_diff_pp": 0.0082,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8184,9 +8718,11 @@
       "calculated_premium_discount_pct": 0.0406,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8208,9 +8744,11 @@
       "calculated_premium_discount_pct": -1.8447,
       "cross_check_diff_pp": 0.0347,
       "data_time_iso": "2026-11-30T16:59:47+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8232,9 +8770,11 @@
       "calculated_premium_discount_pct": 0.9195,
       "cross_check_diff_pp": 0.0005,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8256,9 +8796,11 @@
       "calculated_premium_discount_pct": -0.2094,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T16:59:47+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8272,17 +8814,19 @@
       "official_premium_discount_pct": -1.88,
       "prev_nav": 9.92,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "2",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -1.8762,
       "calculated_premium_discount_pct": -1.8762,
       "cross_check_diff_pp": 0.0038,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8296,15 +8840,15 @@
       "official_premium_discount_pct": null,
       "prev_nav": null,
       "data_date": "20261130",
-      "data_time": "17:05:30",
+      "data_time": "17:09:45",
       "category": "4",
       "issuer_ref_url": "https://www.blackrock.com/tw/ishares/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": null,
       "calculated_premium_discount_pct": null,
       "cross_check_diff_pp": null,
-      "data_time_iso": "2026-11-30T17:05:30+08:00",
-      "is_stale": false,
+      "data_time_iso": "2026-11-30T17:09:45+08:00",
+      "is_stale": true,
       "status": "missing",
       "issues": [
         "缺市價"
@@ -8322,15 +8866,15 @@
       "official_premium_discount_pct": null,
       "prev_nav": null,
       "data_date": "20261130",
-      "data_time": "17:05:30",
+      "data_time": "17:09:45",
       "category": "4",
       "issuer_ref_url": "https://www.blackrock.com/tw/ishares/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": null,
       "calculated_premium_discount_pct": null,
       "cross_check_diff_pp": null,
-      "data_time_iso": "2026-11-30T17:05:30+08:00",
-      "is_stale": false,
+      "data_time_iso": "2026-11-30T17:09:45+08:00",
+      "is_stale": true,
       "status": "missing",
       "issues": [
         "缺市價"
@@ -8356,9 +8900,11 @@
       "calculated_premium_discount_pct": 1.4856,
       "cross_check_diff_pp": 0.0044,
       "data_time_iso": "2026-11-30T17:00:02+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8380,9 +8926,11 @@
       "calculated_premium_discount_pct": -0.0645,
       "cross_check_diff_pp": 0.0355,
       "data_time_iso": "2026-11-30T16:59:59+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8404,9 +8952,11 @@
       "calculated_premium_discount_pct": 0.1167,
       "cross_check_diff_pp": 0.0033,
       "data_time_iso": "2026-11-30T17:05:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8428,9 +8978,11 @@
       "calculated_premium_discount_pct": -0.1597,
       "cross_check_diff_pp": 0.0003,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8452,9 +9004,11 @@
       "calculated_premium_discount_pct": 0.1253,
       "cross_check_diff_pp": 0.0247,
       "data_time_iso": "2026-11-30T16:59:59+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8476,9 +9030,11 @@
       "calculated_premium_discount_pct": 0.5287,
       "cross_check_diff_pp": 0.0013,
       "data_time_iso": "2026-11-30T16:59:37+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8492,17 +9048,19 @@
       "official_premium_discount_pct": 0.11,
       "prev_nav": 16.91,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "1",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.1112,
       "calculated_premium_discount_pct": 0.1112,
       "cross_check_diff_pp": 0.0012,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8524,9 +9082,11 @@
       "calculated_premium_discount_pct": 0.0808,
       "cross_check_diff_pp": 0.0008,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8540,17 +9100,19 @@
       "official_premium_discount_pct": -0.52,
       "prev_nav": 9.92,
       "data_date": "20261130",
-      "data_time": "17:05:30",
+      "data_time": "17:09:45",
       "category": "4",
       "issuer_ref_url": "https://www.blackrock.com/tw/ishares/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.503,
       "calculated_premium_discount_pct": -0.503,
       "cross_check_diff_pp": 0.017,
-      "data_time_iso": "2026-11-30T17:05:30+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:45+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8572,7 +9134,7 @@
       "calculated_premium_discount_pct": 0.9709,
       "cross_check_diff_pp": 0.0509,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
+      "is_stale": true,
       "status": "anomaly",
       "issues": [
         "交叉驗證誤差 0.0509pp > 0.05pp"
@@ -8598,9 +9160,11 @@
       "calculated_premium_discount_pct": -0.7143,
       "cross_check_diff_pp": 0.0343,
       "data_time_iso": "2026-11-30T16:59:46+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8622,9 +9186,11 @@
       "calculated_premium_discount_pct": 0.0,
       "cross_check_diff_pp": 0.0,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8646,9 +9212,11 @@
       "calculated_premium_discount_pct": 0.3152,
       "cross_check_diff_pp": 0.0052,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8662,17 +9230,19 @@
       "official_premium_discount_pct": 0.06,
       "prev_nav": 15.62,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "2",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": 0.0643,
       "calculated_premium_discount_pct": 0.0643,
       "cross_check_diff_pp": 0.0043,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8694,9 +9264,11 @@
       "calculated_premium_discount_pct": -0.3941,
       "cross_check_diff_pp": 0.0041,
       "data_time_iso": "2026-11-30T16:59:58+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8718,9 +9290,11 @@
       "calculated_premium_discount_pct": -0.7171,
       "cross_check_diff_pp": 0.0029,
       "data_time_iso": "2026-11-30T16:59:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8742,9 +9316,11 @@
       "calculated_premium_discount_pct": 0.1608,
       "cross_check_diff_pp": 0.0108,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8766,9 +9342,11 @@
       "calculated_premium_discount_pct": 0.3313,
       "cross_check_diff_pp": 0.0287,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8790,9 +9368,11 @@
       "calculated_premium_discount_pct": -0.611,
       "cross_check_diff_pp": 0.029,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8814,9 +9394,11 @@
       "calculated_premium_discount_pct": -0.1606,
       "cross_check_diff_pp": 0.0006,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8838,9 +9420,11 @@
       "calculated_premium_discount_pct": 0.1185,
       "cross_check_diff_pp": 0.0015,
       "data_time_iso": "2026-11-30T16:59:50+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8862,9 +9446,11 @@
       "calculated_premium_discount_pct": 0.2269,
       "cross_check_diff_pp": 0.0031,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8878,17 +9464,19 @@
       "official_premium_discount_pct": -0.32,
       "prev_nav": 15.1,
       "data_date": "20261130",
-      "data_time": "17:05:30",
+      "data_time": "17:09:45",
       "category": "3",
       "issuer_ref_url": "https://www.blackrock.com/tw/ishares/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.3303,
       "calculated_premium_discount_pct": -0.3303,
       "cross_check_diff_pp": 0.0103,
-      "data_time_iso": "2026-11-30T17:05:30+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:45+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8936,9 +9524,11 @@
       "calculated_premium_discount_pct": -0.3049,
       "cross_check_diff_pp": 0.0349,
       "data_time_iso": "2026-11-30T17:01:15+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8960,9 +9550,11 @@
       "calculated_premium_discount_pct": 0.4012,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T16:59:45+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -8984,9 +9576,11 @@
       "calculated_premium_discount_pct": -0.3123,
       "cross_check_diff_pp": 0.0023,
       "data_time_iso": "2026-11-30T17:00:54+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -9034,9 +9628,11 @@
       "calculated_premium_discount_pct": 0.2988,
       "cross_check_diff_pp": 0.0012,
       "data_time_iso": "2026-11-30T16:59:48+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -9058,9 +9654,11 @@
       "calculated_premium_discount_pct": 0.4556,
       "cross_check_diff_pp": 0.0044,
       "data_time_iso": "2026-11-30T17:00:00+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -9082,9 +9680,11 @@
       "calculated_premium_discount_pct": 0.5625,
       "cross_check_diff_pp": 0.0025,
       "data_time_iso": "2026-11-30T16:59:52+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     },
@@ -9098,24 +9698,26 @@
       "official_premium_discount_pct": -0.45,
       "prev_nav": 8.43,
       "data_date": "20261130",
-      "data_time": "17:05:21",
+      "data_time": "17:09:36",
       "category": "1",
       "issuer_ref_url": "https://www.nomurafunds.com.tw/ETFWEB/inav",
       "user_delay_ms": 15000.0,
       "premium_discount_pct": -0.4515,
       "calculated_premium_discount_pct": -0.4515,
       "cross_check_diff_pp": 0.0015,
-      "data_time_iso": "2026-11-30T17:05:21+08:00",
-      "is_stale": false,
-      "status": "ok",
-      "issues": [],
+      "data_time_iso": "2026-11-30T17:09:36+08:00",
+      "is_stale": true,
+      "status": "stale",
+      "issues": [
+        "資料超過 10 分鐘"
+      ],
       "alert_direction": null,
       "source_link": "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
     }
   ],
   "convergence_notes": {
-    "wantgoo_fetches_this_run": 1,
-    "candidates": 1,
+    "wantgoo_fetches_this_run": 0,
+    "candidates": 0,
     "reference": "隔日收斂統計以玩股網歷史折溢價為優先參考；玩股網 API 失敗時改用本系統累積之 TWSE 日結。"
   },
   "disclaimer": "本系統僅為輔助監控與告警，不可視為即時交易或自動下單系統。即時折溢價以臺灣證券交易所基本市況報導為準；歷史收斂參考可使用玩股網，僅供參考、非投資建議。"

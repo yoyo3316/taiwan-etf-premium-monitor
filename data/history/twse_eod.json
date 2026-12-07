@@ -36138,8 +36138,8 @@
         {
           "date": "2026-12-07",
           "close": 52.1,
-          "nav": 52.45,
-          "premium_discount_pct": -0.6673,
+          "nav": 52.42,
+          "premium_discount_pct": -0.6105,
           "source": "twse"
         }
       ]
@@ -48421,8 +48421,8 @@
         {
           "date": "2026-12-07",
           "close": 156.6,
-          "nav": 157.61,
-          "premium_discount_pct": -0.6408,
+          "nav": 157.82,
+          "premium_discount_pct": -0.773,
           "source": "twse"
         }
       ]
@@ -65318,8 +65318,8 @@
         {
           "date": "2026-12-07",
           "close": 43.12,
-          "nav": 43.0979,
-          "premium_discount_pct": 0.0513,
+          "nav": 43.0989,
+          "premium_discount_pct": 0.049,
           "source": "twse"
         }
       ]
@@ -66087,8 +66087,8 @@
         {
           "date": "2026-12-07",
           "close": 35.42,
-          "nav": 35.3558,
-          "premium_discount_pct": 0.1816,
+          "nav": 35.3576,
+          "premium_discount_pct": 0.1765,
           "source": "twse"
         }
       ]
@@ -66856,8 +66856,8 @@
         {
           "date": "2026-12-07",
           "close": 28.58,
-          "nav": 28.5356,
-          "premium_discount_pct": 0.1556,
+          "nav": 28.5371,
+          "premium_discount_pct": 0.1503,
           "source": "twse"
         }
       ]
@@ -73777,8 +73777,8 @@
         {
           "date": "2026-12-07",
           "close": 40.11,
-          "nav": 40.29,
-          "premium_discount_pct": -0.4468,
+          "nav": 40.32,
+          "premium_discount_pct": -0.5208,
           "source": "twse"
         }
       ]
@@ -254554,8 +254554,8 @@
         {
           "date": "2026-12-07",
           "close": 15.56,
-          "nav": 15.6,
-          "premium_discount_pct": -0.2564,
+          "nav": 15.61,
+          "premium_discount_pct": -0.3203,
           "source": "twse"
         }
       ]
@@ -275549,5 +275549,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-07T17:03:31.707788+08:00"
+  "updated_at": "2026-12-07T17:34:38.782345+08:00"
 }

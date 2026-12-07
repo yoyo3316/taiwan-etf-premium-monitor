@@ -3,52 +3,52 @@
     "etf": "0050",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/0050/fundholding",
-    "fetched_at": "2026-11-30T16:53:13.594774+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:10.556542+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 59.81
+        "weight": 59.57
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 6.08
+        "weight": 6.12
       },
       {
         "code": "2317",
         "name": "鴻海",
-        "weight": 3.0
+        "weight": 2.94
       },
       {
         "code": "2308",
         "name": "台達電",
-        "weight": 2.44
+        "weight": 2.5
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 1.91
-      },
-      {
-        "code": "2891",
-        "name": "中信金",
-        "weight": 1.37
+        "weight": 2.07
       },
       {
         "code": "1303",
         "name": "南亞",
-        "weight": 1.33
-      },
-      {
-        "code": "2881",
-        "name": "富邦金",
-        "weight": 1.31
+        "weight": 1.4
       },
       {
         "code": "2383",
         "name": "台光電",
+        "weight": 1.4
+      },
+      {
+        "code": "2891",
+        "name": "中信金",
+        "weight": 1.21
+      },
+      {
+        "code": "2881",
+        "name": "富邦金",
         "weight": 1.17
       },
       {
@@ -57,84 +57,99 @@
         "weight": 1.15
       },
       {
-        "code": "2882",
-        "name": "國泰金",
-        "weight": 1.09
+        "code": "3037",
+        "name": "欣興",
+        "weight": 1.12
       },
       {
         "code": "3017",
         "name": "奇鋐",
-        "weight": 1.01
+        "weight": 0.99
       },
       {
-        "code": "3037",
-        "name": "欣興",
-        "weight": 0.96
+        "code": "2882",
+        "name": "國泰金",
+        "weight": 0.99
       },
       {
         "code": "2887",
         "name": "台新新光金",
-        "weight": 0.91
+        "weight": 0.85
       },
       {
         "code": "2345",
         "name": "智邦",
-        "weight": 0.86
-      },
-      {
-        "code": "2382",
-        "name": "廣達",
-        "weight": 0.83
+        "weight": 0.85
       },
       {
         "code": "2885",
         "name": "元大金",
-        "weight": 0.81
+        "weight": 0.79
+      },
+      {
+        "code": "2382",
+        "name": "廣達",
+        "weight": 0.77
       },
       {
         "code": "2884",
         "name": "玉山金",
-        "weight": 0.73
+        "weight": 0.69
       },
       {
         "code": "2412",
         "name": "中華電",
-        "weight": 0.71
-      },
-      {
-        "code": "2886",
-        "name": "兆豐金",
-        "weight": 0.62
-      },
-      {
-        "code": "2357",
-        "name": "華碩",
-        "weight": 0.61
+        "weight": 0.66
       },
       {
         "code": "2327",
         "name": "國巨*",
+        "weight": 0.65
+      },
+      {
+        "code": "2886",
+        "name": "兆豐金",
         "weight": 0.61
       },
       {
-        "code": "6669",
-        "name": "緯穎",
+        "code": "2890",
+        "name": "永豐金",
+        "weight": 0.58
+      },
+      {
+        "code": "2357",
+        "name": "華碩",
+        "weight": 0.58
+      },
+      {
+        "code": "3443",
+        "name": "創意",
         "weight": 0.58
       },
       {
         "code": "3231",
         "name": "緯創",
-        "weight": 0.55
+        "weight": 0.53
       },
       {
-        "code": "2890",
-        "name": "永豐金",
-        "weight": 0.53
+        "code": "6669",
+        "name": "緯穎",
+        "weight": 0.52
+      },
+      {
+        "code": "2360",
+        "name": "致茂",
+        "weight": 0.51
       },
       {
         "code": "2883",
         "name": "凱基金",
-        "weight": 0.53
+        "weight": 0.5
+      },
+      {
+        "code": "2408",
+        "name": "南亞科",
+        "weight": 0.5
       },
       {
         "code": "3653",
@@ -142,14 +157,14 @@
         "weight": 0.48
       },
       {
-        "code": "3443",
-        "name": "創意",
+        "code": "2892",
+        "name": "第一金",
         "weight": 0.46
       },
       {
-        "code": "2892",
-        "name": "第一金",
-        "weight": 0.45
+        "code": "2301",
+        "name": "光寶科",
+        "weight": 0.46
       },
       {
         "code": "3008",
@@ -157,64 +172,44 @@
         "weight": 0.45
       },
       {
-        "code": "2408",
-        "name": "南亞科",
-        "weight": 0.45
-      },
-      {
-        "code": "2880",
-        "name": "華南金",
-        "weight": 0.44
-      },
-      {
-        "code": "2360",
-        "name": "致茂",
-        "weight": 0.44
-      },
-      {
         "code": "2059",
         "name": "川湖",
         "weight": 0.43
       },
       {
-        "code": "2301",
-        "name": "光寶科",
-        "weight": 0.43
-      },
-      {
-        "code": "1216",
-        "name": "統一",
-        "weight": 0.43
+        "code": "2880",
+        "name": "華南金",
+        "weight": 0.42
       },
       {
         "code": "6446",
         "name": "藥華藥",
-        "weight": 0.41
+        "weight": 0.42
       },
       {
-        "code": "2368",
-        "name": "金像電",
-        "weight": 0.36
+        "code": "1216",
+        "name": "統一",
+        "weight": 0.4
       },
       {
         "code": "2344",
         "name": "華邦電",
-        "weight": 0.36
-      },
-      {
-        "code": "3665",
-        "name": "貿聯-KY",
-        "weight": 0.34
-      },
-      {
-        "code": "5880",
-        "name": "合庫金",
-        "weight": 0.32
+        "weight": 0.39
       },
       {
         "code": "4958",
         "name": "臻鼎-KY",
-        "weight": 0.31
+        "weight": 0.35
+      },
+      {
+        "code": "2368",
+        "name": "金像電",
+        "weight": 0.33
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "weight": 0.32
       },
       {
         "code": "2395",
@@ -224,22 +219,22 @@
       {
         "code": "2603",
         "name": "長榮",
+        "weight": 0.31
+      },
+      {
+        "code": "5880",
+        "name": "合庫金",
         "weight": 0.3
       },
       {
         "code": "2449",
         "name": "京元電子",
-        "weight": 0.24
+        "weight": 0.25
       },
       {
-        "code": "4904",
-        "name": "遠傳",
+        "code": "7769",
+        "name": "鴻勁",
         "weight": 0.21
-      },
-      {
-        "code": "3045",
-        "name": "台灣大",
-        "weight": 0.2
       },
       {
         "code": "8046",
@@ -247,14 +242,19 @@
         "weight": 0.2
       },
       {
-        "code": "7769",
-        "name": "鴻勁",
+        "code": "4904",
+        "name": "遠傳",
+        "weight": 0.2
+      },
+      {
+        "code": "3045",
+        "name": "台灣大",
         "weight": 0.19
       },
       {
         "code": "202612TX",
         "name": "臺股期貨",
-        "weight": 0.12
+        "weight": 0.14
       },
       {
         "code": "6505",
@@ -268,25 +268,25 @@
       }
     ],
     "holding_count": 52,
-    "weight_coverage_pct": 100.01,
+    "weight_coverage_pct": 99.99,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "006208": {
     "etf": "006208",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/006208/fundholding",
-    "fetched_at": "2026-11-30T16:53:14.572614+08:00",
-    "as_of": "20261130",
+    "fetched_at": "2026-12-07T16:48:11.357555+08:00",
+    "as_of": "20261207",
     "holdings": [
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 59.69
+        "weight": 59.57
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 6.31
+        "weight": 6.26
       },
       {
         "code": "2317",
@@ -296,62 +296,67 @@
       {
         "code": "2308",
         "name": "台達電",
-        "weight": 2.41
+        "weight": 2.38
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 2.0
+        "weight": 2.05
       },
       {
         "code": "1303",
         "name": "南亞",
-        "weight": 1.37
-      },
-      {
-        "code": "2891",
-        "name": "中信金",
-        "weight": 1.31
-      },
-      {
-        "code": "2881",
-        "name": "富邦金",
-        "weight": 1.26
+        "weight": 1.33
       },
       {
         "code": "2383",
         "name": "台光電",
+        "weight": 1.33
+      },
+      {
+        "code": "2891",
+        "name": "中信金",
         "weight": 1.24
+      },
+      {
+        "code": "2881",
+        "name": "富邦金",
+        "weight": 1.19
       },
       {
         "code": "2303",
         "name": "聯電",
-        "weight": 1.15
-      },
-      {
-        "code": "2882",
-        "name": "國泰金",
-        "weight": 1.07
-      },
-      {
-        "code": "3017",
-        "name": "奇鋐",
-        "weight": 1.04
+        "weight": 1.16
       },
       {
         "code": "3037",
         "name": "欣興",
-        "weight": 1.0
+        "weight": 1.07
+      },
+      {
+        "code": "2882",
+        "name": "國泰金",
+        "weight": 1.02
+      },
+      {
+        "code": "3017",
+        "name": "奇鋐",
+        "weight": 0.94
       },
       {
         "code": "2887",
         "name": "台新新光金",
-        "weight": 0.87
+        "weight": 0.85
       },
       {
         "code": "2345",
         "name": "智邦",
-        "weight": 0.86
+        "weight": 0.82
+      },
+      {
+        "code": "2885",
+        "name": "元大金",
+        "weight": 0.8
       },
       {
         "code": "2382",
@@ -359,38 +364,38 @@
         "weight": 0.79
       },
       {
-        "code": "2885",
-        "name": "元大金",
-        "weight": 0.79
-      },
-      {
         "code": "2412",
         "name": "中華電",
-        "weight": 0.68
+        "weight": 0.72
       },
       {
         "code": "2884",
         "name": "玉山金",
-        "weight": 0.68
+        "weight": 0.7
       },
       {
         "code": "2327",
         "name": "國巨*",
-        "weight": 0.63
+        "weight": 0.65
       },
       {
         "code": "2886",
         "name": "兆豐金",
-        "weight": 0.61
+        "weight": 0.63
+      },
+      {
+        "code": "2890",
+        "name": "永豐金",
+        "weight": 0.6
+      },
+      {
+        "code": "3443",
+        "name": "創意",
+        "weight": 0.59
       },
       {
         "code": "2357",
         "name": "華碩",
-        "weight": 0.59
-      },
-      {
-        "code": "6669",
-        "name": "緯穎",
         "weight": 0.58
       },
       {
@@ -404,99 +409,94 @@
         "weight": 0.52
       },
       {
-        "code": "2890",
-        "name": "永豐金",
+        "code": "6669",
+        "name": "緯穎",
         "weight": 0.51
-      },
-      {
-        "code": "3653",
-        "name": "健策",
-        "weight": 0.49
-      },
-      {
-        "code": "3443",
-        "name": "創意",
-        "weight": 0.48
       },
       {
         "code": "2408",
         "name": "南亞科",
-        "weight": 0.47
+        "weight": 0.49
       },
       {
         "code": "2360",
         "name": "致茂",
-        "weight": 0.46
-      },
-      {
-        "code": "3008",
-        "name": "大立光",
-        "weight": 0.46
-      },
-      {
-        "code": "2059",
-        "name": "川湖",
-        "weight": 0.45
-      },
-      {
-        "code": "2880",
-        "name": "華南金",
-        "weight": 0.45
-      },
-      {
-        "code": "2301",
-        "name": "光寶科",
-        "weight": 0.44
+        "weight": 0.49
       },
       {
         "code": "2892",
         "name": "第一金",
+        "weight": 0.47
+      },
+      {
+        "code": "2301",
+        "name": "光寶科",
+        "weight": 0.46
+      },
+      {
+        "code": "3653",
+        "name": "健策",
+        "weight": 0.46
+      },
+      {
+        "code": "6446",
+        "name": "藥華藥",
+        "weight": 0.45
+      },
+      {
+        "code": "3008",
+        "name": "大立光",
+        "weight": 0.44
+      },
+      {
+        "code": "2880",
+        "name": "華南金",
         "weight": 0.43
       },
       {
         "code": "1216",
         "name": "統一",
-        "weight": 0.41
+        "weight": 0.43
       },
       {
-        "code": "6446",
-        "name": "藥華藥",
+        "code": "2059",
+        "name": "川湖",
         "weight": 0.41
-      },
-      {
-        "code": "2368",
-        "name": "金像電",
-        "weight": 0.38
       },
       {
         "code": "2344",
         "name": "華邦電",
-        "weight": 0.38
-      },
-      {
-        "code": "3665",
-        "name": "貿聯-KY",
-        "weight": 0.35
+        "weight": 0.41
       },
       {
         "code": "4958",
         "name": "臻鼎-KY",
-        "weight": 0.32
+        "weight": 0.33
       },
       {
         "code": "5880",
         "name": "合庫金",
-        "weight": 0.31
-      },
-      {
-        "code": "2395",
-        "name": "研華",
-        "weight": 0.31
+        "weight": 0.32
       },
       {
         "code": "2603",
         "name": "長榮",
-        "weight": 0.3
+        "weight": 0.32
+      },
+      {
+        "code": "2395",
+        "name": "研華",
+        "weight": 0.32
+      },
+      {
+        "code": "2368",
+        "name": "金像電",
+        "weight": 0.31
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "weight": 0.31
       },
       {
         "code": "2449",
@@ -504,71 +504,71 @@
         "weight": 0.24
       },
       {
-        "code": "7769",
-        "name": "鴻勁",
-        "weight": 0.21
-      },
-      {
-        "code": "8046",
-        "name": "南電",
-        "weight": 0.2
-      },
-      {
         "code": "4904",
         "name": "遠傳",
-        "weight": 0.2
+        "weight": 0.21
       },
       {
         "code": "3045",
         "name": "台灣大",
+        "weight": 0.2
+      },
+      {
+        "code": "7769",
+        "name": "鴻勁",
+        "weight": 0.2
+      },
+      {
+        "code": "8046",
+        "name": "南電",
+        "weight": 0.19
+      },
+      {
+        "code": "202612WTXZ6F",
+        "name": "台股指數期貨",
         "weight": 0.19
       },
       {
         "code": "6505",
         "name": "台塑化",
         "weight": 0.11
-      },
-      {
-        "code": "202612WTXZ6F",
-        "name": "台股指數期貨",
-        "weight": 0.09
       }
     ],
     "holding_count": 51,
-    "weight_coverage_pct": 100.02,
+    "weight_coverage_pct": 100.01,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "0052": {
     "etf": "0052",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/0052/fundholding",
-    "fetched_at": "2026-11-30T16:53:15.548044+08:00",
-    "as_of": "20261130",
+    "fetched_at": "2026-12-07T16:48:12.162609+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 67.03
+        "weight": 66.79
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 7.09
+        "weight": 6.87
       },
       {
         "code": "2317",
         "name": "鴻海",
-        "weight": 3.35
+        "weight": 3.3
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 2.25
+        "weight": 2.33
       },
       {
         "code": "2383",
         "name": "台光電",
-        "weight": 1.39
+        "weight": 1.57
       },
       {
         "code": "2303",
@@ -576,99 +576,94 @@
         "weight": 1.29
       },
       {
-        "code": "3017",
-        "name": "奇鋐",
-        "weight": 1.17
-      },
-      {
         "code": "3037",
         "name": "欣興",
-        "weight": 1.13
+        "weight": 1.26
+      },
+      {
+        "code": "3017",
+        "name": "奇鋐",
+        "weight": 1.11
       },
       {
         "code": "2382",
         "name": "廣達",
-        "weight": 0.88
+        "weight": 0.87
       },
       {
         "code": "2327",
         "name": "國巨*",
-        "weight": 0.71
+        "weight": 0.73
+      },
+      {
+        "code": "3443",
+        "name": "創意",
+        "weight": 0.66
       },
       {
         "code": "2357",
         "name": "華碩",
-        "weight": 0.67
-      },
-      {
-        "code": "6669",
-        "name": "緯穎",
         "weight": 0.65
       },
       {
         "code": "3231",
         "name": "緯創",
-        "weight": 0.61
+        "weight": 0.6
       },
       {
-        "code": "3653",
-        "name": "健策",
-        "weight": 0.55
-      },
-      {
-        "code": "3443",
-        "name": "創意",
-        "weight": 0.54
+        "code": "6669",
+        "name": "緯穎",
+        "weight": 0.58
       },
       {
         "code": "2408",
         "name": "南亞科",
-        "weight": 0.53
+        "weight": 0.56
       },
       {
-        "code": "3008",
-        "name": "大立光",
-        "weight": 0.52
+        "code": "3653",
+        "name": "健策",
+        "weight": 0.54
       },
       {
         "code": "2301",
         "name": "光寶科",
-        "weight": 0.5
+        "weight": 0.52
       },
       {
-        "code": "2368",
-        "name": "金像電",
-        "weight": 0.43
+        "code": "3008",
+        "name": "大立光",
+        "weight": 0.5
       },
       {
         "code": "2344",
         "name": "華邦電",
+        "weight": 0.44
+      },
+      {
+        "code": "3661",
+        "name": "世芯-KY",
         "weight": 0.43
       },
       {
         "code": "2379",
         "name": "瑞昱",
-        "weight": 0.43
-      },
-      {
-        "code": "3661",
-        "name": "世芯-KY",
-        "weight": 0.4
-      },
-      {
-        "code": "3665",
-        "name": "貿聯-KY",
-        "weight": 0.39
+        "weight": 0.41
       },
       {
         "code": "4958",
         "name": "臻鼎-KY",
-        "weight": 0.36
+        "weight": 0.39
       },
       {
-        "code": "2395",
-        "name": "研華",
-        "weight": 0.34
+        "code": "2368",
+        "name": "金像電",
+        "weight": 0.37
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "weight": 0.36
       },
       {
         "code": "202612WTEZ6F",
@@ -676,9 +671,14 @@
         "weight": 0.34
       },
       {
+        "code": "2395",
+        "name": "研華",
+        "weight": 0.34
+      },
+      {
         "code": "3481",
         "name": "群創",
-        "weight": 0.31
+        "weight": 0.32
       },
       {
         "code": "3034",
@@ -688,26 +688,21 @@
       {
         "code": "2449",
         "name": "京元電子",
-        "weight": 0.27
+        "weight": 0.28
       },
       {
         "code": "2313",
         "name": "華通",
-        "weight": 0.26
+        "weight": 0.27
       },
       {
         "code": "3044",
         "name": "健鼎",
-        "weight": 0.25
+        "weight": 0.26
       },
       {
         "code": "3189",
         "name": "景碩",
-        "weight": 0.23
-      },
-      {
-        "code": "6770",
-        "name": "力積電",
         "weight": 0.23
       },
       {
@@ -718,6 +713,11 @@
       {
         "code": "8046",
         "name": "南電",
+        "weight": 0.23
+      },
+      {
+        "code": "6770",
+        "name": "力積電",
         "weight": 0.23
       },
       {
@@ -736,6 +736,11 @@
         "weight": 0.18
       },
       {
+        "code": "3533",
+        "name": "嘉澤",
+        "weight": 0.17
+      },
+      {
         "code": "2376",
         "name": "技嘉",
         "weight": 0.17
@@ -746,14 +751,14 @@
         "weight": 0.16
       },
       {
-        "code": "3533",
-        "name": "嘉澤",
+        "code": "6213",
+        "name": "聯茂",
         "weight": 0.16
       },
       {
         "code": "3036",
         "name": "文曄",
-        "weight": 0.16
+        "weight": 0.15
       },
       {
         "code": "3702",
@@ -776,28 +781,18 @@
         "weight": 0.12
       },
       {
-        "code": "6213",
-        "name": "聯茂",
-        "weight": 0.12
-      },
-      {
         "code": "6515",
         "name": "穎崴",
-        "weight": 0.11
+        "weight": 0.12
       },
       {
         "code": "6805",
         "name": "富世達",
-        "weight": 0.11
+        "weight": 0.12
       },
       {
         "code": "202612WVHFZ6F",
         "name": "富邦科技ETF期貨",
-        "weight": 0.11
-      },
-      {
-        "code": "2377",
-        "name": "微星",
         "weight": 0.11
       },
       {
@@ -811,9 +806,24 @@
         "weight": 0.1
       },
       {
+        "code": "2377",
+        "name": "微星",
+        "weight": 0.1
+      },
+      {
         "code": "2474",
         "name": "可成",
         "weight": 0.1
+      },
+      {
+        "code": "2492",
+        "name": "華新科",
+        "weight": 0.09
+      },
+      {
+        "code": "6257",
+        "name": "矽格",
+        "weight": 0.09
       },
       {
         "code": "5434",
@@ -821,23 +831,23 @@
         "weight": 0.09
       },
       {
-        "code": "6257",
-        "name": "矽格",
-        "weight": 0.08
-      },
-      {
-        "code": "2492",
-        "name": "華新科",
-        "weight": 0.08
-      },
-      {
-        "code": "2385",
-        "name": "群光",
+        "code": "3706",
+        "name": "神達",
         "weight": 0.08
       },
       {
         "code": "2455",
         "name": "全新",
+        "weight": 0.08
+      },
+      {
+        "code": "2385",
+        "name": "群光",
+        "weight": 0.07
+      },
+      {
+        "code": "3026",
+        "name": "禾伸堂",
         "weight": 0.07
       },
       {
@@ -846,18 +856,8 @@
         "weight": 0.07
       },
       {
-        "code": "3706",
-        "name": "神達",
-        "weight": 0.07
-      },
-      {
         "code": "3006",
         "name": "晶豪科",
-        "weight": 0.06
-      },
-      {
-        "code": "3026",
-        "name": "禾伸堂",
         "weight": 0.06
       },
       {
@@ -886,13 +886,8 @@
         "weight": 0.04
       },
       {
-        "code": "6789",
-        "name": "采鈺",
-        "weight": 0.04
-      },
-      {
-        "code": "3030",
-        "name": "德律",
+        "code": "6526",
+        "name": "達發",
         "weight": 0.04
       },
       {
@@ -901,9 +896,14 @@
         "weight": 0.04
       },
       {
-        "code": "6526",
-        "name": "達發",
-        "weight": 0.03
+        "code": "3030",
+        "name": "德律",
+        "weight": 0.04
+      },
+      {
+        "code": "6789",
+        "name": "采鈺",
+        "weight": 0.04
       },
       {
         "code": "2467",
@@ -917,185 +917,233 @@
       }
     ],
     "holding_count": 74,
-    "weight_coverage_pct": 100.04,
+    "weight_coverage_pct": 100.01,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "009816": {
     "etf": "009816",
-    "source": "cmoney.tw",
-    "source_url": "https://www.cmoney.tw/etf/tw/009816/fundholding",
-    "fetched_at": "2026-11-30T16:53:41.793157+08:00",
-    "holdings": [],
-    "holding_count": 0,
-    "weight_coverage_pct": 0.0,
-    "error": "404 Client Error: Not Found for url: https://www.pocket.tw/etf/tw/009816"
+    "source": "pocket.tw",
+    "source_url": "https://www.pocket.tw/etf/tw/009816",
+    "fetched_at": "2026-12-07T16:48:14.337008+08:00",
+    "holdings": [
+      {
+        "code": "2330",
+        "name": "台積電",
+        "weight": 43.0
+      },
+      {
+        "code": "2454",
+        "name": "聯發科",
+        "weight": 6.05
+      },
+      {
+        "code": "2881",
+        "name": "富邦金",
+        "weight": 3.74
+      },
+      {
+        "code": "2891",
+        "name": "中信金",
+        "weight": 3.48
+      },
+      {
+        "code": "2317",
+        "name": "鴻海",
+        "weight": 2.87
+      },
+      {
+        "code": "2882",
+        "name": "國泰金",
+        "weight": 2.66
+      },
+      {
+        "code": "2308",
+        "name": "台達電",
+        "weight": 2.62
+      },
+      {
+        "code": "2412",
+        "name": "中華電",
+        "weight": 2.3
+      },
+      {
+        "code": "3711",
+        "name": "日月光投控",
+        "weight": 2.0
+      }
+    ],
+    "holding_count": 9,
+    "weight_coverage_pct": 68.72,
+    "note": "Top disclosed holdings from pocket.tw SSR payload; not necessarily full NAV (cash/other names omitted).",
+    "fallback_from": "cmoney.tw",
+    "cmoney_error": "CMoney returned empty holdings for 009816"
   },
   "0056": {
     "etf": "0056",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/0056/fundholding",
-    "fetched_at": "2026-11-30T16:53:42.775465+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:15.132891+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "1303",
         "name": "南亞",
-        "weight": 9.16
-      },
-      {
-        "code": "2891",
-        "name": "中信金",
-        "weight": 4.46
-      },
-      {
-        "code": "2880",
-        "name": "華南金",
-        "weight": 4.41
-      },
-      {
-        "code": "2357",
-        "name": "華碩",
-        "weight": 4.08
+        "weight": 9.76
       },
       {
         "code": "2890",
         "name": "永豐金",
-        "weight": 3.94
+        "weight": 4.39
       },
       {
-        "code": "2886",
-        "name": "兆豐金",
-        "weight": 3.79
+        "code": "2880",
+        "name": "華南金",
+        "weight": 4.29
       },
       {
-        "code": "3231",
-        "name": "緯創",
-        "weight": 3.74
+        "code": "2891",
+        "name": "中信金",
+        "weight": 4.02
+      },
+      {
+        "code": "2357",
+        "name": "華碩",
+        "weight": 3.98
       },
       {
         "code": "2603",
         "name": "長榮",
-        "weight": 3.61
+        "weight": 3.77
       },
       {
-        "code": "2382",
-        "name": "廣達",
-        "weight": 3.48
+        "code": "2886",
+        "name": "兆豐金",
+        "weight": 3.74
+      },
+      {
+        "code": "3231",
+        "name": "緯創",
+        "weight": 3.7
       },
       {
         "code": "2408",
         "name": "南亞科",
-        "weight": 3.03
+        "weight": 3.45
       },
       {
-        "code": "1216",
-        "name": "統一",
-        "weight": 2.75
-      },
-      {
-        "code": "2883",
-        "name": "凱基金",
-        "weight": 2.71
-      },
-      {
-        "code": "2885",
-        "name": "元大金",
-        "weight": 2.7
-      },
-      {
-        "code": "2884",
-        "name": "玉山金",
-        "weight": 2.69
-      },
-      {
-        "code": "2379",
-        "name": "瑞昱",
-        "weight": 2.66
+        "code": "2382",
+        "name": "廣達",
+        "weight": 3.3
       },
       {
         "code": "2344",
         "name": "華邦電",
-        "weight": 2.6
+        "weight": 2.88
+      },
+      {
+        "code": "2885",
+        "name": "元大金",
+        "weight": 2.66
+      },
+      {
+        "code": "2883",
+        "name": "凱基金",
+        "weight": 2.62
+      },
+      {
+        "code": "1216",
+        "name": "統一",
+        "weight": 2.61
+      },
+      {
+        "code": "2884",
+        "name": "玉山金",
+        "weight": 2.58
       },
       {
         "code": "2887",
         "name": "台新新光金",
-        "weight": 2.6
+        "weight": 2.45
       },
       {
         "code": "3045",
         "name": "台灣大",
-        "weight": 2.53
+        "weight": 2.44
       },
       {
         "code": "4904",
         "name": "遠傳",
-        "weight": 2.5
+        "weight": 2.41
       },
       {
-        "code": "2317",
-        "name": "鴻海",
-        "weight": 2.15
+        "code": "2379",
+        "name": "瑞昱",
+        "weight": 2.4
       },
       {
         "code": "2301",
         "name": "光寶科",
-        "weight": 2.02
+        "weight": 2.2
+      },
+      {
+        "code": "2317",
+        "name": "鴻海",
+        "weight": 2.14
       },
       {
         "code": "3034",
         "name": "聯詠",
-        "weight": 1.82
+        "weight": 1.8
       },
       {
         "code": "3044",
         "name": "健鼎",
-        "weight": 1.71
-      },
-      {
-        "code": "2618",
-        "name": "長榮航",
-        "weight": 1.64
+        "weight": 1.78
       },
       {
         "code": "5876",
         "name": "上海商銀",
-        "weight": 1.58
+        "weight": 1.59
+      },
+      {
+        "code": "2618",
+        "name": "長榮航",
+        "weight": 1.59
       },
       {
         "code": "4938",
         "name": "和碩",
-        "weight": 1.51
+        "weight": 1.48
       },
       {
         "code": "3036",
         "name": "文曄",
-        "weight": 1.5
+        "weight": 1.43
       },
       {
         "code": "2303",
         "name": "聯電",
-        "weight": 1.36
-      },
-      {
-        "code": "2376",
-        "name": "技嘉",
-        "weight": 1.24
-      },
-      {
-        "code": "2454",
-        "name": "聯發科",
-        "weight": 1.21
+        "weight": 1.39
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 1.2
+        "weight": 1.32
+      },
+      {
+        "code": "2454",
+        "name": "聯發科",
+        "weight": 1.23
+      },
+      {
+        "code": "2376",
+        "name": "技嘉",
+        "weight": 1.14
       },
       {
         "code": "6239",
         "name": "力成",
-        "weight": 1.02
+        "weight": 1.06
       },
       {
         "code": "202612TX",
@@ -1105,12 +1153,12 @@
       {
         "code": "2356",
         "name": "英業達",
-        "weight": 0.96
+        "weight": 0.94
       },
       {
         "code": "2449",
         "name": "京元電子",
-        "weight": 0.87
+        "weight": 0.92
       },
       {
         "code": "3702",
@@ -1120,42 +1168,42 @@
       {
         "code": "2347",
         "name": "聯強",
-        "weight": 0.84
+        "weight": 0.82
       },
       {
         "code": "2324",
         "name": "仁寶",
-        "weight": 0.78
-      },
-      {
-        "code": "2377",
-        "name": "微星",
-        "weight": 0.74
+        "weight": 0.75
       },
       {
         "code": "2474",
         "name": "可成",
-        "weight": 0.74
-      },
-      {
-        "code": "1102",
-        "name": "亞泥",
         "weight": 0.72
       },
       {
         "code": "2027",
         "name": "大成鋼",
+        "weight": 0.71
+      },
+      {
+        "code": "1102",
+        "name": "亞泥",
+        "weight": 0.69
+      },
+      {
+        "code": "2377",
+        "name": "微星",
         "weight": 0.69
       },
       {
         "code": "6285",
         "name": "啟碁",
-        "weight": 0.65
+        "weight": 0.66
       },
       {
         "code": "2105",
         "name": "正新",
-        "weight": 0.63
+        "weight": 0.61
       },
       {
         "code": "2353",
@@ -1163,29 +1211,29 @@
         "weight": 0.56
       },
       {
-        "code": "2385",
-        "name": "群光",
-        "weight": 0.48
-      },
-      {
         "code": "1513",
         "name": "中興電",
         "weight": 0.45
       },
       {
-        "code": "3005",
-        "name": "神基",
+        "code": "3023",
+        "name": "信邦",
+        "weight": 0.45
+      },
+      {
+        "code": "2385",
+        "name": "群光",
         "weight": 0.43
       },
       {
-        "code": "3023",
-        "name": "信邦",
-        "weight": 0.43
+        "code": "3005",
+        "name": "神基",
+        "weight": 0.42
       },
       {
         "code": "9904",
         "name": "寶成",
-        "weight": 0.4
+        "weight": 0.38
       },
       {
         "code": "2645",
@@ -1194,282 +1242,272 @@
       }
     ],
     "holding_count": 51,
-    "weight_coverage_pct": 99.93,
+    "weight_coverage_pct": 99.96,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00878": {
     "etf": "00878",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00878/fundholding",
-    "fetched_at": "2026-11-30T16:53:43.750303+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:15.944174+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2891",
         "name": "中信金",
-        "weight": 10.45
+        "weight": 8.87
       },
       {
         "code": "2382",
         "name": "廣達",
-        "weight": 8.59
+        "weight": 8.35
       },
       {
         "code": "2412",
         "name": "中華電",
-        "weight": 5.42
-      },
-      {
-        "code": "2357",
-        "name": "華碩",
-        "weight": 5.05
-      },
-      {
-        "code": "2882",
-        "name": "國泰金",
-        "weight": 5.02
+        "weight": 6.03
       },
       {
         "code": "2886",
         "name": "兆豐金",
-        "weight": 3.98
+        "weight": 5.22
       },
       {
         "code": "2303",
         "name": "聯電",
-        "weight": 3.9
+        "weight": 4.99
       },
       {
-        "code": "2887",
-        "name": "台新新光金",
-        "weight": 3.29
-      },
-      {
-        "code": "3045",
-        "name": "台灣大",
-        "weight": 3.28
+        "code": "2357",
+        "name": "華碩",
+        "weight": 4.4
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 3.24
+        "weight": 3.75
       },
       {
-        "code": "2379",
-        "name": "瑞昱",
-        "weight": 3.23
-      },
-      {
-        "code": "1216",
-        "name": "統一",
-        "weight": 3.08
-      },
-      {
-        "code": "2880",
-        "name": "華南金",
-        "weight": 3.02
-      },
-      {
-        "code": "2881",
-        "name": "富邦金",
-        "weight": 2.9
-      },
-      {
-        "code": "4904",
-        "name": "遠傳",
-        "weight": 2.73
-      },
-      {
-        "code": "2885",
-        "name": "元大金",
-        "weight": 2.65
+        "code": "3045",
+        "name": "台灣大",
+        "weight": 3.36
       },
       {
         "code": "2301",
         "name": "光寶科",
-        "weight": 2.53
+        "weight": 3.33
       },
       {
-        "code": "2603",
-        "name": "長榮",
-        "weight": 2.44
-      },
-      {
-        "code": "3231",
-        "name": "緯創",
-        "weight": 2.35
+        "code": "1216",
+        "name": "統一",
+        "weight": 3.19
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 2.35
-      },
-      {
-        "code": "3034",
-        "name": "聯詠",
-        "weight": 2.24
-      },
-      {
-        "code": "202612TX",
-        "name": "台股期貨",
-        "weight": 2.12
+        "weight": 3.13
       },
       {
         "code": "4958",
         "name": "臻鼎-KY",
-        "weight": 2.09
-      },
-      {
-        "code": "2618",
-        "name": "長榮航",
-        "weight": 1.97
-      },
-      {
-        "code": "5876",
-        "name": "上海商銀",
-        "weight": 1.95
-      },
-      {
-        "code": "5347",
-        "name": "世界先進",
-        "weight": 1.9
+        "weight": 3.02
       },
       {
         "code": "8299",
         "name": "群聯",
-        "weight": 1.74
+        "weight": 2.93
       },
       {
-        "code": "2912",
-        "name": "統一超",
-        "weight": 1.67
+        "code": "2885",
+        "name": "元大金",
+        "weight": 2.81
       },
       {
-        "code": "2376",
-        "name": "技嘉",
-        "weight": 1.5
+        "code": "2880",
+        "name": "華南金",
+        "weight": 2.74
       },
       {
-        "code": "2356",
-        "name": "英業達",
-        "weight": 1.25
+        "code": "4904",
+        "name": "遠傳",
+        "weight": 2.74
       },
       {
-        "code": "5871",
-        "name": "中租-KY",
-        "weight": 0.76
+        "code": "2887",
+        "name": "台新新光金",
+        "weight": 2.69
+      },
+      {
+        "code": "2379",
+        "name": "瑞昱",
+        "weight": 2.66
       },
       {
         "code": "2890",
         "name": "永豐金",
-        "weight": 0.74
+        "weight": 2.61
+      },
+      {
+        "code": "3231",
+        "name": "緯創",
+        "weight": 2.52
+      },
+      {
+        "code": "2882",
+        "name": "國泰金",
+        "weight": 2.52
+      },
+      {
+        "code": "2881",
+        "name": "富邦金",
+        "weight": 2.43
       },
       {
         "code": "2892",
         "name": "第一金",
-        "weight": 0.7
+        "weight": 2.33
+      },
+      {
+        "code": "3034",
+        "name": "聯詠",
+        "weight": 2.03
+      },
+      {
+        "code": "202612TX",
+        "name": "台股期貨",
+        "weight": 2.02
+      },
+      {
+        "code": "5876",
+        "name": "上海商銀",
+        "weight": 1.86
+      },
+      {
+        "code": "2618",
+        "name": "長榮航",
+        "weight": 1.8
+      },
+      {
+        "code": "5347",
+        "name": "世界先進",
+        "weight": 1.73
+      },
+      {
+        "code": "2912",
+        "name": "統一超",
+        "weight": 1.54
+      },
+      {
+        "code": "2376",
+        "name": "技嘉",
+        "weight": 1.29
+      },
+      {
+        "code": "2356",
+        "name": "英業達",
+        "weight": 1.12
       }
     ],
-    "holding_count": 33,
-    "weight_coverage_pct": 100.13,
+    "holding_count": 31,
+    "weight_coverage_pct": 100.01,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00919": {
     "etf": "00919",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00919/fundholding",
-    "fetched_at": "2026-11-30T16:53:44.727653+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:16.753422+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2881",
         "name": "富邦金",
-        "weight": 15.07
+        "weight": 14.25
       },
       {
         "code": "2882",
         "name": "國泰金",
-        "weight": 12.66
+        "weight": 12.49
       },
       {
         "code": "2891",
         "name": "中信金",
-        "weight": 11.33
+        "weight": 10.6
       },
       {
         "code": "2382",
         "name": "廣達",
-        "weight": 9.93
+        "weight": 9.86
       },
       {
         "code": "2887",
         "name": "台新新光金",
-        "weight": 7.86
+        "weight": 7.79
       },
       {
         "code": "2357",
         "name": "華碩",
-        "weight": 5.47
+        "weight": 5.6
       },
       {
         "code": "2603",
         "name": "長榮",
-        "weight": 5.02
+        "weight": 5.59
       },
       {
         "code": "2883",
         "name": "凱基金",
-        "weight": 4.9
+        "weight": 4.97
       },
       {
         "code": "2379",
         "name": "瑞昱",
-        "weight": 3.19
+        "weight": 2.94
       },
       {
         "code": "3034",
         "name": "聯詠",
-        "weight": 2.81
+        "weight": 2.85
       },
       {
         "code": "4938",
         "name": "和碩",
-        "weight": 2.32
+        "weight": 2.36
       },
       {
         "code": "2618",
         "name": "長榮航",
-        "weight": 2.21
+        "weight": 2.28
       },
       {
         "code": "3293",
         "name": "鈊象",
-        "weight": 1.74
+        "weight": 1.94
       },
       {
         "code": "5871",
         "name": "中租-KY",
-        "weight": 1.42
+        "weight": 1.55
       },
       {
         "code": "1402",
         "name": "遠東新",
-        "weight": 0.98
-      },
-      {
-        "code": "2474",
-        "name": "可成",
-        "weight": 0.92
-      },
-      {
-        "code": "2347",
-        "name": "聯強",
-        "weight": 0.86
+        "weight": 1.01
       },
       {
         "code": "2855",
         "name": "統一證",
-        "weight": 0.86
+        "weight": 1.0
+      },
+      {
+        "code": "2347",
+        "name": "聯強",
+        "weight": 0.99
+      },
+      {
+        "code": "2474",
+        "name": "可成",
+        "weight": 0.93
       },
       {
         "code": "5522",
@@ -1477,88 +1515,93 @@
         "weight": 0.84
       },
       {
-        "code": "2504",
-        "name": "國產",
-        "weight": 0.67
-      },
-      {
-        "code": "2385",
-        "name": "群光",
-        "weight": 0.64
-      },
-      {
         "code": "1477",
         "name": "聚陽",
-        "weight": 0.62
+        "weight": 0.7
       },
       {
         "code": "2105",
         "name": "正新",
-        "weight": 0.62
+        "weight": 0.65
       },
       {
-        "code": "2637",
-        "name": "慧洋-KY",
-        "weight": 0.55
+        "code": "2504",
+        "name": "國產",
+        "weight": 0.65
       },
       {
         "code": "2542",
         "name": "興富發",
-        "weight": 0.54
+        "weight": 0.6
+      },
+      {
+        "code": "2385",
+        "name": "群光",
+        "weight": 0.6
+      },
+      {
+        "code": "2637",
+        "name": "慧洋-KY",
+        "weight": 0.57
       },
       {
         "code": "2597",
         "name": "潤弘",
-        "weight": 0.5
-      },
-      {
-        "code": "2606",
-        "name": "裕民",
-        "weight": 0.47
+        "weight": 0.55
       },
       {
         "code": "8112",
         "name": "至上",
-        "weight": 0.46
+        "weight": 0.51
       },
       {
-        "code": "8454",
-        "name": "富邦媒",
-        "weight": 0.45
-      },
-      {
-        "code": "6121",
-        "name": "新普",
-        "weight": 0.43
-      },
-      {
-        "code": "6670",
-        "name": "復盛應用",
-        "weight": 0.39
-      },
-      {
-        "code": "1210",
-        "name": "大成",
-        "weight": 0.38
-      },
-      {
-        "code": "9941",
-        "name": "裕融",
-        "weight": 0.38
+        "code": "2606",
+        "name": "裕民",
+        "weight": 0.5
       },
       {
         "code": "202612TX",
         "name": "台指期",
-        "weight": 0.37
+        "weight": 0.47
+      },
+      {
+        "code": "8454",
+        "name": "富邦媒",
+        "weight": 0.46
+      },
+      {
+        "code": "6121",
+        "name": "新普",
+        "weight": 0.45
       },
       {
         "code": "9910",
         "name": "豐泰",
-        "weight": 0.36
+        "weight": 0.44
+      },
+      {
+        "code": "6670",
+        "name": "復盛應用",
+        "weight": 0.43
+      },
+      {
+        "code": "9941",
+        "name": "裕融",
+        "weight": 0.41
+      },
+      {
+        "code": "1210",
+        "name": "大成",
+        "weight": 0.4
       },
       {
         "code": "1319",
         "name": "東陽",
+        "weight": 0.36
+      },
+      {
+        "code": "2458",
+        "name": "義隆",
         "weight": 0.34
       },
       {
@@ -1567,151 +1610,146 @@
         "weight": 0.34
       },
       {
-        "code": "2458",
-        "name": "義隆",
-        "weight": 0.31
-      },
-      {
         "code": "2211",
         "name": "長榮鋼",
-        "weight": 0.29
+        "weight": 0.27
       },
       {
         "code": "4763",
         "name": "材料*-KY",
-        "weight": 0.25
+        "weight": 0.24
       },
       {
         "code": "4915",
         "name": "致伸",
-        "weight": 0.23
+        "weight": 0.22
       }
     ],
     "holding_count": 41,
-    "weight_coverage_pct": 99.98,
+    "weight_coverage_pct": 100.0,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00918": {
     "etf": "00918",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00918/fundholding",
-    "fetched_at": "2026-11-30T16:53:45.714978+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:17.555972+08:00",
+    "as_of": "20261204",
     "holdings": [
-      {
-        "code": "2887",
-        "name": "台新新光金",
-        "weight": 7.25
-      },
       {
         "code": "2603",
         "name": "長榮",
-        "weight": 7.18
+        "weight": 7.77
+      },
+      {
+        "code": "2887",
+        "name": "台新新光金",
+        "weight": 6.96
       },
       {
         "code": "2357",
         "name": "華碩",
-        "weight": 6.71
-      },
-      {
-        "code": "2891",
-        "name": "中信金",
-        "weight": 6.31
+        "weight": 6.77
       },
       {
         "code": "2884",
         "name": "玉山金",
-        "weight": 6.08
+        "weight": 5.94
+      },
+      {
+        "code": "2891",
+        "name": "中信金",
+        "weight": 5.9
       },
       {
         "code": "2618",
         "name": "長榮航",
-        "weight": 5.33
-      },
-      {
-        "code": "6669",
-        "name": "緯穎",
-        "weight": 5.33
+        "weight": 5.59
       },
       {
         "code": "2886",
         "name": "兆豐金",
-        "weight": 5.07
+        "weight": 5.18
+      },
+      {
+        "code": "6669",
+        "name": "緯穎",
+        "weight": 4.79
       },
       {
         "code": "3231",
         "name": "緯創",
-        "weight": 4.72
-      },
-      {
-        "code": "2379",
-        "name": "瑞昱",
-        "weight": 4.63
-      },
-      {
-        "code": "2892",
-        "name": "第一金",
-        "weight": 4.44
-      },
-      {
-        "code": "2382",
-        "name": "廣達",
-        "weight": 4.28
+        "weight": 4.76
       },
       {
         "code": "2890",
         "name": "永豐金",
-        "weight": 4.24
+        "weight": 4.68
+      },
+      {
+        "code": "2892",
+        "name": "第一金",
+        "weight": 4.66
+      },
+      {
+        "code": "2379",
+        "name": "瑞昱",
+        "weight": 4.31
+      },
+      {
+        "code": "2382",
+        "name": "廣達",
+        "weight": 4.03
       },
       {
         "code": "2801",
         "name": "彰銀",
-        "weight": 3.8
+        "weight": 3.82
       },
       {
         "code": "2610",
         "name": "華航",
-        "weight": 3.62
+        "weight": 3.63
       },
       {
         "code": "2376",
         "name": "技嘉",
-        "weight": 3.04
-      },
-      {
-        "code": "3702",
-        "name": "大聯大",
-        "weight": 2.56
+        "weight": 2.78
       },
       {
         "code": "2027",
         "name": "大成鋼",
-        "weight": 2.35
+        "weight": 2.61
+      },
+      {
+        "code": "3702",
+        "name": "大聯大",
+        "weight": 2.53
       },
       {
         "code": "3293",
         "name": "鈊象",
-        "weight": 2.32
+        "weight": 2.46
       },
       {
         "code": "2404",
         "name": "漢唐",
-        "weight": 2.25
+        "weight": 2.28
       },
       {
         "code": "2474",
         "name": "可成",
-        "weight": 1.51
+        "weight": 1.63
       },
       {
         "code": "2377",
         "name": "微星",
-        "weight": 1.44
+        "weight": 1.41
       },
       {
         "code": "8069",
         "name": "元太",
-        "weight": 1.08
+        "weight": 1.09
       },
       {
         "code": "2353",
@@ -1721,7 +1759,12 @@
       {
         "code": "1476",
         "name": "儒鴻",
-        "weight": 0.97
+        "weight": 1.04
+      },
+      {
+        "code": "5289",
+        "name": "宜鼎",
+        "weight": 0.63
       },
       {
         "code": "2542",
@@ -1729,14 +1772,9 @@
         "weight": 0.63
       },
       {
-        "code": "5289",
-        "name": "宜鼎",
-        "weight": 0.59
-      },
-      {
         "code": "3706",
         "name": "神達",
-        "weight": 0.43
+        "weight": 0.42
       },
       {
         "code": "8464",
@@ -1750,110 +1788,100 @@
       }
     ],
     "holding_count": 30,
-    "weight_coverage_pct": 99.57,
+    "weight_coverage_pct": 99.71,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00929": {
     "etf": "00929",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00929/fundholding",
-    "fetched_at": "2026-11-30T16:53:46.693909+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:18.369538+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2357",
         "name": "華碩電腦",
-        "weight": 4.14
+        "weight": 4.07
       },
       {
         "code": "3034",
         "name": "聯詠科技",
-        "weight": 3.93
-      },
-      {
-        "code": "2379",
-        "name": "瑞昱半導",
-        "weight": 3.83
+        "weight": 3.92
       },
       {
         "code": "3045",
         "name": "台灣大哥",
-        "weight": 3.81
-      },
-      {
-        "code": "2412",
-        "name": "中華電信",
-        "weight": 3.75
+        "weight": 3.67
       },
       {
         "code": "2474",
         "name": "可成科技",
-        "weight": 3.73
+        "weight": 3.66
       },
       {
-        "code": "4904",
-        "name": "遠傳電信",
-        "weight": 3.13
+        "code": "2379",
+        "name": "瑞昱半導",
+        "weight": 3.61
+      },
+      {
+        "code": "2412",
+        "name": "中華電信",
+        "weight": 3.56
       },
       {
         "code": "202612WTX",
         "name": "115/12台股期貨",
-        "weight": 3.01
+        "weight": 3.03
+      },
+      {
+        "code": "4904",
+        "name": "遠傳電信",
+        "weight": 3.02
       },
       {
         "code": "2347",
         "name": "聯強國際",
-        "weight": 2.95
-      },
-      {
-        "code": "2382",
-        "name": "廣達電腦",
-        "weight": 2.92
-      },
-      {
-        "code": "DA_NTD",
-        "name": "AFTER DEDUCTING SECURITIES PURCHASES AMOUNT",
-        "weight": 2.89
+        "weight": 3.0
       },
       {
         "code": "3231",
         "name": "緯創資通",
-        "weight": 2.83
+        "weight": 2.89
       },
       {
-        "code": "2377",
-        "name": "微星科技",
-        "weight": 2.51
+        "code": "2382",
+        "name": "廣達電腦",
+        "weight": 2.77
+      },
+      {
+        "code": "DA_NTD",
+        "name": "AFTER DEDUCTING SECURITIES PURCHASES AMOUNT",
+        "weight": 2.69
       },
       {
         "code": "5434",
         "name": "崇越科技",
-        "weight": 2.44
-      },
-      {
-        "code": "3260",
-        "name": "威剛科技",
-        "weight": 2.41
+        "weight": 2.49
       },
       {
         "code": "2404",
         "name": "漢唐集成",
-        "weight": 2.33
+        "weight": 2.39
       },
       {
-        "code": "6409",
-        "name": "旭隼科技",
-        "weight": 2.28
+        "code": "2377",
+        "name": "微星科技",
+        "weight": 2.36
       },
       {
-        "code": "2376",
-        "name": "技嘉科技",
-        "weight": 2.26
+        "code": "3260",
+        "name": "威剛科技",
+        "weight": 2.36
       },
       {
         "code": "3044",
         "name": "健鼎科技",
-        "weight": 2.19
+        "weight": 2.28
       },
       {
         "code": "3702",
@@ -1861,69 +1889,79 @@
         "weight": 2.19
       },
       {
-        "code": "5269",
-        "name": "祥碩科技",
-        "weight": 2.12
+        "code": "6139",
+        "name": "亞翔工程",
+        "weight": 2.17
+      },
+      {
+        "code": "6409",
+        "name": "旭隼科技",
+        "weight": 2.17
       },
       {
         "code": "M_NTD",
         "name": "MARGIN",
-        "weight": 2.11
+        "weight": 2.16
       },
       {
-        "code": "6139",
-        "name": "亞翔工程",
+        "code": "3023",
+        "name": "信邦電子",
+        "weight": 2.15
+      },
+      {
+        "code": "5269",
+        "name": "祥碩科技",
+        "weight": 2.14
+      },
+      {
+        "code": "2376",
+        "name": "技嘉科技",
         "weight": 2.1
       },
       {
         "code": "3008",
         "name": "大立光電",
-        "weight": 2.05
-      },
-      {
-        "code": "3706",
-        "name": "神達控股",
-        "weight": 2.01
+        "weight": 2.09
       },
       {
         "code": "6691",
         "name": "洋基工程",
-        "weight": 2.0
+        "weight": 2.07
       },
       {
-        "code": "3023",
-        "name": "信邦電子",
+        "code": "3706",
+        "name": "神達控股",
         "weight": 1.98
-      },
-      {
-        "code": "2317",
-        "name": "鴻海精密",
-        "weight": 1.85
-      },
-      {
-        "code": "5347",
-        "name": "世界先進",
-        "weight": 1.83
-      },
-      {
-        "code": "5483",
-        "name": "中美矽晶",
-        "weight": 1.82
       },
       {
         "code": "6278",
         "name": "台灣表面",
-        "weight": 1.72
+        "weight": 1.91
+      },
+      {
+        "code": "5483",
+        "name": "中美矽晶",
+        "weight": 1.87
+      },
+      {
+        "code": "2317",
+        "name": "鴻海精密",
+        "weight": 1.83
+      },
+      {
+        "code": "5347",
+        "name": "世界先進",
+        "weight": 1.81
       },
       {
         "code": "8112",
         "name": "至上電子",
-        "weight": 1.52
+        "weight": 1.49
       },
       {
         "code": "6121",
         "name": "新普科技",
-        "weight": 1.5
+        "weight": 1.48
       },
       {
         "code": "8069",
@@ -1931,69 +1969,69 @@
         "weight": 1.43
       },
       {
-        "code": "2356",
-        "name": "英業達股",
-        "weight": 1.35
-      },
-      {
-        "code": "2303",
-        "name": "聯華電子",
-        "weight": 1.26
+        "code": "3264",
+        "name": "欣銓科技",
+        "weight": 1.36
       },
       {
         "code": "6257",
         "name": "矽格股份",
-        "weight": 1.25
-      },
-      {
-        "code": "3264",
-        "name": "欣銓科技",
-        "weight": 1.23
+        "weight": 1.35
       },
       {
         "code": "2301",
         "name": "光寶科技",
-        "weight": 1.22
+        "weight": 1.33
+      },
+      {
+        "code": "2356",
+        "name": "英業達股",
+        "weight": 1.31
+      },
+      {
+        "code": "2303",
+        "name": "聯華電子",
+        "weight": 1.28
       },
       {
         "code": "6191",
         "name": "精成科技",
-        "weight": 1.17
-      },
-      {
-        "code": "2458",
-        "name": "義隆電子",
-        "weight": 1.15
-      },
-      {
-        "code": "4966",
-        "name": "譜瑞-KY",
-        "weight": 1.08
-      },
-      {
-        "code": "3211",
-        "name": "順達科技",
-        "weight": 1.05
-      },
-      {
-        "code": "2352",
-        "name": "佳世達科",
-        "weight": 1.04
+        "weight": 1.18
       },
       {
         "code": "3563",
         "name": "牧德科技",
-        "weight": 1.03
+        "weight": 1.17
       },
       {
-        "code": "6548",
-        "name": "長華科技",
-        "weight": 0.91
+        "code": "3211",
+        "name": "順達科技",
+        "weight": 1.11
+      },
+      {
+        "code": "2458",
+        "name": "義隆電子",
+        "weight": 1.11
+      },
+      {
+        "code": "2352",
+        "name": "佳世達科",
+        "weight": 1.09
+      },
+      {
+        "code": "4966",
+        "name": "譜瑞-KY",
+        "weight": 1.05
       },
       {
         "code": "5536",
         "name": "聖暉工程",
-        "weight": 0.87
+        "weight": 0.96
+      },
+      {
+        "code": "6548",
+        "name": "長華科技",
+        "weight": 0.95
       },
       {
         "code": "3227",
@@ -2013,39 +2051,39 @@
       {
         "code": "3090",
         "name": "日電貿股",
-        "weight": 0.75
+        "weight": 0.81
       },
       {
         "code": "8070",
         "name": "長華電材",
-        "weight": 0.62
+        "weight": 0.67
       },
       {
         "code": "4915",
         "name": "致伸科技",
-        "weight": 0.61
+        "weight": 0.59
       }
     ],
     "holding_count": 53,
-    "weight_coverage_pct": 104.69,
+    "weight_coverage_pct": 104.66,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00940": {
     "etf": "00940",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00940/fundholding",
-    "fetched_at": "2026-11-30T16:53:47.686718+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:19.155982+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
-        "code": "2618",
-        "name": "長榮航",
-        "weight": 3.3
+        "code": "2474",
+        "name": "可成",
+        "weight": 3.29
       },
       {
         "code": "3293",
         "name": "鈊象",
-        "weight": 3.14
+        "weight": 3.18
       },
       {
         "code": "6505",
@@ -2053,39 +2091,39 @@
         "weight": 3.11
       },
       {
-        "code": "2474",
-        "name": "可成",
-        "weight": 3.09
+        "code": "1476",
+        "name": "儒鴻",
+        "weight": 2.99
+      },
+      {
+        "code": "2618",
+        "name": "長榮航",
+        "weight": 2.96
       },
       {
         "code": "2610",
         "name": "華航",
-        "weight": 2.98
-      },
-      {
-        "code": "6139",
-        "name": "亞翔",
-        "weight": 2.88
-      },
-      {
-        "code": "2451",
-        "name": "創見",
-        "weight": 2.86
+        "weight": 2.94
       },
       {
         "code": "2404",
         "name": "漢唐",
-        "weight": 2.82
+        "weight": 2.93
       },
       {
-        "code": "1476",
-        "name": "儒鴻",
-        "weight": 2.8
+        "code": "6139",
+        "name": "亞翔",
+        "weight": 2.92
       },
       {
-        "code": "1216",
-        "name": "統一",
-        "weight": 2.77
+        "code": "2451",
+        "name": "創見",
+        "weight": 2.88
+      },
+      {
+        "code": "2027",
+        "name": "大成鋼",
+        "weight": 2.75
       },
       {
         "code": "1513",
@@ -2093,94 +2131,89 @@
         "weight": 2.7
       },
       {
-        "code": "2912",
-        "name": "統一超",
-        "weight": 2.52
-      },
-      {
-        "code": "3036",
-        "name": "文曄",
-        "weight": 2.5
-      },
-      {
-        "code": "8069",
-        "name": "元太",
-        "weight": 2.46
-      },
-      {
-        "code": "2027",
-        "name": "大成鋼",
-        "weight": 2.43
+        "code": "1216",
+        "name": "統一",
+        "weight": 2.66
       },
       {
         "code": "3023",
         "name": "信邦",
-        "weight": 2.4
+        "weight": 2.57
+      },
+      {
+        "code": "8069",
+        "name": "元太",
+        "weight": 2.48
       },
       {
         "code": "2303",
         "name": "聯電",
+        "weight": 2.47
+      },
+      {
+        "code": "3036",
+        "name": "文曄",
+        "weight": 2.41
+      },
+      {
+        "code": "5289",
+        "name": "宜鼎",
+        "weight": 2.4
+      },
+      {
+        "code": "2912",
+        "name": "統一超",
         "weight": 2.39
       },
       {
         "code": "3034",
         "name": "聯詠",
-        "weight": 2.36
+        "weight": 2.29
       },
       {
         "code": "3045",
         "name": "台灣大",
-        "weight": 2.24
-      },
-      {
-        "code": "2385",
-        "name": "群光",
-        "weight": 2.22
-      },
-      {
-        "code": "5289",
-        "name": "宜鼎",
-        "weight": 2.21
+        "weight": 2.19
       },
       {
         "code": "202612TX",
         "name": "臺股期貨",
-        "weight": 2.14
+        "weight": 2.19
       },
       {
-        "code": "2379",
-        "name": "瑞昱",
+        "code": "2385",
+        "name": "群光",
         "weight": 2.02
       },
       {
         "code": "6691",
         "name": "洋基工程",
-        "weight": 1.89
-      },
-      {
-        "code": "2891",
-        "name": "中信金",
-        "weight": 1.88
-      },
-      {
-        "code": "4904",
-        "name": "遠傳",
-        "weight": 1.83
+        "weight": 1.98
       },
       {
         "code": "5269",
         "name": "祥碩",
-        "weight": 1.82
+        "weight": 1.92
       },
       {
         "code": "5876",
         "name": "上海商銀",
-        "weight": 1.75
+        "weight": 1.86
       },
       {
-        "code": "2881",
-        "name": "富邦金",
-        "weight": 1.75
+        "code": "4904",
+        "name": "遠傳",
+        "weight": 1.84
+      },
+      {
+        "code": "6414",
+        "name": "樺漢",
+        "weight": 1.8
+      },
+      {
+        "code": "5536",
+        "name": "聖暉*",
+        "weight": 1.79
       },
       {
         "code": "2885",
@@ -2188,84 +2221,79 @@
         "weight": 1.74
       },
       {
-        "code": "1102",
-        "name": "亞泥",
-        "weight": 1.7
+        "code": "2891",
+        "name": "中信金",
+        "weight": 1.68
       },
       {
-        "code": "6414",
-        "name": "樺漢",
-        "weight": 1.7
+        "code": "1102",
+        "name": "亞泥",
+        "weight": 1.64
+      },
+      {
+        "code": "2379",
+        "name": "瑞昱",
+        "weight": 1.61
       },
       {
         "code": "2892",
         "name": "第一金",
-        "weight": 1.66
-      },
-      {
-        "code": "5536",
-        "name": "聖暉*",
-        "weight": 1.61
-      },
-      {
-        "code": "2801",
-        "name": "彰銀",
         "weight": 1.59
-      },
-      {
-        "code": "2883",
-        "name": "凱基金",
-        "weight": 1.56
       },
       {
         "code": "2890",
         "name": "永豐金",
-        "weight": 1.49
+        "weight": 1.56
       },
       {
-        "code": "2458",
-        "name": "義隆",
-        "weight": 1.37
+        "code": "2801",
+        "name": "彰銀",
+        "weight": 1.56
       },
       {
-        "code": "2887",
-        "name": "台新新光金",
-        "weight": 1.35
+        "code": "2881",
+        "name": "富邦金",
+        "weight": 1.56
+      },
+      {
+        "code": "2883",
+        "name": "凱基金",
+        "weight": 1.52
       },
       {
         "code": "3030",
         "name": "德律",
-        "weight": 1.35
+        "weight": 1.41
       },
       {
         "code": "2421",
         "name": "建準",
+        "weight": 1.36
+      },
+      {
+        "code": "2458",
+        "name": "義隆",
         "weight": 1.34
       },
       {
-        "code": "3406",
-        "name": "玉晶光",
-        "weight": 1.19
-      },
-      {
-        "code": "6176",
-        "name": "瑞儀",
-        "weight": 1.08
-      },
-      {
-        "code": "2393",
-        "name": "億光",
-        "weight": 1.08
-      },
-      {
-        "code": "2615",
-        "name": "萬海",
-        "weight": 1.07
+        "code": "2887",
+        "name": "台新新光金",
+        "weight": 1.29
       },
       {
         "code": "3042",
         "name": "晶技",
-        "weight": 1.04
+        "weight": 1.12
+      },
+      {
+        "code": "2393",
+        "name": "億光",
+        "weight": 1.05
+      },
+      {
+        "code": "6176",
+        "name": "瑞儀",
+        "weight": 1.05
       },
       {
         "code": "1319",
@@ -2273,14 +2301,19 @@
         "weight": 1.01
       },
       {
+        "code": "2615",
+        "name": "萬海",
+        "weight": 1.0
+      },
+      {
         "code": "6278",
         "name": "台表科",
-        "weight": 0.88
+        "weight": 0.99
       },
       {
         "code": "6196",
         "name": "帆宣",
-        "weight": 0.84
+        "weight": 0.91
       },
       {
         "code": "8016",
@@ -2288,156 +2321,161 @@
         "weight": 0.81
       },
       {
+        "code": "3406",
+        "name": "玉晶光",
+        "weight": 0.8
+      },
+      {
         "code": "2915",
         "name": "潤泰全",
-        "weight": 0.51
+        "weight": 0.49
       }
     ],
     "holding_count": 51,
-    "weight_coverage_pct": 99.23,
+    "weight_coverage_pct": 99.0,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00881": {
     "etf": "00881",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00881/fundholding",
-    "fetched_at": "2026-11-30T16:53:48.663627+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:19.958009+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 45.53
+        "weight": 45.04
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 10.24
+        "weight": 10.22
       },
       {
         "code": "2317",
         "name": "鴻海",
-        "weight": 4.95
+        "weight": 4.81
       },
       {
         "code": "2308",
         "name": "台達電",
-        "weight": 4.31
-      },
-      {
-        "code": "3017",
-        "name": "奇鋐",
-        "weight": 2.68
-      },
-      {
-        "code": "2382",
-        "name": "廣達",
-        "weight": 2.58
-      },
-      {
-        "code": "2345",
-        "name": "智邦",
-        "weight": 2.48
+        "weight": 4.39
       },
       {
         "code": "2383",
         "name": "台光電",
-        "weight": 2.41
+        "weight": 2.85
       },
       {
-        "code": "2303",
-        "name": "聯電",
-        "weight": 1.87
+        "code": "3017",
+        "name": "奇鋐",
+        "weight": 2.6
+      },
+      {
+        "code": "2382",
+        "name": "廣達",
+        "weight": 2.39
+      },
+      {
+        "code": "2345",
+        "name": "智邦",
+        "weight": 2.38
       },
       {
         "code": "3037",
         "name": "欣興",
-        "weight": 1.81
+        "weight": 2.11
+      },
+      {
+        "code": "2303",
+        "name": "聯電",
+        "weight": 1.86
       },
       {
         "code": "3231",
         "name": "緯創",
-        "weight": 1.76
+        "weight": 1.7
       },
       {
         "code": "2059",
         "name": "川湖",
-        "weight": 1.57
-      },
-      {
-        "code": "202612TX",
-        "name": "台股期貨",
-        "weight": 1.42
+        "weight": 1.54
       },
       {
         "code": "2360",
         "name": "致茂",
-        "weight": 1.33
+        "weight": 1.53
       },
       {
-        "code": "3008",
-        "name": "大立光",
-        "weight": 1.27
-      },
-      {
-        "code": "2379",
-        "name": "瑞昱",
-        "weight": 1.27
+        "code": "202612TX",
+        "name": "台股期貨",
+        "weight": 1.4
       },
       {
         "code": "6223",
         "name": "旺矽",
-        "weight": 1.14
+        "weight": 1.38
       },
       {
-        "code": "2368",
-        "name": "金像電",
-        "weight": 1.1
+        "code": "3008",
+        "name": "大立光",
+        "weight": 1.26
       },
       {
-        "code": "3665",
-        "name": "貿聯-KY",
-        "weight": 1.08
-      },
-      {
-        "code": "3045",
-        "name": "台灣大",
-        "weight": 1.02
-      },
-      {
-        "code": "4904",
-        "name": "遠傳",
-        "weight": 0.93
+        "code": "2379",
+        "name": "瑞昱",
+        "weight": 1.12
       },
       {
         "code": "4958",
         "name": "臻鼎-KY",
-        "weight": 0.93
+        "weight": 1.04
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "weight": 1.03
+      },
+      {
+        "code": "2368",
+        "name": "金像電",
+        "weight": 0.98
+      },
+      {
+        "code": "3045",
+        "name": "台灣大",
+        "weight": 0.96
       },
       {
         "code": "3034",
         "name": "聯詠",
-        "weight": 0.92
+        "weight": 0.89
       },
       {
         "code": "3044",
         "name": "健鼎",
-        "weight": 0.87
+        "weight": 0.88
       },
       {
-        "code": "2449",
-        "name": "京元電子",
-        "weight": 0.75
+        "code": "4904",
+        "name": "遠傳",
+        "weight": 0.88
       },
       {
         "code": "2313",
         "name": "華通",
-        "weight": 0.73
+        "weight": 0.81
+      },
+      {
+        "code": "2449",
+        "name": "京元電子",
+        "weight": 0.78
       },
       {
         "code": "6274",
         "name": "台  燿",
-        "weight": 0.72
+        "weight": 0.75
       },
       {
         "code": "6770",
@@ -2447,7 +2485,7 @@
       {
         "code": "3189",
         "name": "景碩",
-        "weight": 0.61
+        "weight": 0.63
       },
       {
         "code": "8046",
@@ -2457,7 +2495,7 @@
       {
         "code": "3081",
         "name": "聯  亞",
-        "weight": 0.47
+        "weight": 0.54
       }
     ],
     "holding_count": 31,
@@ -2468,173 +2506,173 @@
     "etf": "00403A",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00403A/fundholding",
-    "fetched_at": "2026-11-30T16:53:49.643506+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:20.746785+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 16.04
-      },
-      {
-        "code": "3017",
-        "name": "奇鋐",
-        "weight": 6.56
+        "weight": 15.95
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 6.04
+        "weight": 6.57
       },
       {
-        "code": "3653",
-        "name": "健策",
-        "weight": 4.23
-      },
-      {
-        "code": "3037",
-        "name": "欣興",
-        "weight": 3.91
+        "code": "3017",
+        "name": "奇鋐",
+        "weight": 6.45
       },
       {
         "code": "2383",
         "name": "台光電",
-        "weight": 3.64
+        "weight": 5.21
+      },
+      {
+        "code": "3653",
+        "name": "健策",
+        "weight": 4.6
+      },
+      {
+        "code": "3037",
+        "name": "欣興",
+        "weight": 4.59
       },
       {
         "code": "3443",
         "name": "創意",
-        "weight": 3.43
+        "weight": 4.29
       },
       {
         "code": "6223",
         "name": "旺矽",
-        "weight": 3.07
+        "weight": 3.95
       },
       {
         "code": "1303",
         "name": "南亞",
-        "weight": 3.06
-      },
-      {
-        "code": "6669",
-        "name": "緯穎",
-        "weight": 2.68
-      },
-      {
-        "code": "2327",
-        "name": "國巨*",
-        "weight": 2.55
-      },
-      {
-        "code": "3665",
-        "name": "貿聯-KY",
-        "weight": 2.06
-      },
-      {
-        "code": "2308",
-        "name": "台達電",
-        "weight": 2.05
+        "weight": 3.17
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 1.99
+        "weight": 2.77
       },
       {
-        "code": "3189",
-        "name": "景碩",
-        "weight": 1.87
+        "code": "2327",
+        "name": "國巨*",
+        "weight": 2.7
       },
       {
-        "code": "8046",
-        "name": "南電",
-        "weight": 1.81
-      },
-      {
-        "code": "2345",
-        "name": "智邦",
-        "weight": 1.65
-      },
-      {
-        "code": "5274",
-        "name": "信驊",
-        "weight": 1.46
+        "code": "6669",
+        "name": "緯穎",
+        "weight": 2.41
       },
       {
         "code": "8996",
         "name": "高力",
-        "weight": 1.46
+        "weight": 1.96
+      },
+      {
+        "code": "3189",
+        "name": "景碩",
+        "weight": 1.93
+      },
+      {
+        "code": "8046",
+        "name": "南電",
+        "weight": 1.8
+      },
+      {
+        "code": "5274",
+        "name": "信驊",
+        "weight": 1.75
+      },
+      {
+        "code": "2308",
+        "name": "台達電",
+        "weight": 1.68
+      },
+      {
+        "code": "2345",
+        "name": "智邦",
+        "weight": 1.57
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "weight": 1.5
       },
       {
         "code": "3008",
         "name": "大立光",
-        "weight": 1.34
+        "weight": 1.32
       },
       {
         "code": "2368",
         "name": "金像電",
-        "weight": 0.88
-      },
-      {
-        "code": "202612TX",
-        "name": "台指期貨",
-        "weight": 0.83
-      },
-      {
-        "code": "2408",
-        "name": "南亞科",
-        "weight": 0.73
+        "weight": 0.87
       },
       {
         "code": "3661",
         "name": "世芯-KY",
-        "weight": 0.64
+        "weight": 0.86
+      },
+      {
+        "code": "2408",
+        "name": "南亞科",
+        "weight": 0.8
+      },
+      {
+        "code": "2313",
+        "name": "華通",
+        "weight": 0.78
       },
       {
         "code": "2449",
         "name": "京元電子",
+        "weight": 0.64
+      },
+      {
+        "code": "1560",
+        "name": "中砂",
         "weight": 0.62
       },
       {
         "code": "2317",
         "name": "鴻海",
-        "weight": 0.59
-      },
-      {
-        "code": "2882",
-        "name": "國泰金",
-        "weight": 0.58
+        "weight": 0.57
       },
       {
         "code": "6805",
         "name": "富世達",
-        "weight": 0.5
-      },
-      {
-        "code": "1560",
-        "name": "中砂",
-        "weight": 0.44
-      },
-      {
-        "code": "2059",
-        "name": "川湖",
-        "weight": 0.44
+        "weight": 0.56
       },
       {
         "code": "6515",
         "name": "穎崴",
-        "weight": 0.36
+        "weight": 0.53
       },
       {
-        "code": "2313",
-        "name": "華通",
-        "weight": 0.31
+        "code": "2882",
+        "name": "國泰金",
+        "weight": 0.52
       },
       {
-        "code": "3450",
-        "name": "聯鈞",
-        "weight": 0.24
+        "code": "2059",
+        "name": "川湖",
+        "weight": 0.43
+      },
+      {
+        "code": "2360",
+        "name": "致茂",
+        "weight": 0.23
+      },
+      {
+        "code": "6442",
+        "name": "光聖",
+        "weight": 0.2
       },
       {
         "code": "3044",
@@ -2642,34 +2680,19 @@
         "weight": 0.18
       },
       {
-        "code": "6442",
-        "name": "光聖",
-        "weight": 0.18
-      },
-      {
         "code": "2891",
         "name": "中信金",
-        "weight": 0.17
+        "weight": 0.15
       },
       {
-        "code": "2360",
-        "name": "致茂",
+        "code": "6488",
+        "name": "環球晶",
         "weight": 0.11
       },
       {
         "code": "2883",
         "name": "凱基金",
-        "weight": 0.1
-      },
-      {
-        "code": "6488",
-        "name": "環球晶",
-        "weight": 0.1
-      },
-      {
-        "code": "6285",
-        "name": "啟碁",
-        "weight": 0.06
+        "weight": 0.09
       },
       {
         "code": "2379",
@@ -2679,7 +2702,12 @@
       {
         "code": "2455",
         "name": "全新",
-        "weight": 0.05
+        "weight": 0.06
+      },
+      {
+        "code": "6285",
+        "name": "啟碁",
+        "weight": 0.06
       },
       {
         "code": "1717",
@@ -2687,166 +2715,181 @@
         "weight": 0.04
       }
     ],
-    "holding_count": 43,
-    "weight_coverage_pct": 79.11,
+    "holding_count": 41,
+    "weight_coverage_pct": 84.53,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00981A": {
     "etf": "00981A",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00981A/fundholding",
-    "fetched_at": "2026-11-30T16:53:50.617402+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:21.534391+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 15.85
+        "weight": 15.92
       },
       {
         "code": "2454",
         "name": "聯發科",
-        "weight": 7.76
-      },
-      {
-        "code": "3017",
-        "name": "奇鋐",
-        "weight": 7.61
+        "weight": 8.82
       },
       {
         "code": "2383",
         "name": "台光電",
-        "weight": 5.41
+        "weight": 8.46
+      },
+      {
+        "code": "3017",
+        "name": "奇鋐",
+        "weight": 7.69
       },
       {
         "code": "3037",
         "name": "欣興",
-        "weight": 4.59
-      },
-      {
-        "code": "2345",
-        "name": "智邦",
-        "weight": 4.51
-      },
-      {
-        "code": "3653",
-        "name": "健策",
-        "weight": 4.48
-      },
-      {
-        "code": "202612TX",
-        "name": "台指期貨",
-        "weight": 4.34
+        "weight": 5.72
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "weight": 4.09
+        "weight": 5.53
       },
       {
         "code": "6223",
         "name": "旺矽",
-        "weight": 3.98
+        "weight": 4.86
+      },
+      {
+        "code": "3653",
+        "name": "健策",
+        "weight": 4.69
+      },
+      {
+        "code": "2345",
+        "name": "智邦",
+        "weight": 4.39
+      },
+      {
+        "code": "202612TX",
+        "name": "台指期貨",
+        "weight": 4.35
       },
       {
         "code": "2308",
         "name": "台達電",
-        "weight": 3.28
-      },
-      {
-        "code": "2368",
-        "name": "金像電",
-        "weight": 3.08
+        "weight": 3.39
       },
       {
         "code": "2327",
         "name": "國巨*",
-        "weight": 2.91
+        "weight": 3.15
       },
       {
-        "code": "3665",
-        "name": "貿聯-KY",
-        "weight": 2.71
-      },
-      {
-        "code": "6274",
-        "name": "台燿",
-        "weight": 2.0
+        "code": "2368",
+        "name": "金像電",
+        "weight": 2.79
       },
       {
         "code": "3443",
         "name": "創意",
-        "weight": 1.93
+        "weight": 2.76
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "weight": 2.63
+      },
+      {
+        "code": "6274",
+        "name": "台燿",
+        "weight": 2.12
       },
       {
         "code": "2303",
         "name": "聯電",
-        "weight": 1.9
+        "weight": 1.93
       },
       {
-        "code": "6669",
-        "name": "緯穎",
-        "weight": 1.9
+        "code": "3189",
+        "name": "景碩",
+        "weight": 1.24
       },
       {
         "code": "6805",
         "name": "富世達",
-        "weight": 1.09
-      },
-      {
-        "code": "8046",
-        "name": "南電",
-        "weight": 0.88
-      },
-      {
-        "code": "3231",
-        "name": "緯創",
-        "weight": 0.83
+        "weight": 1.24
       },
       {
         "code": "5274",
         "name": "信驊",
-        "weight": 0.71
+        "weight": 0.88
+      },
+      {
+        "code": "6669",
+        "name": "緯穎",
+        "weight": 0.85
+      },
+      {
+        "code": "3231",
+        "name": "緯創",
+        "weight": 0.82
       },
       {
         "code": "2449",
         "name": "京元電子",
-        "weight": 0.5
-      },
-      {
-        "code": "6510",
-        "name": "精測",
-        "weight": 0.4
-      },
-      {
-        "code": "2317",
-        "name": "鴻海",
-        "weight": 0.37
+        "weight": 0.56
       },
       {
         "code": "8996",
         "name": "高力",
-        "weight": 0.32
+        "weight": 0.45
+      },
+      {
+        "code": "6510",
+        "name": "精測",
+        "weight": 0.44
+      },
+      {
+        "code": "2317",
+        "name": "鴻海",
+        "weight": 0.36
       },
       {
         "code": "3264",
         "name": "欣銓",
-        "weight": 0.28
-      },
-      {
-        "code": "2891",
-        "name": "中信金",
-        "weight": 0.23
+        "weight": 0.3
       },
       {
         "code": "6271",
         "name": "同欣電",
-        "weight": 0.22
+        "weight": 0.27
+      },
+      {
+        "code": "2891",
+        "name": "中信金",
+        "weight": 0.21
+      },
+      {
+        "code": "3533",
+        "name": "嘉澤",
+        "weight": 0.21
       },
       {
         "code": "2618",
         "name": "長榮航",
-        "weight": 0.16
+        "weight": 0.19
+      },
+      {
+        "code": "6278",
+        "name": "台表科",
+        "weight": 0.15
+      },
+      {
+        "code": "4979",
+        "name": "華星光",
+        "weight": 0.11
       },
       {
         "code": "6191",
@@ -2854,29 +2897,29 @@
         "weight": 0.1
       },
       {
-        "code": "4979",
-        "name": "華星光",
-        "weight": 0.09
-      },
-      {
         "code": "6515",
         "name": "穎崴",
-        "weight": 0.08
-      },
-      {
-        "code": "8358",
-        "name": "金居",
-        "weight": 0.06
+        "weight": 0.09
       },
       {
         "code": "1560",
         "name": "中砂",
-        "weight": 0.05
+        "weight": 0.09
       },
       {
-        "code": "1590",
-        "name": "亞德客-KY",
-        "weight": 0.03
+        "code": "8358",
+        "name": "金居",
+        "weight": 0.07
+      },
+      {
+        "code": "2301",
+        "name": "光寶科",
+        "weight": 0.04
+      },
+      {
+        "code": "2313",
+        "name": "華通",
+        "weight": 0.04
       },
       {
         "code": "2002",
@@ -2884,79 +2927,89 @@
         "weight": 0.03
       },
       {
-        "code": "2313",
-        "name": "華通",
+        "code": "1590",
+        "name": "亞德客-KY",
         "weight": 0.03
       },
       {
         "code": "6187",
         "name": "萬潤",
         "weight": 0.03
+      },
+      {
+        "code": "4551",
+        "name": "智伸科",
+        "weight": 0.01
       }
     ],
-    "holding_count": 39,
-    "weight_coverage_pct": 88.82,
+    "holding_count": 43,
+    "weight_coverage_pct": 98.01,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00631L": {
     "etf": "00631L",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00631L/fundholding",
-    "fetched_at": "2026-11-30T16:53:51.567383+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:22.321536+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "202612TX",
         "name": "臺股期貨",
-        "weight": 160.72
+        "weight": 152.39
       },
       {
         "code": "2330",
         "name": "台積電",
-        "weight": 34.64
+        "weight": 35.82
+      },
+      {
+        "code": "202612CDF",
+        "name": "台積電期貨",
+        "weight": 7.63
       },
       {
         "code": "202612NYF",
         "name": "台灣50ETF股票期貨",
-        "weight": 4.19
+        "weight": 5.86
       }
     ],
-    "holding_count": 3,
-    "weight_coverage_pct": 199.55,
+    "holding_count": 4,
+    "weight_coverage_pct": 201.7,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00685L": {
     "etf": "00685L",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00685L/fundholding",
-    "fetched_at": "2026-11-30T16:53:52.542544+08:00",
-    "as_of": "20261127",
+    "fetched_at": "2026-12-07T16:48:23.149746+08:00",
+    "as_of": "20261207",
     "holdings": [
       {
         "code": "202612TX",
         "name": "台指期",
-        "weight": 200.37
+        "weight": 200.93
       }
     ],
     "holding_count": 1,
-    "weight_coverage_pct": 200.37,
+    "weight_coverage_pct": 200.93,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   },
   "00632R": {
     "etf": "00632R",
     "source": "cmoney.tw",
     "source_url": "https://www.cmoney.tw/etf/tw/00632R/fundholding",
-    "fetched_at": "2026-11-30T16:53:53.516058+08:00",
-    "as_of": "20261130",
+    "fetched_at": "2026-12-07T16:48:23.939175+08:00",
+    "as_of": "20261204",
     "holdings": [
       {
         "code": "202612TX",
         "name": "臺股期貨",
-        "weight": 101.7
+        "weight": 98.46
       }
     ],
     "holding_count": 1,
-    "weight_coverage_pct": 101.7,
+    "weight_coverage_pct": 98.46,
     "note": "Full disclosed shareholding from CMoney fundholding API (DtNo=59449513); coverage may be <100% due to cash/other."
   }
 }

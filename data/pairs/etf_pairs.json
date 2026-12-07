@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T16:53:54.944417+08:00",
+  "updated_at": "2026-12-07T16:48:27.755153+08:00",
   "timezone": "Asia/Taipei",
   "universe": [
     "0050",
@@ -44,7 +44,7 @@
     },
     "disclaimer": "For relative-value research only. Not investment advice. Not risk-free arbitrage. Creation/redemption is institutional."
   },
-  "pair_count": 12,
+  "pair_count": 13,
   "pairs": [
     {
       "a": "0050",
@@ -105,93 +105,93 @@
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 59.81,
-          "weight_b": 59.69,
-          "min_weight": 59.69
+          "weight_a": 59.57,
+          "weight_b": 59.57,
+          "min_weight": 59.57
         },
         {
           "code": "2454",
-          "weight_a": 6.08,
-          "weight_b": 6.31,
-          "min_weight": 6.08
+          "weight_a": 6.12,
+          "weight_b": 6.26,
+          "min_weight": 6.12
         },
         {
           "code": "2317",
-          "weight_a": 3.0,
+          "weight_a": 2.94,
           "weight_b": 2.98,
-          "min_weight": 2.98
+          "min_weight": 2.94
         },
         {
           "code": "2308",
-          "weight_a": 2.44,
-          "weight_b": 2.41,
-          "min_weight": 2.41
+          "weight_a": 2.5,
+          "weight_b": 2.38,
+          "min_weight": 2.38
         },
         {
           "code": "3711",
-          "weight_a": 1.91,
-          "weight_b": 2.0,
-          "min_weight": 1.91
+          "weight_a": 2.07,
+          "weight_b": 2.05,
+          "min_weight": 2.05
         },
         {
           "code": "1303",
-          "weight_a": 1.33,
-          "weight_b": 1.37,
+          "weight_a": 1.4,
+          "weight_b": 1.33,
+          "min_weight": 1.33
+        },
+        {
+          "code": "2383",
+          "weight_a": 1.4,
+          "weight_b": 1.33,
           "min_weight": 1.33
         },
         {
           "code": "2891",
-          "weight_a": 1.37,
-          "weight_b": 1.31,
-          "min_weight": 1.31
+          "weight_a": 1.21,
+          "weight_b": 1.24,
+          "min_weight": 1.21
         },
         {
           "code": "2881",
-          "weight_a": 1.31,
-          "weight_b": 1.26,
-          "min_weight": 1.26
-        },
-        {
-          "code": "2383",
           "weight_a": 1.17,
-          "weight_b": 1.24,
+          "weight_b": 1.19,
           "min_weight": 1.17
         },
         {
           "code": "2303",
           "weight_a": 1.15,
-          "weight_b": 1.15,
+          "weight_b": 1.16,
           "min_weight": 1.15
         },
         {
-          "code": "2882",
-          "weight_a": 1.09,
+          "code": "3037",
+          "weight_a": 1.12,
           "weight_b": 1.07,
           "min_weight": 1.07
         },
         {
-          "code": "3017",
-          "weight_a": 1.01,
-          "weight_b": 1.04,
-          "min_weight": 1.01
+          "code": "2882",
+          "weight_a": 0.99,
+          "weight_b": 1.02,
+          "min_weight": 0.99
         },
         {
-          "code": "3037",
-          "weight_a": 0.96,
-          "weight_b": 1.0,
-          "min_weight": 0.96
+          "code": "3017",
+          "weight_a": 0.99,
+          "weight_b": 0.94,
+          "min_weight": 0.94
         },
         {
           "code": "2887",
-          "weight_a": 0.91,
-          "weight_b": 0.87,
-          "min_weight": 0.87
+          "weight_a": 0.85,
+          "weight_b": 0.85,
+          "min_weight": 0.85
         },
         {
           "code": "2345",
-          "weight_a": 0.86,
-          "weight_b": 0.86,
-          "min_weight": 0.86
+          "weight_a": 0.85,
+          "weight_b": 0.82,
+          "min_weight": 0.82
         }
       ],
       "only_a_sample": [
@@ -202,9 +202,9 @@
         "202612WTXZ6F"
       ],
       "weighted_min_overlap_pct": 99.21,
-      "coverage_a_pct": 100.01,
-      "coverage_b_pct": 100.02,
-      "within_top_overlap_pct": 99.2001,
+      "coverage_a_pct": 99.99,
+      "coverage_b_pct": 100.01,
+      "within_top_overlap_pct": 99.2199,
       "holding_count_a": 52,
       "holding_count_b": 51,
       "source_a": "https://www.cmoney.tw/etf/tw/0050/fundholding",
@@ -218,184 +218,231 @@
       "universe_overlap": 1.0,
       "qualify_reason": "same_official_index+within_top>=70.0+weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.3,
-      "premium_b": -0.61,
-      "premium_gap_a_minus_b": 0.31,
-      "price_a": 96.9,
-      "price_b": 217.35,
-      "nav_a": 97.19,
-      "nav_b": 218.68,
+      "premium_a": 0.36,
+      "premium_b": 0.42,
+      "premium_gap_a_minus_b": -0.06,
+      "price_a": 91.65,
+      "price_b": 206.3,
+      "nav_a": 91.32,
+      "nav_b": 205.44,
       "gap_interesting": false,
       "relative_hint": "—"
     },
     {
-      "a": "0052",
-      "b": "006208",
-      "common_count": 26,
+      "a": "006208",
+      "b": "009816",
+      "common_count": 9,
       "common_codes": [
-        "2301",
-        "2303",
+        "2308",
         "2317",
-        "2327",
         "2330",
-        "2344",
-        "2357",
-        "2368",
-        "2382",
-        "2383",
-        "2395",
-        "2408",
-        "2449",
+        "2412",
         "2454",
-        "3008",
-        "3017",
-        "3037",
-        "3231",
-        "3443",
-        "3653",
-        "3665",
-        "3711",
-        "4958",
-        "6669",
-        "7769",
-        "8046"
+        "2881",
+        "2882",
+        "2891",
+        "3711"
       ],
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 67.03,
-          "weight_b": 59.69,
-          "min_weight": 59.69
+          "weight_a": 59.57,
+          "weight_b": 43.0,
+          "min_weight": 43.0
         },
         {
           "code": "2454",
-          "weight_a": 7.09,
-          "weight_b": 6.31,
-          "min_weight": 6.31
+          "weight_a": 6.26,
+          "weight_b": 6.05,
+          "min_weight": 6.05
         },
         {
           "code": "2317",
-          "weight_a": 3.35,
-          "weight_b": 2.98,
-          "min_weight": 2.98
+          "weight_a": 2.98,
+          "weight_b": 2.87,
+          "min_weight": 2.87
+        },
+        {
+          "code": "2308",
+          "weight_a": 2.38,
+          "weight_b": 2.62,
+          "min_weight": 2.38
         },
         {
           "code": "3711",
-          "weight_a": 2.25,
+          "weight_a": 2.05,
           "weight_b": 2.0,
           "min_weight": 2.0
         },
         {
-          "code": "2383",
-          "weight_a": 1.39,
-          "weight_b": 1.24,
+          "code": "2891",
+          "weight_a": 1.24,
+          "weight_b": 3.48,
           "min_weight": 1.24
         },
         {
-          "code": "2303",
-          "weight_a": 1.29,
-          "weight_b": 1.15,
-          "min_weight": 1.15
+          "code": "2881",
+          "weight_a": 1.19,
+          "weight_b": 3.74,
+          "min_weight": 1.19
         },
         {
-          "code": "3017",
-          "weight_a": 1.17,
-          "weight_b": 1.04,
-          "min_weight": 1.04
+          "code": "2882",
+          "weight_a": 1.02,
+          "weight_b": 2.66,
+          "min_weight": 1.02
         },
         {
-          "code": "3037",
-          "weight_a": 1.13,
-          "weight_b": 1.0,
-          "min_weight": 1.0
-        },
-        {
-          "code": "2382",
-          "weight_a": 0.88,
-          "weight_b": 0.79,
-          "min_weight": 0.79
-        },
-        {
-          "code": "2327",
-          "weight_a": 0.71,
-          "weight_b": 0.63,
-          "min_weight": 0.63
-        },
-        {
-          "code": "2357",
-          "weight_a": 0.67,
-          "weight_b": 0.59,
-          "min_weight": 0.59
-        },
-        {
-          "code": "6669",
-          "weight_a": 0.65,
-          "weight_b": 0.58,
-          "min_weight": 0.58
-        },
-        {
-          "code": "3231",
-          "weight_a": 0.61,
-          "weight_b": 0.54,
-          "min_weight": 0.54
-        },
-        {
-          "code": "3653",
-          "weight_a": 0.55,
-          "weight_b": 0.49,
-          "min_weight": 0.49
-        },
-        {
-          "code": "3443",
-          "weight_a": 0.54,
-          "weight_b": 0.48,
-          "min_weight": 0.48
+          "code": "2412",
+          "weight_a": 0.72,
+          "weight_b": 2.3,
+          "min_weight": 0.72
         }
       ],
       "only_a_sample": [
-        "202612WTEZ6F",
-        "202612WVHFZ6F",
-        "2313",
-        "2324",
-        "2337",
-        "2347",
-        "2353",
-        "2354"
-      ],
-      "only_b_sample": [
         "1216",
         "1303",
         "202612WTXZ6F",
         "2059",
-        "2308",
-        "2345",
-        "2360",
-        "2412"
+        "2301",
+        "2303",
+        "2327",
+        "2344"
       ],
-      "weighted_min_overlap_pct": 83.27,
-      "coverage_a_pct": 100.04,
-      "coverage_b_pct": 100.02,
-      "within_top_overlap_pct": 83.2533,
-      "holding_count_a": 74,
-      "holding_count_b": 51,
-      "source_a": "https://www.cmoney.tw/etf/tw/0052/fundholding",
-      "source_b": "https://www.cmoney.tw/etf/tw/006208/fundholding",
+      "only_b_sample": [],
+      "weighted_min_overlap_pct": 60.47,
+      "coverage_a_pct": 100.01,
+      "coverage_b_pct": 68.72,
+      "within_top_overlap_pct": 87.9948,
+      "holding_count_a": 51,
+      "holding_count_b": 9,
+      "source_a": "https://www.cmoney.tw/etf/tw/006208/fundholding",
+      "source_b": "https://www.pocket.tw/etf/tw/009816",
       "method": "full_holdings_weighted_min",
-      "name_a": "富邦科技",
-      "name_b": "富邦台50",
+      "name_a": "富邦台50",
+      "name_b": "凱基台灣TOP50",
       "same_index": false,
       "index_name": null,
       "index_evidence": null,
       "universe_overlap": null,
       "qualify_reason": "within_top>=70.0+weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.83,
-      "premium_b": -0.61,
-      "premium_gap_a_minus_b": -0.22,
-      "price_a": 56.0,
-      "price_b": 217.35,
-      "nav_a": 56.47,
-      "nav_b": 218.68,
+      "premium_a": 0.42,
+      "premium_b": 0.37,
+      "premium_gap_a_minus_b": 0.05,
+      "price_a": 206.3,
+      "price_b": 13.48,
+      "nav_a": 205.44,
+      "nav_b": 13.43,
+      "gap_interesting": false,
+      "relative_hint": "—"
+    },
+    {
+      "a": "0050",
+      "b": "009816",
+      "common_count": 9,
+      "common_codes": [
+        "2308",
+        "2317",
+        "2330",
+        "2412",
+        "2454",
+        "2881",
+        "2882",
+        "2891",
+        "3711"
+      ],
+      "common_detail": [
+        {
+          "code": "2330",
+          "weight_a": 59.57,
+          "weight_b": 43.0,
+          "min_weight": 43.0
+        },
+        {
+          "code": "2454",
+          "weight_a": 6.12,
+          "weight_b": 6.05,
+          "min_weight": 6.05
+        },
+        {
+          "code": "2317",
+          "weight_a": 2.94,
+          "weight_b": 2.87,
+          "min_weight": 2.87
+        },
+        {
+          "code": "2308",
+          "weight_a": 2.5,
+          "weight_b": 2.62,
+          "min_weight": 2.5
+        },
+        {
+          "code": "3711",
+          "weight_a": 2.07,
+          "weight_b": 2.0,
+          "min_weight": 2.0
+        },
+        {
+          "code": "2891",
+          "weight_a": 1.21,
+          "weight_b": 3.48,
+          "min_weight": 1.21
+        },
+        {
+          "code": "2881",
+          "weight_a": 1.17,
+          "weight_b": 3.74,
+          "min_weight": 1.17
+        },
+        {
+          "code": "2882",
+          "weight_a": 0.99,
+          "weight_b": 2.66,
+          "min_weight": 0.99
+        },
+        {
+          "code": "2412",
+          "weight_a": 0.66,
+          "weight_b": 2.3,
+          "min_weight": 0.66
+        }
+      ],
+      "only_a_sample": [
+        "1216",
+        "1303",
+        "202612NYF",
+        "202612TX",
+        "2059",
+        "2301",
+        "2303",
+        "2327"
+      ],
+      "only_b_sample": [],
+      "weighted_min_overlap_pct": 60.45,
+      "coverage_a_pct": 99.99,
+      "coverage_b_pct": 68.72,
+      "within_top_overlap_pct": 87.9657,
+      "holding_count_a": 52,
+      "holding_count_b": 9,
+      "source_a": "https://www.cmoney.tw/etf/tw/0050/fundholding",
+      "source_b": "https://www.pocket.tw/etf/tw/009816",
+      "method": "full_holdings_weighted_min",
+      "name_a": "元大台灣50",
+      "name_b": "凱基台灣TOP50",
+      "same_index": false,
+      "index_name": null,
+      "index_evidence": null,
+      "universe_overlap": null,
+      "qualify_reason": "within_top>=70.0+weighted_min>=40.0",
+      "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
+      "premium_a": 0.36,
+      "premium_b": 0.37,
+      "premium_gap_a_minus_b": -0.01,
+      "price_a": 91.65,
+      "price_b": 13.48,
+      "nav_a": 91.32,
+      "nav_b": 13.43,
       "gap_interesting": false,
       "relative_hint": "—"
     },
@@ -434,33 +481,33 @@
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 59.81,
-          "weight_b": 67.03,
-          "min_weight": 59.81
+          "weight_a": 59.57,
+          "weight_b": 66.79,
+          "min_weight": 59.57
         },
         {
           "code": "2454",
-          "weight_a": 6.08,
-          "weight_b": 7.09,
-          "min_weight": 6.08
+          "weight_a": 6.12,
+          "weight_b": 6.87,
+          "min_weight": 6.12
         },
         {
           "code": "2317",
-          "weight_a": 3.0,
-          "weight_b": 3.35,
-          "min_weight": 3.0
+          "weight_a": 2.94,
+          "weight_b": 3.3,
+          "min_weight": 2.94
         },
         {
           "code": "3711",
-          "weight_a": 1.91,
-          "weight_b": 2.25,
-          "min_weight": 1.91
+          "weight_a": 2.07,
+          "weight_b": 2.33,
+          "min_weight": 2.07
         },
         {
           "code": "2383",
-          "weight_a": 1.17,
-          "weight_b": 1.39,
-          "min_weight": 1.17
+          "weight_a": 1.4,
+          "weight_b": 1.57,
+          "min_weight": 1.4
         },
         {
           "code": "2303",
@@ -469,58 +516,58 @@
           "min_weight": 1.15
         },
         {
-          "code": "3017",
-          "weight_a": 1.01,
-          "weight_b": 1.17,
-          "min_weight": 1.01
+          "code": "3037",
+          "weight_a": 1.12,
+          "weight_b": 1.26,
+          "min_weight": 1.12
         },
         {
-          "code": "3037",
-          "weight_a": 0.96,
-          "weight_b": 1.13,
-          "min_weight": 0.96
+          "code": "3017",
+          "weight_a": 0.99,
+          "weight_b": 1.11,
+          "min_weight": 0.99
         },
         {
           "code": "2382",
-          "weight_a": 0.83,
-          "weight_b": 0.88,
-          "min_weight": 0.83
+          "weight_a": 0.77,
+          "weight_b": 0.87,
+          "min_weight": 0.77
         },
         {
           "code": "2327",
-          "weight_a": 0.61,
-          "weight_b": 0.71,
-          "min_weight": 0.61
+          "weight_a": 0.65,
+          "weight_b": 0.73,
+          "min_weight": 0.65
         },
         {
           "code": "2357",
-          "weight_a": 0.61,
-          "weight_b": 0.67,
-          "min_weight": 0.61
-        },
-        {
-          "code": "6669",
           "weight_a": 0.58,
           "weight_b": 0.65,
           "min_weight": 0.58
         },
         {
-          "code": "3231",
-          "weight_a": 0.55,
-          "weight_b": 0.61,
-          "min_weight": 0.55
-        },
-        {
-          "code": "3653",
-          "weight_a": 0.48,
-          "weight_b": 0.55,
-          "min_weight": 0.48
-        },
-        {
           "code": "3443",
-          "weight_a": 0.46,
-          "weight_b": 0.54,
-          "min_weight": 0.46
+          "weight_a": 0.58,
+          "weight_b": 0.66,
+          "min_weight": 0.58
+        },
+        {
+          "code": "3231",
+          "weight_a": 0.53,
+          "weight_b": 0.6,
+          "min_weight": 0.53
+        },
+        {
+          "code": "6669",
+          "weight_a": 0.52,
+          "weight_b": 0.58,
+          "min_weight": 0.52
+        },
+        {
+          "code": "2408",
+          "weight_a": 0.5,
+          "weight_b": 0.56,
+          "min_weight": 0.5
         }
       ],
       "only_a_sample": [
@@ -543,10 +590,10 @@
         "2353",
         "2354"
       ],
-      "weighted_min_overlap_pct": 82.85,
-      "coverage_a_pct": 100.01,
-      "coverage_b_pct": 100.04,
-      "within_top_overlap_pct": 82.8417,
+      "weighted_min_overlap_pct": 83.24,
+      "coverage_a_pct": 99.99,
+      "coverage_b_pct": 100.01,
+      "within_top_overlap_pct": 83.2483,
       "holding_count_a": 52,
       "holding_count_b": 74,
       "source_a": "https://www.cmoney.tw/etf/tw/0050/fundholding",
@@ -560,23 +607,193 @@
       "universe_overlap": null,
       "qualify_reason": "within_top>=70.0+weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.3,
-      "premium_b": -0.83,
-      "premium_gap_a_minus_b": 0.53,
-      "price_a": 96.9,
-      "price_b": 56.0,
-      "nav_a": 97.19,
-      "nav_b": 56.47,
+      "premium_a": 0.36,
+      "premium_b": -0.23,
+      "premium_gap_a_minus_b": 0.59,
+      "price_a": 91.65,
+      "price_b": 53.0,
+      "nav_a": 91.32,
+      "nav_b": 53.12,
+      "gap_interesting": false,
+      "relative_hint": "—"
+    },
+    {
+      "a": "0052",
+      "b": "006208",
+      "common_count": 26,
+      "common_codes": [
+        "2301",
+        "2303",
+        "2317",
+        "2327",
+        "2330",
+        "2344",
+        "2357",
+        "2368",
+        "2382",
+        "2383",
+        "2395",
+        "2408",
+        "2449",
+        "2454",
+        "3008",
+        "3017",
+        "3037",
+        "3231",
+        "3443",
+        "3653",
+        "3665",
+        "3711",
+        "4958",
+        "6669",
+        "7769",
+        "8046"
+      ],
+      "common_detail": [
+        {
+          "code": "2330",
+          "weight_a": 66.79,
+          "weight_b": 59.57,
+          "min_weight": 59.57
+        },
+        {
+          "code": "2454",
+          "weight_a": 6.87,
+          "weight_b": 6.26,
+          "min_weight": 6.26
+        },
+        {
+          "code": "2317",
+          "weight_a": 3.3,
+          "weight_b": 2.98,
+          "min_weight": 2.98
+        },
+        {
+          "code": "3711",
+          "weight_a": 2.33,
+          "weight_b": 2.05,
+          "min_weight": 2.05
+        },
+        {
+          "code": "2383",
+          "weight_a": 1.57,
+          "weight_b": 1.33,
+          "min_weight": 1.33
+        },
+        {
+          "code": "2303",
+          "weight_a": 1.29,
+          "weight_b": 1.16,
+          "min_weight": 1.16
+        },
+        {
+          "code": "3037",
+          "weight_a": 1.26,
+          "weight_b": 1.07,
+          "min_weight": 1.07
+        },
+        {
+          "code": "3017",
+          "weight_a": 1.11,
+          "weight_b": 0.94,
+          "min_weight": 0.94
+        },
+        {
+          "code": "2382",
+          "weight_a": 0.87,
+          "weight_b": 0.79,
+          "min_weight": 0.79
+        },
+        {
+          "code": "2327",
+          "weight_a": 0.73,
+          "weight_b": 0.65,
+          "min_weight": 0.65
+        },
+        {
+          "code": "3443",
+          "weight_a": 0.66,
+          "weight_b": 0.59,
+          "min_weight": 0.59
+        },
+        {
+          "code": "2357",
+          "weight_a": 0.65,
+          "weight_b": 0.58,
+          "min_weight": 0.58
+        },
+        {
+          "code": "3231",
+          "weight_a": 0.6,
+          "weight_b": 0.54,
+          "min_weight": 0.54
+        },
+        {
+          "code": "6669",
+          "weight_a": 0.58,
+          "weight_b": 0.51,
+          "min_weight": 0.51
+        },
+        {
+          "code": "2408",
+          "weight_a": 0.56,
+          "weight_b": 0.49,
+          "min_weight": 0.49
+        }
+      ],
+      "only_a_sample": [
+        "202612WTEZ6F",
+        "202612WVHFZ6F",
+        "2313",
+        "2324",
+        "2337",
+        "2347",
+        "2353",
+        "2354"
+      ],
+      "only_b_sample": [
+        "1216",
+        "1303",
+        "202612WTXZ6F",
+        "2059",
+        "2308",
+        "2345",
+        "2360",
+        "2412"
+      ],
+      "weighted_min_overlap_pct": 83.18,
+      "coverage_a_pct": 100.01,
+      "coverage_b_pct": 100.01,
+      "within_top_overlap_pct": 83.1717,
+      "holding_count_a": 74,
+      "holding_count_b": 51,
+      "source_a": "https://www.cmoney.tw/etf/tw/0052/fundholding",
+      "source_b": "https://www.cmoney.tw/etf/tw/006208/fundholding",
+      "method": "full_holdings_weighted_min",
+      "name_a": "富邦科技",
+      "name_b": "富邦台50",
+      "same_index": false,
+      "index_name": null,
+      "index_evidence": null,
+      "universe_overlap": null,
+      "qualify_reason": "within_top>=70.0+weighted_min>=40.0",
+      "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
+      "premium_a": -0.23,
+      "premium_b": 0.42,
+      "premium_gap_a_minus_b": -0.65,
+      "price_a": 53.0,
+      "price_b": 206.3,
+      "nav_a": 53.12,
+      "nav_b": 205.44,
       "gap_interesting": false,
       "relative_hint": "—"
     },
     {
       "a": "00403A",
       "b": "00981A",
-      "common_count": 26,
+      "common_count": 25,
       "common_codes": [
         "1560",
-        "202612TX",
         "2308",
         "2313",
         "2317",
@@ -590,6 +807,7 @@
         "2891",
         "3017",
         "3037",
+        "3189",
         "3443",
         "3653",
         "3665",
@@ -599,98 +817,97 @@
         "6515",
         "6669",
         "6805",
-        "8046",
         "8996"
       ],
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 16.04,
-          "weight_b": 15.85,
-          "min_weight": 15.85
-        },
-        {
-          "code": "3017",
-          "weight_a": 6.56,
-          "weight_b": 7.61,
-          "min_weight": 6.56
+          "weight_a": 15.95,
+          "weight_b": 15.92,
+          "min_weight": 15.92
         },
         {
           "code": "2454",
-          "weight_a": 6.04,
-          "weight_b": 7.76,
-          "min_weight": 6.04
+          "weight_a": 6.57,
+          "weight_b": 8.82,
+          "min_weight": 6.57
         },
         {
-          "code": "3653",
-          "weight_a": 4.23,
-          "weight_b": 4.48,
-          "min_weight": 4.23
-        },
-        {
-          "code": "3037",
-          "weight_a": 3.91,
-          "weight_b": 4.59,
-          "min_weight": 3.91
+          "code": "3017",
+          "weight_a": 6.45,
+          "weight_b": 7.69,
+          "min_weight": 6.45
         },
         {
           "code": "2383",
-          "weight_a": 3.64,
-          "weight_b": 5.41,
-          "min_weight": 3.64
+          "weight_a": 5.21,
+          "weight_b": 8.46,
+          "min_weight": 5.21
+        },
+        {
+          "code": "3653",
+          "weight_a": 4.6,
+          "weight_b": 4.69,
+          "min_weight": 4.6
+        },
+        {
+          "code": "3037",
+          "weight_a": 4.59,
+          "weight_b": 5.72,
+          "min_weight": 4.59
         },
         {
           "code": "6223",
-          "weight_a": 3.07,
-          "weight_b": 3.98,
-          "min_weight": 3.07
-        },
-        {
-          "code": "2327",
-          "weight_a": 2.55,
-          "weight_b": 2.91,
-          "min_weight": 2.55
-        },
-        {
-          "code": "3665",
-          "weight_a": 2.06,
-          "weight_b": 2.71,
-          "min_weight": 2.06
-        },
-        {
-          "code": "2308",
-          "weight_a": 2.05,
-          "weight_b": 3.28,
-          "min_weight": 2.05
+          "weight_a": 3.95,
+          "weight_b": 4.86,
+          "min_weight": 3.95
         },
         {
           "code": "3711",
-          "weight_a": 1.99,
-          "weight_b": 4.09,
-          "min_weight": 1.99
+          "weight_a": 2.77,
+          "weight_b": 5.53,
+          "min_weight": 2.77
         },
         {
           "code": "3443",
-          "weight_a": 3.43,
-          "weight_b": 1.93,
-          "min_weight": 1.93
+          "weight_a": 4.29,
+          "weight_b": 2.76,
+          "min_weight": 2.76
         },
         {
-          "code": "6669",
-          "weight_a": 2.68,
-          "weight_b": 1.9,
-          "min_weight": 1.9
+          "code": "2327",
+          "weight_a": 2.7,
+          "weight_b": 3.15,
+          "min_weight": 2.7
+        },
+        {
+          "code": "2308",
+          "weight_a": 1.68,
+          "weight_b": 3.39,
+          "min_weight": 1.68
         },
         {
           "code": "2345",
-          "weight_a": 1.65,
-          "weight_b": 4.51,
-          "min_weight": 1.65
+          "weight_a": 1.57,
+          "weight_b": 4.39,
+          "min_weight": 1.57
         },
         {
-          "code": "2368",
-          "weight_a": 0.88,
-          "weight_b": 3.08,
+          "code": "3665",
+          "weight_a": 1.5,
+          "weight_b": 2.63,
+          "min_weight": 1.5
+        },
+        {
+          "code": "3189",
+          "weight_a": 1.93,
+          "weight_b": 1.24,
+          "min_weight": 1.24
+        },
+        {
+          "code": "5274",
+          "weight_a": 1.75,
+          "weight_b": 0.88,
           "min_weight": 0.88
         }
       ],
@@ -707,19 +924,19 @@
       "only_b_sample": [
         "1590",
         "2002",
+        "202612TX",
+        "2301",
         "2303",
         "2618",
         "3231",
-        "3264",
-        "4979",
-        "6187"
+        "3264"
       ],
-      "weighted_min_overlap_pct": 62.75,
-      "coverage_a_pct": 79.11,
-      "coverage_b_pct": 88.82,
-      "within_top_overlap_pct": 79.3199,
-      "holding_count_a": 43,
-      "holding_count_b": 39,
+      "weighted_min_overlap_pct": 66.41,
+      "coverage_a_pct": 84.53,
+      "coverage_b_pct": 98.01,
+      "within_top_overlap_pct": 78.5638,
+      "holding_count_a": 41,
+      "holding_count_b": 43,
       "source_a": "https://www.cmoney.tw/etf/tw/00403A/fundholding",
       "source_b": "https://www.cmoney.tw/etf/tw/00981A/fundholding",
       "method": "full_holdings_weighted_min",
@@ -731,179 +948,13 @@
       "universe_overlap": null,
       "qualify_reason": "within_top>=70.0+weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.24,
-      "premium_b": -0.04,
-      "premium_gap_a_minus_b": -0.2,
-      "price_a": 8.32,
-      "price_b": 23.04,
-      "nav_a": 8.34,
-      "nav_b": 23.05,
-      "gap_interesting": false,
-      "relative_hint": "—"
-    },
-    {
-      "a": "006208",
-      "b": "00881",
-      "common_count": 21,
-      "common_codes": [
-        "2059",
-        "2303",
-        "2308",
-        "2317",
-        "2330",
-        "2345",
-        "2360",
-        "2368",
-        "2382",
-        "2383",
-        "2449",
-        "2454",
-        "3008",
-        "3017",
-        "3037",
-        "3045",
-        "3231",
-        "3665",
-        "4904",
-        "4958",
-        "8046"
-      ],
-      "common_detail": [
-        {
-          "code": "2330",
-          "weight_a": 59.69,
-          "weight_b": 45.53,
-          "min_weight": 45.53
-        },
-        {
-          "code": "2454",
-          "weight_a": 6.31,
-          "weight_b": 10.24,
-          "min_weight": 6.31
-        },
-        {
-          "code": "2317",
-          "weight_a": 2.98,
-          "weight_b": 4.95,
-          "min_weight": 2.98
-        },
-        {
-          "code": "2308",
-          "weight_a": 2.41,
-          "weight_b": 4.31,
-          "min_weight": 2.41
-        },
-        {
-          "code": "2383",
-          "weight_a": 1.24,
-          "weight_b": 2.41,
-          "min_weight": 1.24
-        },
-        {
-          "code": "2303",
-          "weight_a": 1.15,
-          "weight_b": 1.87,
-          "min_weight": 1.15
-        },
-        {
-          "code": "3017",
-          "weight_a": 1.04,
-          "weight_b": 2.68,
-          "min_weight": 1.04
-        },
-        {
-          "code": "3037",
-          "weight_a": 1.0,
-          "weight_b": 1.81,
-          "min_weight": 1.0
-        },
-        {
-          "code": "2345",
-          "weight_a": 0.86,
-          "weight_b": 2.48,
-          "min_weight": 0.86
-        },
-        {
-          "code": "2382",
-          "weight_a": 0.79,
-          "weight_b": 2.58,
-          "min_weight": 0.79
-        },
-        {
-          "code": "3231",
-          "weight_a": 0.54,
-          "weight_b": 1.76,
-          "min_weight": 0.54
-        },
-        {
-          "code": "2360",
-          "weight_a": 0.46,
-          "weight_b": 1.33,
-          "min_weight": 0.46
-        },
-        {
-          "code": "3008",
-          "weight_a": 0.46,
-          "weight_b": 1.27,
-          "min_weight": 0.46
-        },
-        {
-          "code": "2059",
-          "weight_a": 0.45,
-          "weight_b": 1.57,
-          "min_weight": 0.45
-        },
-        {
-          "code": "2368",
-          "weight_a": 0.38,
-          "weight_b": 1.1,
-          "min_weight": 0.38
-        }
-      ],
-      "only_a_sample": [
-        "1216",
-        "1303",
-        "202612WTXZ6F",
-        "2301",
-        "2327",
-        "2344",
-        "2357",
-        "2395"
-      ],
-      "only_b_sample": [
-        "202612TX",
-        "2313",
-        "2379",
-        "3034",
-        "3044",
-        "3081",
-        "3189",
-        "6223"
-      ],
-      "weighted_min_overlap_pct": 67.1,
-      "coverage_a_pct": 100.02,
-      "coverage_b_pct": 100.01,
-      "within_top_overlap_pct": 67.0933,
-      "holding_count_a": 51,
-      "holding_count_b": 31,
-      "source_a": "https://www.cmoney.tw/etf/tw/006208/fundholding",
-      "source_b": "https://www.cmoney.tw/etf/tw/00881/fundholding",
-      "method": "full_holdings_weighted_min",
-      "name_a": "富邦台50",
-      "name_b": "國泰台灣科技龍頭",
-      "same_index": false,
-      "index_name": null,
-      "index_evidence": null,
-      "universe_overlap": null,
-      "qualify_reason": "weighted_min>=40.0",
-      "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.61,
-      "premium_b": 0.21,
-      "premium_gap_a_minus_b": -0.82,
-      "price_a": 217.35,
-      "price_b": 42.99,
-      "nav_a": 218.68,
-      "nav_b": 42.9,
+      "premium_a": -0.88,
+      "premium_b": -1.11,
+      "premium_gap_a_minus_b": 0.23,
+      "price_a": 7.87,
+      "price_b": 21.3,
+      "nav_a": 7.94,
+      "nav_b": 21.54,
       "gap_interesting": false,
       "relative_hint": "—"
     },
@@ -938,93 +989,93 @@
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 59.81,
-          "weight_b": 45.53,
-          "min_weight": 45.53
+          "weight_a": 59.57,
+          "weight_b": 45.04,
+          "min_weight": 45.04
         },
         {
           "code": "2454",
-          "weight_a": 6.08,
-          "weight_b": 10.24,
-          "min_weight": 6.08
+          "weight_a": 6.12,
+          "weight_b": 10.22,
+          "min_weight": 6.12
         },
         {
           "code": "2317",
-          "weight_a": 3.0,
-          "weight_b": 4.95,
-          "min_weight": 3.0
+          "weight_a": 2.94,
+          "weight_b": 4.81,
+          "min_weight": 2.94
         },
         {
           "code": "2308",
-          "weight_a": 2.44,
-          "weight_b": 4.31,
-          "min_weight": 2.44
+          "weight_a": 2.5,
+          "weight_b": 4.39,
+          "min_weight": 2.5
         },
         {
           "code": "2383",
-          "weight_a": 1.17,
-          "weight_b": 2.41,
-          "min_weight": 1.17
+          "weight_a": 1.4,
+          "weight_b": 2.85,
+          "min_weight": 1.4
         },
         {
           "code": "2303",
           "weight_a": 1.15,
-          "weight_b": 1.87,
+          "weight_b": 1.86,
           "min_weight": 1.15
         },
         {
-          "code": "3017",
-          "weight_a": 1.01,
-          "weight_b": 2.68,
-          "min_weight": 1.01
+          "code": "3037",
+          "weight_a": 1.12,
+          "weight_b": 2.11,
+          "min_weight": 1.12
         },
         {
-          "code": "3037",
-          "weight_a": 0.96,
-          "weight_b": 1.81,
-          "min_weight": 0.96
+          "code": "3017",
+          "weight_a": 0.99,
+          "weight_b": 2.6,
+          "min_weight": 0.99
         },
         {
           "code": "2345",
-          "weight_a": 0.86,
-          "weight_b": 2.48,
-          "min_weight": 0.86
+          "weight_a": 0.85,
+          "weight_b": 2.38,
+          "min_weight": 0.85
         },
         {
           "code": "2382",
-          "weight_a": 0.83,
-          "weight_b": 2.58,
-          "min_weight": 0.83
+          "weight_a": 0.77,
+          "weight_b": 2.39,
+          "min_weight": 0.77
         },
         {
           "code": "3231",
-          "weight_a": 0.55,
-          "weight_b": 1.76,
-          "min_weight": 0.55
+          "weight_a": 0.53,
+          "weight_b": 1.7,
+          "min_weight": 0.53
+        },
+        {
+          "code": "2360",
+          "weight_a": 0.51,
+          "weight_b": 1.53,
+          "min_weight": 0.51
         },
         {
           "code": "3008",
           "weight_a": 0.45,
-          "weight_b": 1.27,
+          "weight_b": 1.26,
           "min_weight": 0.45
-        },
-        {
-          "code": "2360",
-          "weight_a": 0.44,
-          "weight_b": 1.33,
-          "min_weight": 0.44
         },
         {
           "code": "2059",
           "weight_a": 0.43,
-          "weight_b": 1.57,
+          "weight_b": 1.54,
           "min_weight": 0.43
         },
         {
-          "code": "2368",
-          "weight_a": 0.36,
-          "weight_b": 1.1,
-          "min_weight": 0.36
+          "code": "4958",
+          "weight_a": 0.35,
+          "weight_b": 1.04,
+          "min_weight": 0.35
         }
       ],
       "only_a_sample": [
@@ -1047,10 +1098,10 @@
         "6223",
         "6274"
       ],
-      "weighted_min_overlap_pct": 66.88,
-      "coverage_a_pct": 100.01,
+      "weighted_min_overlap_pct": 66.78,
+      "coverage_a_pct": 99.99,
       "coverage_b_pct": 100.01,
-      "within_top_overlap_pct": 66.8733,
+      "within_top_overlap_pct": 66.7867,
       "holding_count_a": 52,
       "holding_count_b": 31,
       "source_a": "https://www.cmoney.tw/etf/tw/0050/fundholding",
@@ -1064,13 +1115,179 @@
       "universe_overlap": null,
       "qualify_reason": "weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.3,
-      "premium_b": 0.21,
-      "premium_gap_a_minus_b": -0.51,
-      "price_a": 96.9,
-      "price_b": 42.99,
-      "nav_a": 97.19,
-      "nav_b": 42.9,
+      "premium_a": 0.36,
+      "premium_b": -0.17,
+      "premium_gap_a_minus_b": 0.53,
+      "price_a": 91.65,
+      "price_b": 40.2,
+      "nav_a": 91.32,
+      "nav_b": 40.27,
+      "gap_interesting": false,
+      "relative_hint": "—"
+    },
+    {
+      "a": "006208",
+      "b": "00881",
+      "common_count": 21,
+      "common_codes": [
+        "2059",
+        "2303",
+        "2308",
+        "2317",
+        "2330",
+        "2345",
+        "2360",
+        "2368",
+        "2382",
+        "2383",
+        "2449",
+        "2454",
+        "3008",
+        "3017",
+        "3037",
+        "3045",
+        "3231",
+        "3665",
+        "4904",
+        "4958",
+        "8046"
+      ],
+      "common_detail": [
+        {
+          "code": "2330",
+          "weight_a": 59.57,
+          "weight_b": 45.04,
+          "min_weight": 45.04
+        },
+        {
+          "code": "2454",
+          "weight_a": 6.26,
+          "weight_b": 10.22,
+          "min_weight": 6.26
+        },
+        {
+          "code": "2317",
+          "weight_a": 2.98,
+          "weight_b": 4.81,
+          "min_weight": 2.98
+        },
+        {
+          "code": "2308",
+          "weight_a": 2.38,
+          "weight_b": 4.39,
+          "min_weight": 2.38
+        },
+        {
+          "code": "2383",
+          "weight_a": 1.33,
+          "weight_b": 2.85,
+          "min_weight": 1.33
+        },
+        {
+          "code": "2303",
+          "weight_a": 1.16,
+          "weight_b": 1.86,
+          "min_weight": 1.16
+        },
+        {
+          "code": "3037",
+          "weight_a": 1.07,
+          "weight_b": 2.11,
+          "min_weight": 1.07
+        },
+        {
+          "code": "3017",
+          "weight_a": 0.94,
+          "weight_b": 2.6,
+          "min_weight": 0.94
+        },
+        {
+          "code": "2345",
+          "weight_a": 0.82,
+          "weight_b": 2.38,
+          "min_weight": 0.82
+        },
+        {
+          "code": "2382",
+          "weight_a": 0.79,
+          "weight_b": 2.39,
+          "min_weight": 0.79
+        },
+        {
+          "code": "3231",
+          "weight_a": 0.54,
+          "weight_b": 1.7,
+          "min_weight": 0.54
+        },
+        {
+          "code": "2360",
+          "weight_a": 0.49,
+          "weight_b": 1.53,
+          "min_weight": 0.49
+        },
+        {
+          "code": "3008",
+          "weight_a": 0.44,
+          "weight_b": 1.26,
+          "min_weight": 0.44
+        },
+        {
+          "code": "2059",
+          "weight_a": 0.41,
+          "weight_b": 1.54,
+          "min_weight": 0.41
+        },
+        {
+          "code": "4958",
+          "weight_a": 0.33,
+          "weight_b": 1.04,
+          "min_weight": 0.33
+        }
+      ],
+      "only_a_sample": [
+        "1216",
+        "1303",
+        "202612WTXZ6F",
+        "2301",
+        "2327",
+        "2344",
+        "2357",
+        "2395"
+      ],
+      "only_b_sample": [
+        "202612TX",
+        "2313",
+        "2379",
+        "3034",
+        "3044",
+        "3081",
+        "3189",
+        "6223"
+      ],
+      "weighted_min_overlap_pct": 66.44,
+      "coverage_a_pct": 100.01,
+      "coverage_b_pct": 100.01,
+      "within_top_overlap_pct": 66.4334,
+      "holding_count_a": 51,
+      "holding_count_b": 31,
+      "source_a": "https://www.cmoney.tw/etf/tw/006208/fundholding",
+      "source_b": "https://www.cmoney.tw/etf/tw/00881/fundholding",
+      "method": "full_holdings_weighted_min",
+      "name_a": "富邦台50",
+      "name_b": "國泰台灣科技龍頭",
+      "same_index": false,
+      "index_name": null,
+      "index_evidence": null,
+      "universe_overlap": null,
+      "qualify_reason": "weighted_min>=40.0",
+      "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
+      "premium_a": 0.42,
+      "premium_b": -0.17,
+      "premium_gap_a_minus_b": 0.59,
+      "price_a": 206.3,
+      "price_b": 40.2,
+      "nav_a": 205.44,
+      "nav_b": 40.27,
       "gap_interesting": false,
       "relative_hint": "—"
     },
@@ -1104,92 +1321,92 @@
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 67.03,
-          "weight_b": 45.53,
-          "min_weight": 45.53
+          "weight_a": 66.79,
+          "weight_b": 45.04,
+          "min_weight": 45.04
         },
         {
           "code": "2454",
-          "weight_a": 7.09,
-          "weight_b": 10.24,
-          "min_weight": 7.09
+          "weight_a": 6.87,
+          "weight_b": 10.22,
+          "min_weight": 6.87
         },
         {
           "code": "2317",
-          "weight_a": 3.35,
-          "weight_b": 4.95,
-          "min_weight": 3.35
+          "weight_a": 3.3,
+          "weight_b": 4.81,
+          "min_weight": 3.3
         },
         {
           "code": "2383",
-          "weight_a": 1.39,
-          "weight_b": 2.41,
-          "min_weight": 1.39
+          "weight_a": 1.57,
+          "weight_b": 2.85,
+          "min_weight": 1.57
         },
         {
           "code": "2303",
           "weight_a": 1.29,
-          "weight_b": 1.87,
+          "weight_b": 1.86,
           "min_weight": 1.29
         },
         {
-          "code": "3017",
-          "weight_a": 1.17,
-          "weight_b": 2.68,
-          "min_weight": 1.17
+          "code": "3037",
+          "weight_a": 1.26,
+          "weight_b": 2.11,
+          "min_weight": 1.26
         },
         {
-          "code": "3037",
-          "weight_a": 1.13,
-          "weight_b": 1.81,
-          "min_weight": 1.13
+          "code": "3017",
+          "weight_a": 1.11,
+          "weight_b": 2.6,
+          "min_weight": 1.11
         },
         {
           "code": "2382",
-          "weight_a": 0.88,
-          "weight_b": 2.58,
-          "min_weight": 0.88
+          "weight_a": 0.87,
+          "weight_b": 2.39,
+          "min_weight": 0.87
         },
         {
           "code": "3231",
-          "weight_a": 0.61,
-          "weight_b": 1.76,
-          "min_weight": 0.61
+          "weight_a": 0.6,
+          "weight_b": 1.7,
+          "min_weight": 0.6
         },
         {
           "code": "3008",
-          "weight_a": 0.52,
-          "weight_b": 1.27,
-          "min_weight": 0.52
-        },
-        {
-          "code": "2368",
-          "weight_a": 0.43,
-          "weight_b": 1.1,
-          "min_weight": 0.43
+          "weight_a": 0.5,
+          "weight_b": 1.26,
+          "min_weight": 0.5
         },
         {
           "code": "2379",
-          "weight_a": 0.43,
-          "weight_b": 1.27,
-          "min_weight": 0.43
-        },
-        {
-          "code": "3665",
-          "weight_a": 0.39,
-          "weight_b": 1.08,
-          "min_weight": 0.39
+          "weight_a": 0.41,
+          "weight_b": 1.12,
+          "min_weight": 0.41
         },
         {
           "code": "4958",
+          "weight_a": 0.39,
+          "weight_b": 1.04,
+          "min_weight": 0.39
+        },
+        {
+          "code": "2368",
+          "weight_a": 0.37,
+          "weight_b": 0.98,
+          "min_weight": 0.37
+        },
+        {
+          "code": "3665",
           "weight_a": 0.36,
-          "weight_b": 0.93,
+          "weight_b": 1.03,
           "min_weight": 0.36
         },
         {
           "code": "3034",
           "weight_a": 0.31,
-          "weight_b": 0.92,
+          "weight_b": 0.89,
           "min_weight": 0.31
         }
       ],
@@ -1213,10 +1430,10 @@
         "3081",
         "4904"
       ],
-      "weighted_min_overlap_pct": 66.35,
-      "coverage_a_pct": 100.04,
+      "weighted_min_overlap_pct": 65.75,
+      "coverage_a_pct": 100.01,
       "coverage_b_pct": 100.01,
-      "within_top_overlap_pct": 66.3434,
+      "within_top_overlap_pct": 65.7434,
       "holding_count_a": 74,
       "holding_count_b": 31,
       "source_a": "https://www.cmoney.tw/etf/tw/0052/fundholding",
@@ -1230,20 +1447,20 @@
       "universe_overlap": null,
       "qualify_reason": "weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.83,
-      "premium_b": 0.21,
-      "premium_gap_a_minus_b": -1.04,
-      "price_a": 56.0,
-      "price_b": 42.99,
-      "nav_a": 56.47,
-      "nav_b": 42.9,
+      "premium_a": -0.23,
+      "premium_b": -0.17,
+      "premium_gap_a_minus_b": -0.06,
+      "price_a": 53.0,
+      "price_b": 40.2,
+      "nav_a": 53.12,
+      "nav_b": 40.27,
       "gap_interesting": false,
       "relative_hint": "—"
     },
     {
       "a": "0056",
       "b": "00878",
-      "common_count": 24,
+      "common_count": 23,
       "common_codes": [
         "1216",
         "202612TX",
@@ -1255,7 +1472,6 @@
         "2379",
         "2382",
         "2454",
-        "2603",
         "2618",
         "2880",
         "2885",
@@ -1273,93 +1489,93 @@
       "common_detail": [
         {
           "code": "2891",
-          "weight_a": 4.46,
-          "weight_b": 10.45,
-          "min_weight": 4.46
+          "weight_a": 4.02,
+          "weight_b": 8.87,
+          "min_weight": 4.02
         },
         {
           "code": "2357",
-          "weight_a": 4.08,
-          "weight_b": 5.05,
-          "min_weight": 4.08
+          "weight_a": 3.98,
+          "weight_b": 4.4,
+          "min_weight": 3.98
         },
         {
           "code": "2886",
-          "weight_a": 3.79,
-          "weight_b": 3.98,
-          "min_weight": 3.79
+          "weight_a": 3.74,
+          "weight_b": 5.22,
+          "min_weight": 3.74
         },
         {
           "code": "2382",
-          "weight_a": 3.48,
-          "weight_b": 8.59,
-          "min_weight": 3.48
+          "weight_a": 3.3,
+          "weight_b": 8.35,
+          "min_weight": 3.3
         },
         {
           "code": "2880",
-          "weight_a": 4.41,
-          "weight_b": 3.02,
-          "min_weight": 3.02
-        },
-        {
-          "code": "1216",
-          "weight_a": 2.75,
-          "weight_b": 3.08,
-          "min_weight": 2.75
-        },
-        {
-          "code": "2379",
-          "weight_a": 2.66,
-          "weight_b": 3.23,
-          "min_weight": 2.66
+          "weight_a": 4.29,
+          "weight_b": 2.74,
+          "min_weight": 2.74
         },
         {
           "code": "2885",
-          "weight_a": 2.7,
-          "weight_b": 2.65,
-          "min_weight": 2.65
+          "weight_a": 2.66,
+          "weight_b": 2.81,
+          "min_weight": 2.66
         },
         {
-          "code": "2887",
-          "weight_a": 2.6,
-          "weight_b": 3.29,
-          "min_weight": 2.6
+          "code": "1216",
+          "weight_a": 2.61,
+          "weight_b": 3.19,
+          "min_weight": 2.61
         },
         {
-          "code": "3045",
-          "weight_a": 2.53,
-          "weight_b": 3.28,
-          "min_weight": 2.53
-        },
-        {
-          "code": "4904",
-          "weight_a": 2.5,
-          "weight_b": 2.73,
-          "min_weight": 2.5
-        },
-        {
-          "code": "2603",
-          "weight_a": 3.61,
-          "weight_b": 2.44,
-          "min_weight": 2.44
+          "code": "2890",
+          "weight_a": 4.39,
+          "weight_b": 2.61,
+          "min_weight": 2.61
         },
         {
           "code": "3231",
-          "weight_a": 3.74,
-          "weight_b": 2.35,
-          "min_weight": 2.35
+          "weight_a": 3.7,
+          "weight_b": 2.52,
+          "min_weight": 2.52
+        },
+        {
+          "code": "2887",
+          "weight_a": 2.45,
+          "weight_b": 2.69,
+          "min_weight": 2.45
+        },
+        {
+          "code": "3045",
+          "weight_a": 2.44,
+          "weight_b": 3.36,
+          "min_weight": 2.44
+        },
+        {
+          "code": "4904",
+          "weight_a": 2.41,
+          "weight_b": 2.74,
+          "min_weight": 2.41
+        },
+        {
+          "code": "2379",
+          "weight_a": 2.4,
+          "weight_b": 2.66,
+          "min_weight": 2.4
         },
         {
           "code": "2301",
-          "weight_a": 2.02,
-          "weight_b": 2.53,
-          "min_weight": 2.02
+          "weight_a": 2.2,
+          "weight_b": 3.33,
+          "min_weight": 2.2
         },
         {
           "code": "3034",
-          "weight_a": 1.82,
-          "weight_b": 2.24,
-          "min_weight": 1.82
+          "weight_a": 1.8,
+          "weight_b": 2.03,
+          "min_weight": 1.8
         }
       ],
       "only_a_sample": [
@@ -1380,14 +1596,14 @@
         "2912",
         "4958",
         "5347",
-        "5871"
+        "8299"
       ],
-      "weighted_min_overlap_pct": 54.07,
-      "coverage_a_pct": 99.93,
-      "coverage_b_pct": 100.13,
-      "within_top_overlap_pct": 54.1079,
+      "weighted_min_overlap_pct": 52.07,
+      "coverage_a_pct": 99.96,
+      "coverage_b_pct": 100.01,
+      "within_top_overlap_pct": 52.0908,
       "holding_count_a": 51,
-      "holding_count_b": 33,
+      "holding_count_b": 31,
       "source_a": "https://www.cmoney.tw/etf/tw/0056/fundholding",
       "source_b": "https://www.cmoney.tw/etf/tw/00878/fundholding",
       "method": "full_holdings_weighted_min",
@@ -1399,22 +1615,21 @@
       "universe_overlap": null,
       "qualify_reason": "weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.56,
-      "premium_b": -0.37,
-      "premium_gap_a_minus_b": -0.19,
-      "price_a": 48.19,
-      "price_b": 29.84,
-      "nav_a": 48.46,
-      "nav_b": 29.95,
+      "premium_a": 0.65,
+      "premium_b": 0.28,
+      "premium_gap_a_minus_b": 0.37,
+      "price_a": 46.57,
+      "price_b": 28.38,
+      "nav_a": 46.27,
+      "nav_b": 28.3,
       "gap_interesting": false,
       "relative_hint": "—"
     },
     {
       "a": "00403A",
       "b": "00881",
-      "common_count": 21,
+      "common_count": 20,
       "common_codes": [
-        "202612TX",
         "2059",
         "2308",
         "2313",
@@ -1439,91 +1654,91 @@
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 16.04,
-          "weight_b": 45.53,
-          "min_weight": 16.04
+          "weight_a": 15.95,
+          "weight_b": 45.04,
+          "min_weight": 15.95
         },
         {
           "code": "2454",
-          "weight_a": 6.04,
-          "weight_b": 10.24,
-          "min_weight": 6.04
-        },
-        {
-          "code": "3017",
-          "weight_a": 6.56,
-          "weight_b": 2.68,
-          "min_weight": 2.68
+          "weight_a": 6.57,
+          "weight_b": 10.22,
+          "min_weight": 6.57
         },
         {
           "code": "2383",
-          "weight_a": 3.64,
-          "weight_b": 2.41,
-          "min_weight": 2.41
+          "weight_a": 5.21,
+          "weight_b": 2.85,
+          "min_weight": 2.85
         },
         {
-          "code": "2308",
-          "weight_a": 2.05,
-          "weight_b": 4.31,
-          "min_weight": 2.05
+          "code": "3017",
+          "weight_a": 6.45,
+          "weight_b": 2.6,
+          "min_weight": 2.6
         },
         {
           "code": "3037",
-          "weight_a": 3.91,
-          "weight_b": 1.81,
-          "min_weight": 1.81
+          "weight_a": 4.59,
+          "weight_b": 2.11,
+          "min_weight": 2.11
+        },
+        {
+          "code": "2308",
+          "weight_a": 1.68,
+          "weight_b": 4.39,
+          "min_weight": 1.68
         },
         {
           "code": "2345",
-          "weight_a": 1.65,
-          "weight_b": 2.48,
-          "min_weight": 1.65
-        },
-        {
-          "code": "3008",
-          "weight_a": 1.34,
-          "weight_b": 1.27,
-          "min_weight": 1.27
+          "weight_a": 1.57,
+          "weight_b": 2.38,
+          "min_weight": 1.57
         },
         {
           "code": "6223",
-          "weight_a": 3.07,
-          "weight_b": 1.14,
-          "min_weight": 1.14
+          "weight_a": 3.95,
+          "weight_b": 1.38,
+          "min_weight": 1.38
+        },
+        {
+          "code": "3008",
+          "weight_a": 1.32,
+          "weight_b": 1.26,
+          "min_weight": 1.26
         },
         {
           "code": "3665",
-          "weight_a": 2.06,
-          "weight_b": 1.08,
-          "min_weight": 1.08
+          "weight_a": 1.5,
+          "weight_b": 1.03,
+          "min_weight": 1.03
         },
         {
           "code": "2368",
-          "weight_a": 0.88,
-          "weight_b": 1.1,
-          "min_weight": 0.88
+          "weight_a": 0.87,
+          "weight_b": 0.98,
+          "min_weight": 0.87
         },
         {
-          "code": "202612TX",
-          "weight_a": 0.83,
-          "weight_b": 1.42,
-          "min_weight": 0.83
+          "code": "2313",
+          "weight_a": 0.78,
+          "weight_b": 0.81,
+          "min_weight": 0.78
         },
         {
           "code": "2449",
-          "weight_a": 0.62,
-          "weight_b": 0.75,
-          "min_weight": 0.62
+          "weight_a": 0.64,
+          "weight_b": 0.78,
+          "min_weight": 0.64
         },
         {
           "code": "3189",
-          "weight_a": 1.87,
-          "weight_b": 0.61,
-          "min_weight": 0.61
+          "weight_a": 1.93,
+          "weight_b": 0.63,
+          "min_weight": 0.63
         },
         {
           "code": "8046",
-          "weight_a": 1.81,
+          "weight_a": 1.8,
           "weight_b": 0.6,
           "min_weight": 0.6
         }
@@ -1539,20 +1754,20 @@
         "2883"
       ],
       "only_b_sample": [
+        "202612TX",
         "2303",
         "2382",
         "3034",
         "3045",
         "3081",
         "3231",
-        "4904",
-        "4958"
+        "4904"
       ],
-      "weighted_min_overlap_pct": 41.4,
-      "coverage_a_pct": 79.11,
+      "weighted_min_overlap_pct": 41.99,
+      "coverage_a_pct": 84.53,
       "coverage_b_pct": 100.01,
-      "within_top_overlap_pct": 52.3322,
-      "holding_count_a": 43,
+      "within_top_overlap_pct": 49.6747,
+      "holding_count_a": 41,
       "holding_count_b": 31,
       "source_a": "https://www.cmoney.tw/etf/tw/00403A/fundholding",
       "source_b": "https://www.cmoney.tw/etf/tw/00881/fundholding",
@@ -1565,13 +1780,13 @@
       "universe_overlap": null,
       "qualify_reason": "weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.24,
-      "premium_b": 0.21,
-      "premium_gap_a_minus_b": -0.45,
-      "price_a": 8.32,
-      "price_b": 42.99,
-      "nav_a": 8.34,
-      "nav_b": 42.9,
+      "premium_a": -0.88,
+      "premium_b": -0.17,
+      "premium_gap_a_minus_b": -0.71,
+      "price_a": 7.87,
+      "price_b": 40.2,
+      "nav_a": 7.94,
+      "nav_b": 40.27,
       "gap_interesting": false,
       "relative_hint": "—"
     },
@@ -1593,102 +1808,102 @@
         "2454",
         "3017",
         "3037",
+        "3189",
         "3231",
         "3665",
         "6223",
-        "6274",
-        "8046"
+        "6274"
       ],
       "common_detail": [
         {
           "code": "2330",
-          "weight_a": 45.53,
-          "weight_b": 15.85,
-          "min_weight": 15.85
+          "weight_a": 45.04,
+          "weight_b": 15.92,
+          "min_weight": 15.92
         },
         {
           "code": "2454",
-          "weight_a": 10.24,
-          "weight_b": 7.76,
-          "min_weight": 7.76
+          "weight_a": 10.22,
+          "weight_b": 8.82,
+          "min_weight": 8.82
         },
         {
           "code": "2308",
-          "weight_a": 4.31,
-          "weight_b": 3.28,
-          "min_weight": 3.28
-        },
-        {
-          "code": "3017",
-          "weight_a": 2.68,
-          "weight_b": 7.61,
-          "min_weight": 2.68
-        },
-        {
-          "code": "2345",
-          "weight_a": 2.48,
-          "weight_b": 4.51,
-          "min_weight": 2.48
+          "weight_a": 4.39,
+          "weight_b": 3.39,
+          "min_weight": 3.39
         },
         {
           "code": "2383",
-          "weight_a": 2.41,
-          "weight_b": 5.41,
-          "min_weight": 2.41
+          "weight_a": 2.85,
+          "weight_b": 8.46,
+          "min_weight": 2.85
         },
         {
-          "code": "2303",
-          "weight_a": 1.87,
-          "weight_b": 1.9,
-          "min_weight": 1.87
+          "code": "3017",
+          "weight_a": 2.6,
+          "weight_b": 7.69,
+          "min_weight": 2.6
+        },
+        {
+          "code": "2345",
+          "weight_a": 2.38,
+          "weight_b": 4.39,
+          "min_weight": 2.38
         },
         {
           "code": "3037",
-          "weight_a": 1.81,
-          "weight_b": 4.59,
-          "min_weight": 1.81
+          "weight_a": 2.11,
+          "weight_b": 5.72,
+          "min_weight": 2.11
+        },
+        {
+          "code": "2303",
+          "weight_a": 1.86,
+          "weight_b": 1.93,
+          "min_weight": 1.86
         },
         {
           "code": "202612TX",
-          "weight_a": 1.42,
-          "weight_b": 4.34,
-          "min_weight": 1.42
+          "weight_a": 1.4,
+          "weight_b": 4.35,
+          "min_weight": 1.4
         },
         {
           "code": "6223",
-          "weight_a": 1.14,
-          "weight_b": 3.98,
-          "min_weight": 1.14
-        },
-        {
-          "code": "2368",
-          "weight_a": 1.1,
-          "weight_b": 3.08,
-          "min_weight": 1.1
+          "weight_a": 1.38,
+          "weight_b": 4.86,
+          "min_weight": 1.38
         },
         {
           "code": "3665",
-          "weight_a": 1.08,
-          "weight_b": 2.71,
-          "min_weight": 1.08
+          "weight_a": 1.03,
+          "weight_b": 2.63,
+          "min_weight": 1.03
+        },
+        {
+          "code": "2368",
+          "weight_a": 0.98,
+          "weight_b": 2.79,
+          "min_weight": 0.98
         },
         {
           "code": "3231",
-          "weight_a": 1.76,
-          "weight_b": 0.83,
-          "min_weight": 0.83
+          "weight_a": 1.7,
+          "weight_b": 0.82,
+          "min_weight": 0.82
         },
         {
           "code": "6274",
-          "weight_a": 0.72,
-          "weight_b": 2.0,
-          "min_weight": 0.72
+          "weight_a": 0.75,
+          "weight_b": 2.12,
+          "min_weight": 0.75
         },
         {
-          "code": "8046",
-          "weight_a": 0.6,
-          "weight_b": 0.88,
-          "min_weight": 0.6
+          "code": "3189",
+          "weight_a": 0.63,
+          "weight_b": 1.24,
+          "min_weight": 0.63
         }
       ],
       "only_a_sample": [
@@ -1705,18 +1920,18 @@
         "1560",
         "1590",
         "2002",
+        "2301",
         "2327",
         "2618",
         "2891",
-        "3264",
-        "3443"
+        "3264"
       ],
-      "weighted_min_overlap_pct": 45.93,
+      "weighted_min_overlap_pct": 47.88,
       "coverage_a_pct": 100.01,
-      "coverage_b_pct": 88.82,
-      "within_top_overlap_pct": 51.7113,
+      "coverage_b_pct": 98.01,
+      "within_top_overlap_pct": 48.8522,
       "holding_count_a": 31,
-      "holding_count_b": 39,
+      "holding_count_b": 43,
       "source_a": "https://www.cmoney.tw/etf/tw/00881/fundholding",
       "source_b": "https://www.cmoney.tw/etf/tw/00981A/fundholding",
       "method": "full_holdings_weighted_min",
@@ -1728,152 +1943,13 @@
       "universe_overlap": null,
       "qualify_reason": "weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": 0.21,
-      "premium_b": -0.04,
-      "premium_gap_a_minus_b": 0.25,
-      "price_a": 42.99,
-      "price_b": 23.04,
-      "nav_a": 42.9,
-      "nav_b": 23.05,
-      "gap_interesting": false,
-      "relative_hint": "—"
-    },
-    {
-      "a": "00878",
-      "b": "00919",
-      "common_count": 12,
-      "common_codes": [
-        "202612TX",
-        "2357",
-        "2379",
-        "2382",
-        "2603",
-        "2618",
-        "2881",
-        "2882",
-        "2887",
-        "2891",
-        "3034",
-        "5871"
-      ],
-      "common_detail": [
-        {
-          "code": "2891",
-          "weight_a": 10.45,
-          "weight_b": 11.33,
-          "min_weight": 10.45
-        },
-        {
-          "code": "2382",
-          "weight_a": 8.59,
-          "weight_b": 9.93,
-          "min_weight": 8.59
-        },
-        {
-          "code": "2357",
-          "weight_a": 5.05,
-          "weight_b": 5.47,
-          "min_weight": 5.05
-        },
-        {
-          "code": "2882",
-          "weight_a": 5.02,
-          "weight_b": 12.66,
-          "min_weight": 5.02
-        },
-        {
-          "code": "2887",
-          "weight_a": 3.29,
-          "weight_b": 7.86,
-          "min_weight": 3.29
-        },
-        {
-          "code": "2379",
-          "weight_a": 3.23,
-          "weight_b": 3.19,
-          "min_weight": 3.19
-        },
-        {
-          "code": "2881",
-          "weight_a": 2.9,
-          "weight_b": 15.07,
-          "min_weight": 2.9
-        },
-        {
-          "code": "2603",
-          "weight_a": 2.44,
-          "weight_b": 5.02,
-          "min_weight": 2.44
-        },
-        {
-          "code": "3034",
-          "weight_a": 2.24,
-          "weight_b": 2.81,
-          "min_weight": 2.24
-        },
-        {
-          "code": "2618",
-          "weight_a": 1.97,
-          "weight_b": 2.21,
-          "min_weight": 1.97
-        },
-        {
-          "code": "5871",
-          "weight_a": 0.76,
-          "weight_b": 1.42,
-          "min_weight": 0.76
-        },
-        {
-          "code": "202612TX",
-          "weight_a": 2.12,
-          "weight_b": 0.37,
-          "min_weight": 0.37
-        }
-      ],
-      "only_a_sample": [
-        "1216",
-        "2301",
-        "2303",
-        "2356",
-        "2376",
-        "2412",
-        "2454",
-        "2880"
-      ],
-      "only_b_sample": [
-        "1210",
-        "1319",
-        "1402",
-        "1477",
-        "2105",
-        "2211",
-        "2347",
-        "2385"
-      ],
-      "weighted_min_overlap_pct": 46.27,
-      "coverage_a_pct": 100.13,
-      "coverage_b_pct": 99.98,
-      "within_top_overlap_pct": 46.2793,
-      "holding_count_a": 33,
-      "holding_count_b": 41,
-      "source_a": "https://www.cmoney.tw/etf/tw/00878/fundholding",
-      "source_b": "https://www.cmoney.tw/etf/tw/00919/fundholding",
-      "method": "full_holdings_weighted_min",
-      "name_a": "國泰永續高股息(基金之配息來源可能為收益平準金且並無保證收益及配息)",
-      "name_b": "群益台灣精選高息",
-      "same_index": false,
-      "index_name": null,
-      "index_evidence": null,
-      "universe_overlap": null,
-      "qualify_reason": "weighted_min>=40.0",
-      "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.37,
-      "premium_b": -0.45,
-      "premium_gap_a_minus_b": 0.08,
-      "price_a": 29.84,
-      "price_b": 28.92,
-      "nav_a": 29.95,
-      "nav_b": 29.05,
+      "premium_a": -0.17,
+      "premium_b": -1.11,
+      "premium_gap_a_minus_b": 0.94,
+      "price_a": 40.2,
+      "price_b": 21.3,
+      "nav_a": 40.27,
+      "nav_b": 21.54,
       "gap_interesting": false,
       "relative_hint": "—"
     },
@@ -1902,94 +1978,94 @@
       ],
       "common_detail": [
         {
+          "code": "2890",
+          "weight_a": 4.39,
+          "weight_b": 4.68,
+          "min_weight": 4.39
+        },
+        {
           "code": "2891",
-          "weight_a": 4.46,
-          "weight_b": 6.31,
-          "min_weight": 4.46
+          "weight_a": 4.02,
+          "weight_b": 5.9,
+          "min_weight": 4.02
         },
         {
           "code": "2357",
-          "weight_a": 4.08,
-          "weight_b": 6.71,
-          "min_weight": 4.08
-        },
-        {
-          "code": "2890",
-          "weight_a": 3.94,
-          "weight_b": 4.24,
-          "min_weight": 3.94
-        },
-        {
-          "code": "2886",
-          "weight_a": 3.79,
-          "weight_b": 5.07,
-          "min_weight": 3.79
-        },
-        {
-          "code": "3231",
-          "weight_a": 3.74,
-          "weight_b": 4.72,
-          "min_weight": 3.74
+          "weight_a": 3.98,
+          "weight_b": 6.77,
+          "min_weight": 3.98
         },
         {
           "code": "2603",
-          "weight_a": 3.61,
-          "weight_b": 7.18,
-          "min_weight": 3.61
+          "weight_a": 3.77,
+          "weight_b": 7.77,
+          "min_weight": 3.77
+        },
+        {
+          "code": "2886",
+          "weight_a": 3.74,
+          "weight_b": 5.18,
+          "min_weight": 3.74
+        },
+        {
+          "code": "3231",
+          "weight_a": 3.7,
+          "weight_b": 4.76,
+          "min_weight": 3.7
         },
         {
           "code": "2382",
-          "weight_a": 3.48,
-          "weight_b": 4.28,
-          "min_weight": 3.48
+          "weight_a": 3.3,
+          "weight_b": 4.03,
+          "min_weight": 3.3
         },
         {
           "code": "2884",
-          "weight_a": 2.69,
-          "weight_b": 6.08,
-          "min_weight": 2.69
-        },
-        {
-          "code": "2379",
-          "weight_a": 2.66,
-          "weight_b": 4.63,
-          "min_weight": 2.66
+          "weight_a": 2.58,
+          "weight_b": 5.94,
+          "min_weight": 2.58
         },
         {
           "code": "2887",
-          "weight_a": 2.6,
-          "weight_b": 7.25,
-          "min_weight": 2.6
+          "weight_a": 2.45,
+          "weight_b": 6.96,
+          "min_weight": 2.45
+        },
+        {
+          "code": "2379",
+          "weight_a": 2.4,
+          "weight_b": 4.31,
+          "min_weight": 2.4
         },
         {
           "code": "2618",
-          "weight_a": 1.64,
-          "weight_b": 5.33,
-          "min_weight": 1.64
+          "weight_a": 1.59,
+          "weight_b": 5.59,
+          "min_weight": 1.59
         },
         {
           "code": "2376",
-          "weight_a": 1.24,
-          "weight_b": 3.04,
-          "min_weight": 1.24
+          "weight_a": 1.14,
+          "weight_b": 2.78,
+          "min_weight": 1.14
         },
         {
           "code": "3702",
           "weight_a": 0.86,
-          "weight_b": 2.56,
+          "weight_b": 2.53,
           "min_weight": 0.86
         },
         {
-          "code": "2377",
-          "weight_a": 0.74,
-          "weight_b": 1.44,
-          "min_weight": 0.74
+          "code": "2474",
+          "weight_a": 0.72,
+          "weight_b": 1.63,
+          "min_weight": 0.72
         },
         {
-          "code": "2474",
-          "weight_a": 0.74,
-          "weight_b": 1.51,
-          "min_weight": 0.74
+          "code": "2027",
+          "weight_a": 0.71,
+          "weight_b": 2.61,
+          "min_weight": 0.71
         }
       ],
       "only_a_sample": [
@@ -2012,10 +2088,10 @@
         "3293",
         "3706"
       ],
-      "weighted_min_overlap_pct": 41.52,
-      "coverage_a_pct": 99.93,
-      "coverage_b_pct": 99.57,
-      "within_top_overlap_pct": 41.6993,
+      "weighted_min_overlap_pct": 40.6,
+      "coverage_a_pct": 99.96,
+      "coverage_b_pct": 99.71,
+      "within_top_overlap_pct": 40.7181,
       "holding_count_a": 51,
       "holding_count_b": 30,
       "source_a": "https://www.cmoney.tw/etf/tw/0056/fundholding",
@@ -2029,13 +2105,13 @@
       "universe_overlap": null,
       "qualify_reason": "weighted_min>=40.0",
       "research_note": "Relative-value research only. High holdings overlap does NOT mean risk-free arbitrage (costs, residual, timing).",
-      "premium_a": -0.56,
-      "premium_b": -0.33,
-      "premium_gap_a_minus_b": -0.23,
-      "price_a": 48.19,
-      "price_b": 30.62,
-      "nav_a": 48.46,
-      "nav_b": 30.72,
+      "premium_a": 0.65,
+      "premium_b": 0.31,
+      "premium_gap_a_minus_b": 0.34,
+      "price_a": 46.57,
+      "price_b": 29.29,
+      "nav_a": 46.27,
+      "nav_b": 29.2,
       "gap_interesting": false,
       "relative_hint": "—"
     }

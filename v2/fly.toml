@@ -1,0 +1,29 @@
+# Fly.io — 1 台常駐機器，不自動縮到 0。費用約 US$2-5/月（視用量），
+# 免費額度已大幅縮減，請以 fly.io 帳單為準；不要假設免費。
+app = "etf-premium-monitor-v2"
+primary_region = "sin"
+
+[build]
+  dockerfile = "v2/Dockerfile"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[http_service]
+  internal_port = 8765
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  grace_period = "30s"
+  interval = "60s"
+  method = "GET"
+  path = "/health"
+  timeout = "10s"
+
+[mounts]
+  source = "etf_data"
+  destination = "/data"

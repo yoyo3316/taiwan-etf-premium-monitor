@@ -1,0 +1,21 @@
+[Unit]
+Description=Taiwan ETF premium monitor v2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/etf-monitor
+ExecStart=/usr/bin/python3 /opt/etf-monitor/v2/server.py --serve --host 127.0.0.1 --port 8765
+Restart=always
+RestartSec=10
+Environment=ETF_DATA_DIR=/opt/etf-monitor/data-v2
+# Secrets: put real values in /etc/etf-monitor.env (chmod 600, never commit)
+EnvironmentFile=/etc/etf-monitor.env
+# Resource limits (cost control)
+MemoryMax=512M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

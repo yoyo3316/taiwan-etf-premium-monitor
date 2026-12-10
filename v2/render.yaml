@@ -1,0 +1,17 @@
+# Render — 注意：Render 免費 Web Service 閒置 15 分鐘會休眠，不適合 24/7 監控。
+# 若用 Render，請選付費方案（約 US$7/月起）或改用 Oracle Always Free / Fly.io。
+# 此檔僅備用；首選部署見 DEPLOY.md。
+services:
+  - type: web
+    name: etf-premium-monitor-v2
+    env: docker
+    dockerfilePath: ./v2/Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DASHBOARD_URL
+        sync: false

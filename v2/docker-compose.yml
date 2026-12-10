@@ -1,0 +1,19 @@
+services:
+  etf-monitor:
+    build:
+      context: ..
+      dockerfile: v2/Dockerfile
+    container_name: etf-monitor-v2
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+      DASHBOARD_URL: ${DASHBOARD_URL:-}
+      DASHBOARD_TOKEN: ${DASHBOARD_TOKEN:-}
+    ports:
+      - "8765:8765"
+    volumes:
+      - etf-data:/data
+      - ../v2/config.json:/app/v2/config.json:ro
+volumes:
+  etf-data:

@@ -1,0 +1,1 @@
+{"premium_threshold": 3.0, "discount_threshold": -3.0, "data_max_age_minutes": 10, "cross_check_tolerance_pp": 0.05, "poll_seconds": 20, "idle_poll_seconds": 60, "cooldown_seconds": 1800, "expansion_pp": 1.0, "urgent_threshold": 5.0, "watchlist": null, "port": 8765}

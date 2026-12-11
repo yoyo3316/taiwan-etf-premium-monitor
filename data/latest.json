@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-11T23:52:16.278547+08:00",
+  "fetched_at": "2026-12-12T00:10:36.276207+08:00",
   "timezone": "Asia/Taipei",
   "session": {
-    "now": "2026-12-11T23:52:16.278547+08:00",
+    "now": "2026-12-12T00:10:36.276207+08:00",
     "timezone": "Asia/Taipei",
-    "is_trading_day": true,
+    "is_trading_day": false,
     "in_session": false,
     "is_premarket_watch": false,
-    "state": "after_market",
-    "reason": "收盤後",
+    "state": "closed_day",
+    "reason": "休市日（週末或國定假日）",
     "session": "08:50–13:30",
     "official_open": "09:00"
   },

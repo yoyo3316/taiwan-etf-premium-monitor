@@ -11,6 +11,14 @@ Single-file, stdlib-only service (no pip install needed):
     There is NO second official iNAV source with the same coverage: the
     fallback is retry + last-good snapshot clearly marked STALE, never a
     fabricated NAV. Price-only sources cannot produce a premium/discount.
+  * live price check: before 09:00 the all_etf.txt "market price" is still
+    yesterday's close, so a pre-market premium computed from it is fake.
+    Any breach candidate is therefore re-checked against TWSE real-time
+    quotes (mis.twse.com.tw getStockInfo.jsp, z = latest trade price):
+    no trade yet -> status no_trade, recorded but never alerted; a live
+    price that differs replaces the file price and the premium is
+    recomputed (official-g cross-check is skipped then, because g tracks
+    the file price, not the live price).
   * storage: SQLite (ticks, alerts, errors, heartbeats, daily stats).
     Ticks retained 30 days, daily aggregates kept.
   * notify: Telegram Bot API, retry x3 with backoff, per-code+direction lock,
@@ -61,6 +69,7 @@ LATEST_PATH = DATA_DIR / "latest.json"
 CONFIG_PATH = Path(os.environ.get("ETF_CONFIG") or (ROOT / "v2" / "config.json"))
 
 TWSE_URL = "https://mis.twse.com.tw/stock/data/all_etf.txt"
+TWSE_QUOTE_URL = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
 TWSE_HOLIDAY_URL = "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidayList"
 TWSE_PAGE = "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
 HEADERS = {
@@ -89,6 +98,7 @@ DEFAULT_CONFIG = {
     "poll_seconds": 20, "idle_poll_seconds": 60,
     "cooldown_seconds": 1800, "expansion_pp": 1.0,
     "urgent_threshold": 5.0, "watchlist": None, "port": 8765,
+    "live_price_check": True, "live_price_batch": 20,
 }
 log = logging.getLogger("etf-v2")
 
@@ -268,7 +278,125 @@ def evaluate(row: dict, cfg: dict, now: datetime) -> dict:
     return {**row, "premium_discount_pct": None if calc is None else round(calc, 4),
             "data_time_iso": dt.isoformat() if dt else None, "is_stale": stale,
             "status": status, "issues": issues, "alert_direction": direction,
+            "price_source": "all_etf",
             "source": "TWSE mis.twse.com.tw all_etf.txt"}
+
+
+def fetch_live_prices(codes: list[str], attempts: int = 3, timeout: int = 20, batch: int = 20) -> dict:
+    """Real-time trade prices from TWSE MIS getStockInfo.jsp.
+
+    Returns {code: {"price": float|None, "prev_close": float|None}}.
+    price is the latest trade price (z); if there is no trade yet but an
+    opening-auction price (o) exists, that is used instead — it is still a
+    real price from today. price is None only when neither exists, which
+    is exactly the pre-open case where all_etf.txt still shows yesterday's
+    close. Tries tse_ then otc_ for codes not found. Batches are kept
+    small (default 20): one big batch timed out at the 09:00 open.
+    A total failure returns {} and the caller decides (see apply_live_prices).
+    """
+    out: dict[str, dict] = {}
+    remaining = list(dict.fromkeys(codes))
+    if not remaining:
+        return out
+    for prefix in ("tse", "otc"):
+        if not remaining:
+            break
+        for i in range(0, len(remaining), batch):
+            chunk = remaining[i:i + batch]
+            ex_ch = "|".join(f"{prefix}_{c}.tw" for c in chunk)
+            url = f"{TWSE_QUOTE_URL}?ex_ch={urllib.parse.quote(ex_ch, safe='|._')}&json=1&delay=0"
+            for attempt in range(1, attempts + 1):
+                try:
+                    req = urllib.request.Request(url, headers=HEADERS, method="GET")
+                    with urllib.request.urlopen(req, timeout=timeout) as r:
+                        data = json.loads(r.read().decode("utf-8"))
+                    for m in data.get("msgArray") or []:
+                        code = str(m.get("c") or "").strip()
+                        if code:
+                            price = _f(m.get("z"))
+                            if price is None:
+                                price = _f(m.get("o"))
+                            out[code] = {"price": price, "prev_close": _f(m.get("y"))}
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("live quote %s attempt %d failed: %s", prefix, attempt, exc)
+                    if attempt < attempts:
+                        time.sleep(1)
+        found = set(out)
+        remaining = [c for c in remaining if c not in found]
+    return out
+
+
+def recheck_with_live(row: dict, live: dict | None, cfg: dict) -> dict:
+    """Pure re-check of one breach candidate against a live trade price."""
+    if live is None:
+        # Quote endpoint gave nothing for this code: keep the file price,
+        # do not invent a verdict.
+        return row
+    price = live.get("price")
+    if price is None:
+        # No trade yet today: the file price is yesterday's close, so any
+        # premium computed from it is not tradable. Record, never alert.
+        return {**row, "status": "no_trade", "issues": ["尚未成交（無即時成交價）"],
+                "alert_direction": None}
+    if row["market_price"] is not None and abs(price - row["market_price"]) < 1e-9:
+        return {**row, "price_source": "live_quote"}
+    calc = premium(price, row["estimated_nav"])
+    if calc is None:
+        return {**row, "status": "invalid", "issues": ["即時市價/淨值<=0"],
+                "alert_direction": None}
+    direction = None
+    if calc >= cfg["premium_threshold"]:
+        direction = "premium"
+    elif calc <= cfg["discount_threshold"]:
+        direction = "discount"
+    # Official g tracks the all_etf.txt file price, not the live price, so
+    # the g cross-check no longer applies once the price is replaced.
+    return {**row, "market_price": price,
+            "premium_discount_pct": round(calc, 4),
+            "status": "ok", "issues": [], "alert_direction": direction,
+            "price_source": "live_quote"}
+
+
+def apply_live_prices(evaluated: list[dict], cfg: dict, now: datetime | None = None, fetcher=None) -> list[dict]:
+    """Re-check breach candidates against real-time quotes.
+
+    Only candidates are checked (load control); non-breach rows use the
+    all_etf.txt price, which is a live trade price during the session.
+    If the quote endpoint fails completely, pre-market and the first 15
+    minutes after the open are fail-closed: candidates are marked
+    "unverified" and do not alert, because the file price there is still
+    yesterday's close. After 09:15 the file price is a live trade price
+    for anything that trades, so unverified rows keep their alert.
+    """
+    if not cfg.get("live_price_check", True):
+        return evaluated
+    cands = [r for r in evaluated if r["status"] == "ok" and r["alert_direction"]]
+    if not cands:
+        return evaluated
+    try:
+        live = (fetcher or (lambda codes: fetch_live_prices(codes, batch=cfg.get("live_price_batch", 20))))([r["code"] for r in cands])
+    except Exception as exc:  # noqa: BLE001
+        log.warning("live price check unavailable, keeping file prices: %s", exc)
+        live = {}
+    if not live:
+        when = now or now_taipei()
+        sess = session_state(when)
+        early = sess == "pre_market" or (sess == "open" and when.time() < dtime(9, 15))
+        if early:
+            log.warning("live price check returned no data in %s; suppressing %d unverified breach(es)", sess, len(cands))
+            by_code = {r["code"]: r for r in evaluated}
+            for r in cands:
+                by_code[r["code"]] = {**r, "status": "unverified",
+                                      "issues": ["即時報價無法對照，暫不告警"],
+                                      "alert_direction": None}
+            return [by_code[r["code"]] for r in evaluated]
+        log.warning("live price check returned no data after 09:15, keeping file prices")
+        return evaluated
+    by_code = {r["code"]: r for r in evaluated}
+    for r in cands:
+        by_code[r["code"]] = recheck_with_live(r, live.get(r["code"]), cfg)
+    return [by_code[r["code"]] for r in evaluated]
 
 
 # ---------- storage ----------
@@ -359,6 +487,7 @@ def alert_text(row: dict, kind: str, dash: str) -> str:
              f"折溢價：{row['premium_discount_pct']:+.2f}%" if row["premium_discount_pct"] is not None else "折溢價：N/A",
              f"資料時間：{row['data_time_iso'] or ''}",
              f"資料來源：TWSE {TWSE_PAGE}",
+             f"市價來源：{'即時報價（已對照）' if row.get('price_source') == 'live_quote' else 'TWSE ETF 檔案'}",
              f"狀態：{row['status']}",
              f"儀表板：{dash}" if dash else "儀表板：未設定 DASHBOARD_URL",
              "※僅供參考，非投資建議；本系統不下單"]
@@ -385,6 +514,7 @@ def run_cycle(cfg: dict, notify: bool = True) -> dict:
     if watch:
         rows = [r for r in rows if r["code"] in set(watch)]
     evaluated = [evaluate(r, cfg, now) for r in rows]
+    evaluated = apply_live_prices(evaluated, cfg, now)
     valid = sum(1 for r in evaluated if r["status"] == "ok")
     result.update({"ok": True, "total": len(evaluated), "valid": valid,
                    "latency_ms": latency, "source": "TWSE all_etf.txt"})
@@ -511,7 +641,7 @@ section{padding:0 16px 16px}
 <div class="controls"><input id="q" placeholder="搜尋代號或名稱，例如 0050 / 台灣50"><button onclick="load()" style="background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:9px 14px">更新</button></div>
 <section><canvas id="chart"></canvas><div class="sub">點一列看該檔當日折溢價走勢（每 20 秒一筆，保留 30 天）</div></section>
 <div class="wrap"><table><thead><tr><th>代號</th><th>名稱</th><th>市價</th><th>預估淨值</th><th>折溢價</th><th>狀態</th><th>資料時間</th></tr></thead><tbody id="rows"></tbody></table></div>
-<section><a href="/api/export.csv">匯出最新快照 CSV</a> · <a href="/health">健康檢查</a> · <a href="/api/alerts">通知紀錄</a> · <a href="/api/errors">錯誤紀錄</a><div class="sub">資料來源：TWSE mis.twse.com.tw all_etf.txt（官方）。折溢價=(市價/預估淨值-1)×100%，並與官方 g 欄交叉驗證（誤差&gt;0.05pp 不告警）。過期資料不告警、不冒充即時。僅供參考，不下單。</div></section>
+<section><a href="/api/export.csv">匯出最新快照 CSV</a> · <a href="/health">健康檢查</a> · <a href="/api/alerts">通知紀錄</a> · <a href="/api/errors">錯誤紀錄</a><div class="sub">資料來源：TWSE mis.twse.com.tw all_etf.txt（官方）。折溢價=(市價/預估淨值-1)×100%，並與官方 g 欄交叉驗證（誤差&gt;0.05pp 不告警）。突破 ±3% 者會再以 TWSE 即時報價對照市價，盤前尚未成交者不告警。過期資料不告警、不冒充即時。僅供參考，不下單。</div></section>
 <script>
 let data=null, sel=null;
 async function load(){
@@ -664,6 +794,29 @@ def selftest() -> bool:
     stale = dict(row, data_time="09:00:00")
     assert evaluate(stale, cfg, now)["status"] == "stale"
     assert session_state(datetime(2026, 12, 12, 10, 0, tzinfo=TZ)) == "closed_day"  # Sat
+    # live price re-check: no trade yet -> no_trade, never alerts
+    cand = evaluate(row, cfg, now)
+    assert cand["alert_direction"] == "premium"
+    assert recheck_with_live(cand, {"price": None, "prev_close": 100.0}, cfg)["status"] == "no_trade"
+    assert recheck_with_live(cand, {"price": None, "prev_close": 100.0}, cfg)["alert_direction"] is None
+    # live price differs -> premium recomputed, direction follows live price
+    fixed = recheck_with_live(cand, {"price": 101.0, "prev_close": 100.0}, cfg)
+    assert fixed["market_price"] == 101.0 and abs(fixed["premium_discount_pct"] - 1.0) < 1e-9
+    assert fixed["alert_direction"] is None and fixed["price_source"] == "live_quote", fixed
+    # live price confirms the breach -> still alerts
+    kept = recheck_with_live(cand, {"price": 103.5, "prev_close": 100.0}, cfg)
+    assert kept["alert_direction"] == "premium" and kept["price_source"] == "live_quote"
+    # quote endpoint totally down before the open -> fail-closed, no alert
+    pre = datetime(2026, 7, 10, 8, 55, tzinfo=TZ)
+    pre_row = dict(row, data_time="08:49:00")
+    pre_cand = evaluate(pre_row, cfg, pre)
+    assert pre_cand["alert_direction"] == "premium", pre_cand
+    suppressed = apply_live_prices([pre_cand], cfg, pre, fetcher=lambda codes: {})
+    assert suppressed[0]["status"] == "unverified" and suppressed[0]["alert_direction"] is None, suppressed
+    # same outage after 09:15 -> file price (live by then) still alerts
+    late = datetime(2026, 7, 10, 10, 0, tzinfo=TZ)
+    kept_late = apply_live_prices([cand], cfg, late, fetcher=lambda codes: {})
+    assert kept_late[0]["alert_direction"] == "premium", kept_late
     print("selftest OK")
     return True
 

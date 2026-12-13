@@ -1,33 +1,44 @@
-# Secrets / local env
+# 台灣 ETF 折溢價監控 v2.1 — Git 忽略清單
+# 原則：資料、備份、機密一律不進 Git；只有程式與範本進 Git。
+
+# --- 執行期資料目錄 ---
+data-v2/
+**/data-v2/
+
+# --- SQLite 資料庫（含 WAL / SHM 附屬檔）---
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- 執行期狀態檔 ---
+latest.json
+heartbeat.json
+
+# --- 環境變數與機密（保留範本 .env.example）---
+*.env
 .env
-.env.*
 !.env.example
+!**/.env.example
 
-# Python
+# --- 備份檔 ---
+backups/
+**/backups/
+monitor-*.db
+*.db.bak
+*.db.backup
+*.pre-restore-*
+*.failed-restore-*
+*.tmp
+
+# --- Python ---
 __pycache__/
+**/__pycache__/
 *.py[cod]
-*$py.class
-*.egg-info/
-.venv/
-venv/
-.envrc
-
-# IDE / OS
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
-
-# Local runtime (keep data/*.json.example patterns if any)
-*.log
 .pytest_cache/
-.coverage
-htmlcov/
 
-# Temporary probe scripts / scrapes
-tmp_*.py
-data/_wantgoo*
-data/history/wantgoo/
-# Probe / temp artifacts
-data/_*
-scripts/probe_*
+# --- 作業系統 / 編輯器雜項 ---
+.DS_Store
+*.swp
+*~

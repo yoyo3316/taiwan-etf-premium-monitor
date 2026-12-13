@@ -1,44 +1,87 @@
-# 台灣 ETF 折溢價監控 v2.1 — Git 忽略清單
-# 原則：資料、備份、機密一律不進 Git；只有程式與範本進 Git。
+# 台灣 ETF 折溢價監控 — Git 忽略清單（repo 根目錄；v2/ 內無另一份 .gitignore）
+# 注意：.gitignore 只阻止「尚未追蹤」的檔案被加入；已被 git 追蹤的檔案
+# 若誤入機密，必須另行 git rm --cached 並輪替該機密，光加忽略規則不夠。
 
-# --- 執行期資料目錄 ---
-data-v2/
-**/data-v2/
+# --- 機密與憑證（絕不提交） ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials
+credentials.*
+*credentials*.json
+*secret*.json
+*secrets*.json
+service-account*.json
+.oci/
+.aws/
+.gnupg/
+.netrc
 
-# --- SQLite 資料庫（含 WAL / SHM 附屬檔）---
+# --- SQLite 資料庫與 WAL/SHM（正式 DB 只存在主機資料目錄） ---
 *.db
 *.db-wal
 *.db-shm
+*.db-journal
 *.sqlite
 *.sqlite3
-
-# --- 執行期狀態檔 ---
-latest.json
-heartbeat.json
-
-# --- 環境變數與機密（保留範本 .env.example）---
-*.env
-.env
-!.env.example
-!**/.env.example
-
-# --- 備份檔 ---
-backups/
-**/backups/
-monitor-*.db
-*.db.bak
-*.db.backup
+*.sqlite-wal
+*.sqlite-shm
+monitor.db*
 *.pre-restore-*
 *.failed-restore-*
-*.tmp
 
-# --- Python ---
+# --- 備份與還原產物 ---
+backups/
+backup/
+*.bak
+*.backup
+*.dump
+monitor-*.db
+monitor-*.db.sha256
+monitor-*.db.meta.json
+
+# --- 執行期狀態（OCI 重試、watchdog、部署標記） ---
+state.json
+**/state.json
+retry.log
+retry-token.json
+**/retry-token.json
+watchdog-live-failures
+watchdog-last-restart
+.deployed-commit
+latest.json
+shadow-latest.json
+*.lock
+
+# --- Log ---
+*.log
+logs/
+
+# --- Python / 開發環境 ---
 __pycache__/
-**/__pycache__/
 *.py[cod]
+*$py.class
+.venv/
+venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# --- 作業系統 / 編輯器雜項 ---
+# --- 編輯器 / 作業系統 ---
 .DS_Store
+.idea/
+.vscode/
 *.swp
 *~

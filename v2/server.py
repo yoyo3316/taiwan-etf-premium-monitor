@@ -65,8 +65,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-VERSION = "2.1.0"
-SCHEMA_VERSION = 3
+VERSION = "2.2.0"
+SCHEMA_VERSION = 4
 TZ = ZoneInfo("Asia/Taipei")
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -145,8 +145,27 @@ DEFAULT_CONFIG = {
     # telegram outbox
     "outbox_market_event_ttl_seconds": 900,
     "outbox_max_attempts": 8,
-    "telegram_min_send_interval_seconds": 3.5,
+    "telegram_min_send_interval_seconds": 4.5,
     "telegram_merge_threshold": 5,
+    # v2.2: formal fetching and formal notification are independent
+    # switches. None = inherit live_fetch_enabled (programmatic default
+    # only); shipped config.json sets it explicitly to false (safe).
+    "notify_enabled": None,
+    "shadow_mode": False,
+    "delayed_alert_enabled": False,
+    "trade_inav_max_diff_seconds": 60,
+    "max_abs_premium_pct": 500,
+    "max_price_nav_value": 10000000,
+    "rotation_reserve_codes": 20,
+    "max_verify_wait_seconds": 600,
+    "universe_inactive_after_days": 5,
+    "telegram_max_per_minute": 15,
+    "telegram_message_max_chars": 3900,
+    "outbox_sending_reclaim_seconds": 120,
+    "retention_raw_trading_days": 90,
+    "backup_keep": 14,
+    "disk_free_min_bytes": 104857600,
+    "sqlite_busy_timeout_ms": 5000,
 }
 # v2 config key compatibility (old name -> v2.1 name)
 _CONFIG_ALIASES = {
@@ -168,6 +187,128 @@ def data_dir() -> Path:
 
 def config_path() -> Path:
     return Path(os.environ.get("ETF_CONFIG") or (ROOT / "v2" / "config.json"))
+
+
+_SECRET_RE = None
+
+
+def redact(text) -> str:
+    """Mask bot tokens / Authorization values in any log or error text."""
+    global _SECRET_RE
+    if _SECRET_RE is None:
+        import re as _re
+        _SECRET_RE = _re.compile(
+            r"(Authorization\s*[:=]\s*(?:Bearer\s+)?\S+|Bearer\s+\S+|"
+            r"bot\d+:[A-Za-z0-9_-]+|"
+            r"(?:TELEGRAM_BOT_TOKEN|DASHBOARD_TOKEN)\s*[:=]\s*\S+)", _re.IGNORECASE)
+    out = _SECRET_RE.sub("[REDACTED]", str(text))
+    for env in ("TELEGRAM_BOT_TOKEN", "DASHBOARD_TOKEN"):
+        v = os.environ.get(env)
+        if v and len(v) >= 6:
+            out = out.replace(v, "[REDACTED]")
+    return out
+
+
+def effective_notify(cfg: dict) -> bool:
+    v = cfg.get("notify_enabled")
+    return bool(cfg.get("live_fetch_enabled")) if v is None else bool(v)
+
+
+def mode_of(cfg: dict, fixture: bool = False, shadow: bool = False) -> str:
+    if shadow or cfg.get("shadow_mode"):
+        return "shadow"
+    if fixture:
+        return "fixture"
+    if not cfg.get("live_fetch_enabled"):
+        return "disabled"
+    return "active"
+
+
+def validate_config(cfg: dict) -> dict:
+    """Clamp/validate every numeric switch; log each correction."""
+    def clamp(key, lo, hi):
+        try:
+            v = float(cfg[key])
+        except (TypeError, ValueError):
+            log.warning("config %s invalid (%r); using %s", key, cfg.get(key), lo)
+            cfg[key] = lo
+            return
+        nv = min(hi, max(lo, v))
+        if nv != v:
+            log.warning("config %s=%s clamped to %s", key, v, nv)
+        cfg[key] = int(nv) if isinstance(DEFAULT_CONFIG.get(key), int) else nv
+    if cfg.get("timezone") != "Asia/Taipei":
+        log.warning("config timezone %r unsupported; forcing Asia/Taipei",
+                    cfg.get("timezone"))
+        cfg["timezone"] = "Asia/Taipei"
+    for key, lo, hi in [
+            ("poll_seconds", 10, 3600), ("cycle_deadline_seconds", 1, 3600),
+            ("premium_threshold_pct", 0.01, 100),
+            ("discount_threshold_pct", -100, -0.01),
+            ("urgent_threshold_pct", 0.01, 200), ("expansion_pp", 0.01, 100),
+            ("cooldown_minutes", 0, 1440),
+            ("recovery_threshold_abs_pct", 0, 100),
+            ("recovery_confirm_ticks", 1, 10),
+            ("official_tolerance_pp", 0.001, 5),
+            ("delayed_seconds", 1, 3600),
+            ("alert_max_data_age_seconds", 1, 7200),
+            ("stale_seconds", 1, 86400),
+            ("future_timestamp_tolerance_seconds", 0, 600),
+            ("trade_inav_max_diff_seconds", 0, 3600),
+            ("max_abs_premium_pct", 10, 100000),
+            ("coverage_warning_pct", 0, 100),
+            ("coverage_critical_pct", 0, 100),
+            ("quote_batch_size", 1, 200),
+            ("quote_max_batches_per_cycle", 1, 200),
+            ("request_budget_per_minute", 1, 10000),
+            ("request_timeout_seconds", 0.1, 120),
+            ("request_max_attempts", 1, 10),
+            ("response_max_bytes", 1024, 268435456),
+            ("outbox_market_event_ttl_seconds", 30, 86400),
+            ("outbox_max_attempts", 1, 100),
+            # group rate: at most 15/min -> interval at least 4s
+            ("telegram_min_send_interval_seconds", 4.0, 3600),
+            ("telegram_max_per_minute", 1, 15),
+            ("telegram_merge_threshold", 1, 1000),
+            ("telegram_message_max_chars", 100, 4096),
+            ("outbox_sending_reclaim_seconds", 10, 86400),
+            ("retention_raw_trading_days", 1, 3650),
+            ("retention_days", 1, 3650), ("backup_keep", 1, 365),
+            ("disk_free_min_bytes", 0, 10 ** 15),
+            ("sqlite_busy_timeout_ms", 0, 60000),
+            ("rotation_reserve_codes", 0, 10000),
+            ("max_verify_wait_seconds", 0, 86400),
+            ("universe_inactive_after_days", 1, 365),
+            ("port", 1, 65535)]:
+        if key in cfg:
+            clamp(key, lo, hi)
+    if cfg["cycle_deadline_seconds"] >= cfg["poll_seconds"]:
+        cfg["cycle_deadline_seconds"] = max(1, cfg["poll_seconds"] - 15)
+        log.warning("cycle_deadline_seconds clamped below poll_seconds")
+    if cfg["sqlite_busy_timeout_ms"] > cfg["cycle_deadline_seconds"] * 1000:
+        cfg["sqlite_busy_timeout_ms"] = int(cfg["cycle_deadline_seconds"] * 1000)
+        log.warning("sqlite_busy_timeout_ms clamped to cycle budget")
+    if not (cfg["delayed_seconds"] < cfg["alert_max_data_age_seconds"]
+            < cfg["stale_seconds"]):
+        log.warning("freshness tiers out of order; resetting 120/180/600")
+        cfg.update(delayed_seconds=120, alert_max_data_age_seconds=180,
+                   stale_seconds=600)
+    if cfg["coverage_critical_pct"] >= cfg["coverage_warning_pct"]:
+        cfg["coverage_critical_pct"] = max(0, cfg["coverage_warning_pct"] - 8)
+        log.warning("coverage_critical_pct clamped below warning")
+    if cfg["urgent_threshold_pct"] < cfg["premium_threshold_pct"]:
+        cfg["urgent_threshold_pct"] = cfg["premium_threshold_pct"]
+        log.warning("urgent_threshold_pct clamped >= premium threshold")
+    for key in ("live_fetch_enabled", "shadow_mode", "delayed_alert_enabled",
+                "test_notify_enabled", "trading_day_summary_only"):
+        if not isinstance(cfg.get(key), bool):
+            log.warning("config %s non-bool %r; forcing False", key, cfg.get(key))
+            cfg[key] = False
+    if cfg.get("notify_enabled") is not None and not isinstance(
+            cfg["notify_enabled"], bool):
+        log.warning("config notify_enabled non-bool; forcing False")
+        cfg["notify_enabled"] = False
+    return cfg
 
 
 def load_config(path: Path | None = None) -> dict:
@@ -197,7 +338,11 @@ def load_config(path: Path | None = None) -> dict:
             cfg["port"] = int(os.environ["ETF_PORT"])
         except ValueError:
             pass
-    return cfg
+    if os.environ.get("NOTIFY_ENABLED") in ("1", "true", "yes"):
+        cfg["notify_enabled"] = True
+    elif os.environ.get("NOTIFY_ENABLED") in ("0", "false", "no"):
+        cfg["notify_enabled"] = False
+    return validate_config(cfg)
 
 
 def now_taipei() -> datetime:
@@ -231,6 +376,9 @@ def fetch_holidays(year: int, http=None) -> set[date]:
     if year in _holiday_cache:
         return _holiday_cache[year]
     out = fallback_holidays(year)
+    if http is not None and not getattr(http, "cfg", {}).get(
+            "live_fetch_enabled") and getattr(http, "_opener", None) is None:
+        http = None  # unlicensed: never issue real HTTP, use fallback list
     if http is not None:
         try:
             payload = http.get_json(
@@ -298,13 +446,15 @@ def dec(v) -> Decimal | None:
             return None
     s = str(v).strip().replace(",", "")
     if s in ("", "-", "--", "N/A", "null", "NaN", "nan", "Infinity", "inf",
-             "-Infinity", "-inf"):
+             "-Infinity", "-inf") or "_" in s or len(s) > 32:
         return None
     try:
-        d = Decimal(s)
+        d = Decimal(s)  # direct from source string, never via float
     except InvalidOperation:
         return None
-    return d if d.is_finite() else None
+    if not d.is_finite() or abs(d) > Decimal("1e12"):
+        return None
+    return d
 
 
 def premium_pct(price, nav) -> Decimal | None:
@@ -440,6 +590,9 @@ class HttpClient:
             return e.code, dict(e.headers or {}), body
 
     def get_json(self, url: str, deadline: float | None = None) -> dict:
+        if not self.cfg.get("live_fetch_enabled") and self._opener is None:
+            raise SourceError(
+                "live_fetch_enabled=false: real market HTTP blocked")
         self.breaker.check()
         attempts = max(1, int(self.cfg["request_max_attempts"]))
         last: Exception | None = None
@@ -448,7 +601,7 @@ class HttpClient:
                 self.limiter.acquire(deadline=deadline)
                 timeout = float(self.cfg["request_timeout_seconds"])
                 if deadline is not None:
-                    timeout = max(1.0, min(timeout, deadline - time.monotonic()))
+                    timeout = max(0.05, min(timeout, deadline - time.monotonic()))
                 status, headers, body = self._raw_get(url, timeout)
                 if len(body) > self.cfg["response_max_bytes"]:
                     raise SourceError("response exceeds size limit")
@@ -480,7 +633,7 @@ class HttpClient:
                         break
                     time.sleep(delay)
             except Exception as exc:  # noqa: BLE001 - network errors are retryable
-                last = SourceError(str(exc))
+                last = SourceError(redact(exc))
                 if attempt < attempts:
                     delay = min(8, 2 ** (attempt - 1)) + random.uniform(0, 0.5)
                     if deadline is not None and time.monotonic() + delay > deadline:
@@ -491,7 +644,14 @@ class HttpClient:
 
 
 # ---------- data source fetch + parse ----------
+def _require_live(http) -> None:
+    if not getattr(http, "cfg", {}).get("live_fetch_enabled") and \
+            getattr(http, "_opener", None) is None:
+        raise SourceError("live_fetch_enabled=false: real market HTTP blocked")
+
+
 def fetch_all_etf(http: HttpClient, deadline: float | None = None) -> dict:
+    _require_live(http)
     url = f"{TWSE_URL}?_={int(time.time() * 1000)}"
     data = http.get_json(url, deadline=deadline)
     if "a1" not in data:
@@ -516,6 +676,8 @@ def parse_rows(payload: dict) -> tuple[list[dict], dict]:
                 continue
             seen.add(code)
             rows.append({
+                "exchange": str(row.get("exchange") or block.get("exchange")
+                                or "").strip().lower() or None,
                 "code": code,
                 "name": str(row.get("b") or "").strip(),
                 "file_price": dec(row.get("e")),
@@ -542,6 +704,7 @@ def fetch_quotes(http: HttpClient, codes: list[str], cfg: dict,
     price. Codes missing from the response are simply absent: the caller
     marks them unverified (partial failure must not verify the rest).
     """
+    _require_live(http)
     out: dict[str, dict] = {}
     remaining = list(dict.fromkeys(codes))
     batch = max(1, int(cfg["quote_batch_size"]))
@@ -562,17 +725,21 @@ def fetch_quotes(http: HttpClient, codes: list[str], cfg: dict,
                 code = str(m.get("c") or "").strip()
                 if not code:
                     continue
+                # Only z (latest trade) is trade evidence. o (open) and
+                # y (prev close) are recorded for reference, never used
+                # as today's price. t semantics are unverified: it is a
+                # quote time, not assumed to be the trade time.
                 price = dec(m.get("z"))
-                price_kind = "latest" if price is not None else None
-                if price is None:
-                    price = dec(m.get("o"))
-                    price_kind = "open" if price is not None else None
                 out[code] = {
                     "price": price,
-                    "price_kind": price_kind,
+                    "price_kind": "latest" if price is not None else None,
+                    "open_price": dec(m.get("o")),
                     "prev_close": dec(m.get("y")),
+                    "exchange": prefix,
                     "trade_date": str(m.get("d") or ""),
                     "trade_time": str(m.get("t") or ""),
+                    "quote_time": str(m.get("t") or ""),
+                    "trade_time_semantics": "unverified",
                 }
         remaining = [c for c in remaining if c not in out]
     return out
@@ -600,18 +767,30 @@ def evaluate(row: dict, cfg: dict, now: datetime) -> dict:
         status, issues = "stale", [f"資料日期 {dt.date()} 不是今日"]
     elif (dt - now).total_seconds() > cfg["future_timestamp_tolerance_seconds"]:
         status, issues = "anomaly", ["資料時間為未來時間戳"]
+    elif abs(file_pd) > dec(cfg.get("max_abs_premium_pct", 500)) or \
+            row["file_price"] > dec(cfg.get("max_price_nav_value", 10000000)) or \
+            row["estimated_nav"] > dec(cfg.get("max_price_nav_value", 10000000)):
+        status, issues = "anomaly", [f"折溢價/價格極端值 {file_pd:.4f}%"]
     elif off is None:
         status, issues = "unverified", ["官方折溢價 g 缺失，驗證資訊不足"]
     elif abs(file_pd - off) > dec(cfg["official_tolerance_pp"]):
+        # Low-priced ETFs: one tick is a large pp step. Diagnose it, but
+        # never widen the 0.05pp tolerance to make the row pass.
+        tick_pp = (Decimal("0.01") / row["estimated_nav"] * 100
+                   if row["estimated_nav"] else None)
+        diag = (f"；低價精度限制：1 tick≈{tick_pp:.4f}pp"
+                if tick_pp is not None
+                and tick_pp > dec(cfg["official_tolerance_pp"]) else "")
         status, issues = "anomaly", [
-            f"檔案交叉驗證誤差 {abs(file_pd - off):.4f}pp"]
+            f"檔案交叉驗證誤差 {abs(file_pd - off):.4f}pp{diag}"]
     else:
         age = (now - dt).total_seconds()
-        if age > cfg["stale_seconds"]:
+        # <120 ok; 120-<180 delayed; >=180 no formal alert; >=600 stale
+        if age >= cfg["stale_seconds"]:
             status, issues = "stale", [f"iNAV 資料年齡 {int(age)} 秒"]
-        elif age > cfg["delayed_seconds"]:
+        elif age >= cfg["delayed_seconds"]:
             status, issues = "delayed", [f"iNAV 資料年齡 {int(age)} 秒（延遲）"]
-            if age > cfg["alert_max_data_age_seconds"]:
+            if age >= cfg["alert_max_data_age_seconds"]:
                 issues.append("超過告警時效，不發新市場告警")
     return {
         **row,
@@ -622,6 +801,18 @@ def evaluate(row: dict, cfg: dict, now: datetime) -> dict:
         "price_source": "all_etf",
         "verified": False,
         "data_time_iso": dt.isoformat() if dt else None,
+        "inav_time_iso": dt.isoformat() if dt else None,
+        "official_diff_pp": (str(abs(file_pd - off))
+                             if file_pd is not None and off is not None
+                             else None),
+        "precision_limited": bool(
+            row["estimated_nav"] and row["estimated_nav"] > 0
+            and Decimal("0.01") / row["estimated_nav"] * 100
+            > dec(cfg["official_tolerance_pp"])),
+        "freshness_tier": status,
+        "http_received_at": None, "quote_received_at": None,
+        "quote_time": None, "trade_time_semantics": None,
+        "last_verified_at": None,
         "data_age_seconds": (now - dt).total_seconds() if dt else None,
         "status": status,
         "issues": issues,
@@ -649,8 +840,18 @@ def apply_verification(rows: list[dict], quotes: dict, cfg: dict,
             continue
         r["live_price"] = q["price"]
         r["prev_close"] = q["prev_close"]
+        r["open_price"] = q.get("open_price")
+        if q.get("exchange"):
+            r["exchange"] = q["exchange"]
         r["trade_date"] = q["trade_date"]
         r["trade_time"] = q["trade_time"]
+        r["quote_time"] = q.get("quote_time", q["trade_time"])
+        r["trade_time_semantics"] = q.get("trade_time_semantics",
+                                          "unverified")
+        if q.get("price_kind") not in (None, "latest"):
+            r["status"] = "unverified"
+            r["issues"] = ["僅有未驗證開盤價 o，不代替最新成交價 z"]
+            continue
         if q["price"] is None:
             r["status"] = "no_trade"
             r["issues"] = ["今日尚未成交（無即時成交價/開盤價）"]
@@ -659,25 +860,67 @@ def apply_verification(rows: list[dict], quotes: dict, cfg: dict,
             r["status"] = "no_trade"
             r["issues"] = [f"報價日期 {q['trade_date']} 不是今日"]
             continue
-        # Verified same-day trade. Recompute from the live price; the file
-        # e/f/g consistency was already checked in evaluate().
+        # Time synchronisation. Quote time t is NOT assumed to be the
+        # trade time (semantics unverified unless the source proves it);
+        # only a verified trade time is diffed against the iNAV time.
+        qdt = parse_twse_dt(q["trade_date"], q["trade_time"]) \
+            if q["trade_date"] and q["trade_time"] else None
+        r["quote_time_iso"] = qdt.isoformat() if qdt else None
+        if qdt is not None and (qdt - now).total_seconds() > \
+                cfg["future_timestamp_tolerance_seconds"]:
+            r["status"] = "anomaly"
+            r["issues"] = ["報價時間為未來時間戳"]
+            continue
+        if r["trade_time_semantics"] == "verified_trade" and qdt is not None:
+            inav_dt = (datetime.fromisoformat(r["data_time_iso"])
+                       if r.get("data_time_iso") else None)
+            if inav_dt is not None and abs(
+                    (qdt - inav_dt).total_seconds()) > \
+                    cfg.get("trade_inav_max_diff_seconds", 60):
+                r["status"] = "unverified"
+                r["issues"] = ["成交-iNAV 時間差 "
+                               f"{int(abs((qdt-inav_dt).total_seconds()))} 秒"
+                               "超過上限"]
+                continue
+            trade_age = (now - qdt).total_seconds()
+            if trade_age >= cfg["stale_seconds"]:
+                r["status"] = "stale"
+                r["issues"] = [f"成交資料年齡 {int(trade_age)} 秒"]
+                continue
+            if trade_age >= cfg["delayed_seconds"] and r["status"] == "ok":
+                r["status"] = "delayed"
+                r["issues"] = [f"成交資料年齡 {int(trade_age)} 秒（延遲）"]
+        elif qdt is not None and (now - qdt).total_seconds() >= \
+                cfg["stale_seconds"]:
+            r["issues"] = list(r.get("issues") or []) + [
+                "報價時間久未更新（語意未驗證，僅診斷）"]
+        # Verified same-day trade. Recompute from z/f (never z vs old g);
+        # the file e/f/g consistency was already checked in evaluate().
         live_pd = premium_pct(q["price"], r["estimated_nav"])
         if live_pd is None:
             r["status"] = "missing"
             r["issues"] = ["即時成交價/淨值不合理"]
             continue
+        if abs(live_pd) > dec(cfg.get("max_abs_premium_pct", 500)):
+            r["status"] = "anomaly"
+            r["issues"] = [f"即時折溢價極端值 {live_pd:.4f}%"]
+            continue
         r["verified"] = True
+        r["last_verified_at"] = now.isoformat()
         r["price_source"] = "live_quote"
         r["market_price"] = q["price"]
         r["premium_discount_pct"] = live_pd
-        if r["status"] == "ok":
+        if r["status"] in ("ok", "delayed"):
+            # Direction is computed for delayed rows too, but the state
+            # machine only alerts on them when delayed_alert_enabled.
             r["alert_direction"] = direction_of(live_pd, cfg)
-        # delayed rows stay delayed (no new alert); direction stays None.
     return rows
 
 
 def verification_plan(rows: list[dict], locked_codes: set[str], cfg: dict,
-                      rotation_cursor: int) -> tuple[list[str], int, dict]:
+                      rotation_cursor: int,
+                      wait_seconds: dict | None = None
+                      ) -> tuple[list[str], int, dict]:
     """Priority order for live-price verification within request budget.
 
     Tier 1: file-price breaches. Tier 2: locked (already alerted) ETFs.
@@ -696,14 +939,33 @@ def verification_plan(rows: list[dict], locked_codes: set[str], cfg: dict,
     rest = [r["code"] for r in rows if r["status"] in ("ok", "delayed")
             and r["code"] not in tier1 and r["code"] not in tier2
             and r["code"] not in tier3]
-    chosen = tier1 + tier2 + tier3
+    # Anti-starvation: codes waiting past max_verify_wait_seconds are
+    # promoted ahead of near-threshold, and a rotation reserve is kept
+    # even when higher tiers would otherwise consume the whole budget.
+    wait_seconds = wait_seconds or {}
+    max_wait = cfg.get("max_verify_wait_seconds", 600)
+    starved = [c for c in rest if wait_seconds.get(c, 0) >= max_wait] \
+        if max_wait else []
+    starved.sort(key=lambda c: -wait_seconds.get(c, 0))
+    rest = [c for c in rest if c not in starved]
+    reserve = min(int(cfg.get("rotation_reserve_codes", 20)),
+                  max_codes // 4) if rest else 0
+    priority = tier1 + tier2 + starved + tier3
+    chosen = priority[:max(0, max_codes - reserve)]
+    if len(chosen) < min(len(priority), max_codes) and not rest:
+        chosen = priority[:max_codes]
     remaining_budget = max(0, max_codes - len(chosen))
     rotated: list[str] = []
     if rest and remaining_budget:
-        start = rotation_cursor % len(rest)
-        take = min(remaining_budget, len(rest))
-        rotated = [rest[(start + i) % len(rest)] for i in range(take)]
-        rotation_cursor = start + take
+        # Oldest-waiting first when wait data exists, else round-robin.
+        if any(wait_seconds.get(c) for c in rest):
+            ordered = sorted(rest, key=lambda c: -wait_seconds.get(c, 0))
+            rotated = ordered[:remaining_budget]
+        else:
+            start = rotation_cursor % len(rest)
+            take = min(remaining_budget, len(rest))
+            rotated = [rest[(start + i) % len(rest)] for i in range(take)]
+            rotation_cursor = start + take
     chosen = chosen + rotated
     # Full-market scan period for the rotation tier (minutes per sweep).
     per_cycle = max(1, len(rotated)) if rest else max(1, len(rest))
@@ -711,23 +973,37 @@ def verification_plan(rows: list[dict], locked_codes: set[str], cfg: dict,
     info = {"tier1_breach": len(tier1), "tier2_locked": len(tier2),
             "tier3_near": len(tier3), "tier4_rotation_pool": len(rest),
             "tier4_this_cycle": len(rotated),
+            "starved_promoted": len(starved),
+            "priority_capped": max(0, len(priority) - len(
+                [c for c in chosen if c in priority])),
             "rotation_scan_minutes": scan_minutes,
             "verify_budget_codes": max_codes}
     return chosen, rotation_cursor, info
 
 
 # ---------- storage ----------
-def open_db(path: Path) -> sqlite3.Connection:
-    c = sqlite3.connect(path, timeout=30)
+def open_db(path: Path, cfg: dict | None = None) -> sqlite3.Connection:
+    busy_ms = int((cfg or DEFAULT_CONFIG).get("sqlite_busy_timeout_ms", 5000))
+    c = sqlite3.connect(path, timeout=max(0.1, busy_ms / 1000))
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA journal_mode=WAL")
-    c.execute("PRAGMA busy_timeout=5000")
+    c.execute(f"PRAGMA busy_timeout={busy_ms}")
     c.execute("PRAGMA synchronous=NORMAL")
     migrate(c)
     return c
 
 
 def migrate(c: sqlite3.Connection) -> None:
+    # Fast path: current schema -> no writes (avoids lock contention when
+    # opening a second connection during a write transaction).
+    try:
+        ver = c.execute("SELECT MAX(version) FROM schema_version").fetchone()[0]
+        cols = {r[1] for r in c.execute("PRAGMA table_info(alert_state)")}
+        if ver is not None and ver >= SCHEMA_VERSION and \
+                "last_recovery_observation_id" in cols:
+            return
+    except sqlite3.Error:
+        pass
     c.executescript("""
     CREATE TABLE IF NOT EXISTS schema_version(version INT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS ticks(
@@ -785,9 +1061,27 @@ def migrate(c: sqlite3.Connection) -> None:
                      ("trade_time", "TEXT"), ("trading_date", "TEXT")):
         if col not in cols:
             c.execute(f"ALTER TABLE ticks ADD COLUMN {col} {typ}")
-    c.execute("INSERT OR IGNORE INTO schema_version(version) VALUES(?)",
-              (SCHEMA_VERSION,))
-    c.commit()
+    extra = {"ticks": (("observation_id", "TEXT"),
+                       ("http_received_at", "TEXT"),
+                       ("quote_time", "TEXT"),
+                       ("trade_time_semantics", "TEXT"),
+                       ("exchange", "TEXT")),
+             "etf_universe": (("exchange", "TEXT"),),
+             "alert_state": (("last_recovery_observation_id", "TEXT"),),
+             "outbox": (("delivery_state", "TEXT"),)}
+    try:
+        c.execute("BEGIN")
+        for table, cols_ in extra.items():
+            have = {r[1] for r in c.execute(f"PRAGMA table_info({table})")}
+            for col, typ in cols_:
+                if col not in have:
+                    c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+        c.execute("INSERT OR IGNORE INTO schema_version(version) VALUES(?)",
+                  (SCHEMA_VERSION,))
+        c.commit()
+    except Exception:
+        c.rollback()  # migration failure leaves the old schema usable
+        raise
 
 
 def backup_db(db_path: Path, backup_dir: Path) -> Path:
@@ -817,7 +1111,10 @@ def integrity_check(db_path: Path) -> str:
 
 # ---------- alert text ----------
 def _fmt_dec(v, places=2) -> str:
-    return "N/A" if v is None else f"{float(v):.{places}f}"
+    if v is None:
+        return "N/A"
+    q = Decimal(1).scaleb(-places)
+    return format(dec(v).quantize(q), "f")
 
 
 def market_alert_text(row: dict, event_type: str, now: datetime) -> str:
@@ -832,14 +1129,16 @@ def market_alert_text(row: dict, event_type: str, now: datetime) -> str:
         title = "🚨 ETF 折價緊急警報" if urgent else "🔵 ETF 折價警報"
     kind_zh = {"first_breach": "首次突破", "urgent_upgrade": "升級為緊急",
                "expansion": "持續擴大", "recovery": "已恢復正常",
-               "direction_reversal": "方向反轉"}.get(event_type, event_type)
+               "direction_reversal": "方向反轉",
+               "delivery_recovery": "先前通知未送達，依當前行情補發"
+               }.get(event_type, event_type)
     age = row.get("data_age_seconds")
     lines = [title, "",
              f"代號：{row['code']}",
              f"名稱：{row['name']}",
              f"即時成交價：{_fmt_dec(row['market_price'])} 元",
              f"盤中預估淨值：{_fmt_dec(row['estimated_nav'])} 元",
-             f"折溢價：{float(pd):+.2f}%",
+             f"折溢價：{pd:+.4f}%",  # 2.9999% must not display as 3.00%
              f"狀態：{kind_zh}",
              f"資料時間：{(row.get('data_time_iso') or '')[11:19]}",
              "價格驗證：已確認當日成交",
@@ -874,12 +1173,35 @@ class Monitor:
         self._system_alert_active = False
         self._last_system_alert_at: datetime | None = None
         self._final_snapshot_date: str | None = None
+        self.fixture_mode = False
+        self.sender_last_pump_at: datetime | None = None
+        self._seen_times: dict[str, tuple[str, str]] = {}
+        self._coverage_detail: dict = {}
+        self._coverage_alert_active = False
         self._lock = threading.Lock()
         open_db(self.db_path).close()
 
     # ----- helpers -----
     def _db(self) -> sqlite3.Connection:
-        return open_db(self.db_path)
+        return open_db(self.db_path, self.cfg)
+
+    def _verify_waits(self, now: datetime) -> dict[str, float]:
+        c = self._db()
+        try:
+            rows = c.execute(
+                "SELECT code, first_seen, last_verified_at FROM etf_universe "
+                "WHERE active=1").fetchall()
+        finally:
+            c.close()
+        out = {}
+        for code, first_seen, last_verified in rows:
+            ref = last_verified or first_seen
+            try:
+                out[code] = max(0.0, (now - datetime.fromisoformat(ref)
+                                      ).total_seconds())
+            except (TypeError, ValueError):
+                out[code] = 0.0
+        return out
 
     def locked_codes(self, trading_date: str) -> set[str]:
         c = self._db()
@@ -934,7 +1256,7 @@ class Monitor:
                     "payload_text": market_alert_text(row, event_type, now)}
 
         def save(direction, urgent_notified, last_pd, last_at, recovery_count,
-                 first_at=None):
+                 first_at=None, recovery_obs=None):
             if shadow:
                 return
             c.execute(
@@ -948,19 +1270,37 @@ class Monitor:
                    last_notified_at=excluded.last_notified_at,
                    urgent_notified=excluded.urgent_notified,
                    recovery_count=excluded.recovery_count,
+                   last_recovery_observation_id=
+                     excluded.last_recovery_observation_id,
                    updated_at=excluded.updated_at""",
                 (today, code, direction, first_at or now.isoformat(),
                  float(last_pd) if last_pd is not None else None,
                  last_at.isoformat() if last_at else None,
                  1 if urgent_notified else 0, recovery_count, now.isoformat()))
+            c.execute(
+                "UPDATE alert_state SET last_recovery_observation_id=? "
+                "WHERE trading_date=? AND code=?",
+                (recovery_obs, today, code))
 
         def clear():
             if not shadow:
                 c.execute("DELETE FROM alert_state WHERE trading_date=? AND code=?",
                           (today, code))
 
-        if row["status"] != "ok":
-            return events  # invalid data: no alert, no recovery
+        alertable = row["status"] == "ok" or (
+            row["status"] == "delayed"
+            and cfg.get("delayed_alert_enabled")
+            and (row.get("data_age_seconds") or 0)
+            < cfg["alert_max_data_age_seconds"])
+        if not alertable or not row.get("verified"):
+            # Invalid data: no alert, lock kept, recovery count reset.
+            if state is not None and not shadow:
+                c.execute(
+                    "UPDATE alert_state SET recovery_count=0,"
+                    "last_recovery_observation_id=NULL,updated_at=? "
+                    "WHERE trading_date=? AND code=?",
+                    (now.isoformat(), today, code))
+            return events
         pd = row["premium_discount_pct"]
         direction = row["alert_direction"]
         urgent = is_urgent(pd, cfg)
@@ -995,7 +1335,15 @@ class Monitor:
                          first_at=state["first_breach_at"])
         else:
             if state is not None:
+                if row["status"] != "ok":
+                    return events  # recovery only on fresh ok data
                 if abs(pd) < dec(cfg["recovery_threshold_abs_pct"]):
+                    obs = row.get("observation_id")
+                    last_obs = state["last_recovery_observation_id"] \
+                        if "last_recovery_observation_id" in state.keys() \
+                        else None
+                    if obs is not None and obs == last_obs:
+                        return events  # same snapshot is not a second tick
                     count = int(state["recovery_count"] or 0) + 1
                     if count >= int(cfg["recovery_confirm_ticks"]):
                         rec_row = {**row, "alert_direction": state["direction"]}
@@ -1009,7 +1357,8 @@ class Monitor:
                              dec(state["last_notified_pd"]),
                              datetime.fromisoformat(state["last_notified_at"])
                              if state["last_notified_at"] else None,
-                             count, first_at=state["first_breach_at"])
+                             count, first_at=state["first_breach_at"],
+                             recovery_obs=obs)
                 else:
                     save(state["direction"], bool(state["urgent_notified"]),
                          dec(state["last_notified_pd"]),
@@ -1031,7 +1380,16 @@ class Monitor:
         self.last_cycle_started_at = now
         t0 = time.monotonic()
         deadline = t0 + float(cfg["cycle_deadline_seconds"])
+        if fetchers is not None:
+            self.fixture_mode = True
+            if not cfg["live_fetch_enabled"]:
+                shadow = True  # fixture data never pollutes formal state
+        if cfg.get("shadow_mode"):
+            shadow = True
         result = {"fetched_at": now.isoformat(), "session": sess, "ok": False,
+                  "mode": mode_of(cfg, fixture=fetchers is not None,
+                                  shadow=shadow),
+                  "notify_enabled": effective_notify(cfg),
                   "total": 0, "valid": 0, "verified": 0, "events": [],
                   "errors": [], "shadow": shadow}
         trading_date = now.strftime("%Y-%m-%d")
@@ -1084,19 +1442,31 @@ class Monitor:
         self._last_payload_hash = payload_hash
         self.consecutive_failures = 0
         self.last_fetch_ok_at = now
-        if self._system_alert_active:
+        if self._system_alert_active and not self._coverage_alert_active:
             self._system_recovery(now, shadow)
 
         expected_before = self.expected_universe()
         expected = max(expected_before, len(rows_raw))
         evaluated = [evaluate(r, cfg, now) for r in rows_raw]
+        http_received_at = self.clock().isoformat()
+        for r in evaluated:
+            r["http_received_at"] = http_received_at
+            prev = self._seen_times.get(r["code"])
+            cur = (trading_date, r["data_time_iso"] or "")
+            if prev and prev[0] == trading_date and cur[1] and prev[1] \
+                    and cur[1] < prev[1] and r["status"] == "ok":
+                r["status"] = "anomaly"
+                r["issues"] = ["iNAV 時間倒退"]
+            if cur[1]:
+                self._seen_times[r["code"]] = cur
 
         # --- live-price verification (open session; warm-up skips alerts) ---
         plan_info = {}
         if sess == "open":
             locked = self.locked_codes(trading_date)
             codes, self.rotation_cursor, plan_info = verification_plan(
-                evaluated, locked, cfg, self.rotation_cursor)
+                evaluated, locked, cfg, self.rotation_cursor,
+                wait_seconds=self._verify_waits(now))
             if codes:
                 try:
                     if fetchers and "quotes" in fetchers:
@@ -1107,7 +1477,12 @@ class Monitor:
                 except Exception as exc:  # noqa: BLE001
                     log.warning("quote fetch failed entirely: %s", exc)
                     quotes = {}
+                # Only codes actually requested this cycle count as
+                # verified; extra keys must not inflate coverage.
+                quotes = {c: quotes[c] for c in codes if c in quotes}
                 evaluated = apply_verification(evaluated, quotes, cfg, now)
+                for r in evaluated:
+                    r["quote_received_at"] = self.clock().isoformat()
             else:
                 evaluated = apply_verification(evaluated, {}, cfg, now)
         elif sess == "pre_market":
@@ -1127,13 +1502,57 @@ class Monitor:
                 age = (fresh_now - datetime.fromisoformat(
                     r["data_time_iso"])).total_seconds()
                 r["data_age_seconds"] = age
-                if age > cfg["stale_seconds"]:
+                if age >= cfg["stale_seconds"]:
                     r["status"], r["alert_direction"] = "stale", None
                     r["issues"] = [f"iNAV 資料年齡 {int(age)} 秒"]
-                elif age > cfg["delayed_seconds"]:
-                    r["status"], r["alert_direction"] = "delayed", None
+                elif age >= cfg["delayed_seconds"] and r["status"] == "ok":
+                    r["status"] = "delayed"
+                    if not cfg.get("delayed_alert_enabled"):
+                        r["alert_direction"] = None
                     r["issues"] = [f"iNAV 資料年齡 {int(age)} 秒（延遲）"]
+                r["freshness_tier"] = r["status"]
+        for r in evaluated:
+            r["observation_id"] = hashlib.sha256("|".join(str(x) for x in (
+                r["code"], r.get("data_time_iso"), r.get("trade_date"),
+                r.get("trade_time"), r.get("file_price"),
+                r.get("live_price"), r.get("estimated_nav"))).encode()
+            ).hexdigest()[:24]
 
+        from collections import Counter as _Counter
+        _counts = _Counter(r["status"] for r in evaluated)
+        _waits = self._verify_waits(now)
+        _unverified_waits = sorted(
+            (w for c_, w in _waits.items()
+             if c_ not in {r["code"] for r in evaluated if r["verified"]}),
+            reverse=True)
+        def _pct(vals, q):
+            if not vals:
+                return None
+            v = sorted(vals)
+            return v[min(len(v) - 1, int(q * len(v)))]
+        self._coverage_detail = {
+            "expected_total": expected, "returned": len(evaluated),
+            "verified_this_minute": sum(1 for r in evaluated if r["verified"]),
+            "valid": sum(1 for r in evaluated if r["status"] == "ok"),
+            "no_trade": _counts.get("no_trade", 0),
+            "delayed": _counts.get("delayed", 0),
+            "stale": _counts.get("stale", 0),
+            "unverified": _counts.get("unverified", 0),
+            "anomaly": _counts.get("anomaly", 0),
+            "missing": _counts.get("missing", 0),
+            "freshness_loss": sum(
+                1 for r in evaluated if r["status"] in ("delayed", "stale")),
+            "tse": sum(1 for r in evaluated if r.get("exchange") == "tse"),
+            "otc": sum(1 for r in evaluated if r.get("exchange") == "otc"),
+            "wait_p50_seconds": _pct(_unverified_waits, 0.50),
+            "wait_p95_seconds": _pct(_unverified_waits, 0.95),
+            "wait_max_seconds": max(_unverified_waits) if _unverified_waits else None,
+            "longest_unverified": [
+                {"code": c_, "wait_seconds": int(w)}
+                for c_, w in sorted(_waits.items(), key=lambda kv: -kv[1])[:10]
+                if c_ not in {r["code"] for r in evaluated if r["verified"]}],
+            "requests": self.http.limiter.stats(),
+        }
         valid = sum(1 for r in evaluated if r["status"] == "ok")
         verified = sum(1 for r in evaluated if r["verified"])
         coverage = (len(evaluated) / expected * 100) if expected else 100.0
@@ -1145,37 +1564,61 @@ class Monitor:
                        "coverage_pct": round(coverage, 2),
                        "verify_coverage_pct": round(verify_coverage, 2),
                        "degraded": degraded, "critical": critical,
+                       "coverage_detail": self._coverage_detail,
+                       "valid_coverage_pct": round(
+                           valid / expected * 100, 2) if expected else 0.0,
+                       "deadline_exceeded": time.monotonic() > deadline,
                        "parse": parse_stats, "plan": plan_info,
                        "latency_ms": int((time.monotonic() - t0) * 1000),
                        "source": "TWSE all_etf.txt + getStockInfo.jsp"})
-        if critical and sess == "open":
+        if critical and sess == "open" and not self._coverage_alert_active:
+            self._coverage_alert_active = True
             self._maybe_system_alert(
                 now, sess,
                 f"ETF 覆蓋率嚴重不足：{coverage:.1f}%（{len(evaluated)}/{expected}）",
                 shadow)
+        elif (self._coverage_alert_active and not degraded
+              and sess == "open" and not shadow):
+            self._coverage_alert_active = False
+            self._system_recovery(now, shadow)
 
         # --- persist + alert state machine in one transaction ---
         events: list[dict] = []
         c = self._db()
         try:
             c.execute("BEGIN")
-            for r in evaluated:
-                c.execute(
-                    """INSERT INTO etf_universe(code,name,first_seen,last_seen,
-                       last_verified_at,active) VALUES(?,?,?,?,?,1)
-                       ON CONFLICT(code) DO UPDATE SET name=excluded.name,
-                       last_seen=excluded.last_seen, active=1,
-                       last_verified_at=COALESCE(excluded.last_verified_at,
-                                                 etf_universe.last_verified_at)""",
-                    (r["code"], r["name"], now.isoformat(), now.isoformat(),
-                     now.isoformat() if r["verified"] else None))
+            if not shadow:
+                for r in evaluated:
+                    c.execute(
+                        """INSERT INTO etf_universe(code,name,first_seen,
+                           last_seen,last_verified_at,active,exchange)
+                           VALUES(?,?,?,?,?,1,?)
+                           ON CONFLICT(code) DO UPDATE SET name=excluded.name,
+                           last_seen=excluded.last_seen, active=1,
+                           exchange=COALESCE(excluded.exchange,
+                                             etf_universe.exchange),
+                           last_verified_at=COALESCE(
+                             excluded.last_verified_at,
+                             etf_universe.last_verified_at)""",
+                        (r["code"], r["name"], now.isoformat(),
+                         now.isoformat(),
+                         now.isoformat() if r["verified"] else None,
+                         r.get("exchange")))
+                # Delisted: absent for N days while coverage is healthy.
+                if coverage >= cfg["coverage_critical_pct"]:
+                    cutoff = (now - timedelta(days=int(cfg.get(
+                        "universe_inactive_after_days", 5)))).isoformat()
+                    c.execute("UPDATE etf_universe SET active=0 "
+                              "WHERE active=1 AND last_seen<?", (cutoff,))
             if not identical and not shadow:
                 for r in evaluated:
                     c.execute(
                         """INSERT INTO ticks(code,name,file_price,live_price,
                            price,nav,official_pd,file_pd,pd,status,price_source,
-                           verified,data_time,trade_time,trading_date,fetched_at)
-                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                           verified,data_time,trade_time,trading_date,fetched_at,
+                           observation_id,http_received_at,quote_time,
+                           trade_time_semantics,exchange)
+                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                         (r["code"], r["name"],
                          float(r["file_price"]) if r["file_price"] is not None else None,
                          float(r["live_price"]) if r.get("live_price") is not None else None,
@@ -1186,7 +1629,10 @@ class Monitor:
                          float(r["premium_discount_pct"]) if r["premium_discount_pct"] is not None else None,
                          r["status"], r["price_source"], 1 if r["verified"] else 0,
                          r["data_time_iso"], r.get("trade_time"),
-                         trading_date, now.isoformat()))
+                         trading_date, now.isoformat(),
+                         r.get("observation_id"), r.get("http_received_at"),
+                         r.get("quote_time"), r.get("trade_time_semantics"),
+                         r.get("exchange")))
                     if r["status"] == "ok" and r["premium_discount_pct"] is not None:
                         pd_f = float(r["premium_discount_pct"])
                         c.execute(
@@ -1198,6 +1644,19 @@ class Monitor:
             if sess == "open":
                 for r in evaluated:
                     events.extend(self.process_alert_state(c, r, now, shadow))
+                if not shadow:
+                    events.extend(self._delivery_recovery_events(
+                        c, evaluated, now, trading_date))
+                    present = {r["code"] for r in evaluated}
+                    locked_now = {r[0] for r in c.execute(
+                        "SELECT code FROM alert_state WHERE trading_date=? "
+                        "AND state='alerting'", (trading_date,))}
+                    for code in locked_now - present:
+                        c.execute(
+                            "UPDATE alert_state SET recovery_count=0,"
+                            "last_recovery_observation_id=NULL "
+                            "WHERE trading_date=? AND code=?",
+                            (trading_date, code))
             if shadow:
                 for ev in events:
                     c.execute(
@@ -1208,7 +1667,8 @@ class Monitor:
             else:
                 for ev in events:
                     self._enqueue(c, ev)
-            c.execute(
+            if not shadow:
+                c.execute(
                 """INSERT INTO cycle_stats(trading_date,started_at,finished_at,
                    session,ok,total,valid,verified,coverage_pct,
                    verify_coverage_pct,latency_ms,skipped_beats,note)
@@ -1216,8 +1676,8 @@ class Monitor:
                 (trading_date, now.isoformat(), self.clock().isoformat(), sess,
                  1, len(evaluated), valid, verified, round(coverage, 2),
                  round(verify_coverage, 2), result["latency_ms"],
-                 self.skipped_beats, "shadow" if shadow else ""))
-            c.execute(
+                 self.skipped_beats, ""))
+                c.execute(
                 "INSERT INTO heartbeats(at,session,total,valid,notified,source,latency_ms)"
                 " VALUES(?,?,?,?,?,?,?)",
                 (now.isoformat(), sess, len(evaluated), valid, len(events),
@@ -1231,6 +1691,49 @@ class Monitor:
                              shadow=shadow)
         self.last_cycle_finished_at = self.clock()
         return result
+
+    def _delivery_recovery_events(self, c, evaluated, now, trading_date):
+        """Expired/failed market alert + still breaching now -> re-notify
+        with CURRENT data (never resend the stale payload, never unlock).
+        """
+        out = []
+        for r in evaluated:
+            if r["status"] != "ok" or not r.get("verified") \
+                    or r.get("alert_direction") is None:
+                continue
+            bad = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? "
+                "AND etf_code=? AND status IN ('expired','failed') "
+                "AND event_type IN ('first_breach','urgent_upgrade',"
+                "'expansion','direction_reversal','delivery_recovery')",
+                (trading_date, r["code"])).fetchone()[0]
+            if not bad:
+                continue
+            sent = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? "
+                "AND etf_code=? AND status='sent' AND event_type IN "
+                "('first_breach','urgent_upgrade','expansion',"
+                "'direction_reversal','delivery_recovery')",
+                (trading_date, r["code"])).fetchone()[0]
+            pending = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? "
+                "AND etf_code=? AND status IN ('pending','sending')",
+                (trading_date, r["code"])).fetchone()[0]
+            if sent or pending:
+                continue
+            out.append({
+                "event_id": f"delivery_recovery:{trading_date}:{r['code']}:"
+                            f"{r.get('observation_id')}",
+                "event_type": "delivery_recovery", "etf_code": r["code"],
+                "trading_date": trading_date,
+                "severity": "urgent" if is_urgent(
+                    r["premium_discount_pct"], self.cfg) else "normal",
+                "created_at": now.isoformat(),
+                "expires_at": (now + timedelta(seconds=self.cfg[
+                    "outbox_market_event_ttl_seconds"])).isoformat(),
+                "payload_text": market_alert_text(
+                    r, "delivery_recovery", now)})
+        return out
 
     def _record_failure(self, now, sess, detail, shadow):
         if shadow:
@@ -1328,6 +1831,9 @@ class Monitor:
             "version": VERSION,
             "commit": os.environ.get("GIT_COMMIT", "unknown"),
             "source_state": source_state,
+            "mode": mode_of(cfg, fixture=self.fixture_mode, shadow=shadow),
+            "notify_enabled": effective_notify(cfg),
+            "coverage_detail": self._coverage_detail,
             "live_fetch_enabled": bool(cfg["live_fetch_enabled"]),
             "status_counts": dict(counts),
             "premium_breach_count": sum(1 for r in ok_rows
@@ -1355,11 +1861,13 @@ class Monitor:
                       "official_pd": float(r["official_pd"]) if r.get("official_pd") is not None else None,
                       "file_pd": float(r["file_pd"]) if r.get("file_pd") is not None else None,
                       "premium_discount_pct": float(r["premium_discount_pct"]) if r.get("premium_discount_pct") is not None else None,
+                      "premium_discount_pct_str": (f"{r['premium_discount_pct']:+.4f}" if r.get("premium_discount_pct") is not None else None),
                       "prev_close": float(r["prev_close"]) if r.get("prev_close") is not None else None}
                      for r in evaluated],
             "disclaimer": "僅供參考，非投資建議；不下單。",
         }
-        self._last_snapshot = snap
+        if not shadow:
+            self._last_snapshot = snap
         target = (self.dir / "shadow-latest.json") if shadow else self.latest_path
         atomic_write_text(target, json.dumps(snap, ensure_ascii=False, default=str))
         hb = {"at": now.isoformat(), "session": sess,
@@ -1412,6 +1920,10 @@ class Monitor:
             day_min = c.execute(
                 "SELECT code, min_pd FROM daily_stats WHERE date=? "
                 "ORDER BY min_pd ASC LIMIT 1", (trading_date,)).fetchone()
+            last_tick = c.execute(
+                "SELECT MAX(data_time), SUM(CASE WHEN status='ok' THEN 1 "
+                "ELSE 0 END) FROM ticks WHERE trading_date=?",
+                (trading_date,)).fetchone()
             gaps = c.execute(
                 "SELECT started_at FROM cycle_stats WHERE trading_date=? AND ok=1 "
                 "ORDER BY started_at", (trading_date,)).fetchall()
@@ -1430,8 +1942,15 @@ class Monitor:
         valid = last[1] if last else 0
         coverage = last[3] if last else 0
         verify_cov = last[4] if last else 0
+        close_note = "收盤資料完整"
+        if not last_tick or not last_tick[0] or not last_tick[1]:
+            close_note = "⚠️ 無有效收盤資料（摘要不完整）"
+        elif last_tick[0][11:19] < "13:30:00":
+            close_note = (f"⚠️ 最後有效資料時間 {last_tick[0][11:19]}，"
+                          "未更新至 13:30，不標示為正式收盤（摘要不完整）")
         lines = [
             f"📋 ETF 折溢價每日摘要（{trading_date}）", "",
+            close_note,
             f"預期監控檔數：{self.expected_universe()}",
             f"最後一輪有效檔數：{valid}/{total}",
             f"資料覆蓋率：{coverage:.1f}%；價格驗證覆蓋率：{verify_cov:.1f}%",
@@ -1445,6 +1964,13 @@ class Monitor:
             f"當日最低有效折價：{day_min[0]} {day_min[1]:+.2f}%" if day_min else "當日最低有效折價：無有效資料",
             f"Telegram 成功通知：{sent}；未送達：{undelivered}；過期：{expired}",
             f"監控中斷時間（估計）：{downtime} 秒",
+            f"覆蓋明細：預期 {self._coverage_detail.get('expected_total', '?')}、"
+            f"回傳 {self._coverage_detail.get('returned', '?')}、"
+            f"未成交 {self._coverage_detail.get('no_trade', '?')}、"
+            f"過期 {self._coverage_detail.get('stale', '?')}、"
+            f"未驗證 {self._coverage_detail.get('unverified', '?')}、"
+            f"異常 {self._coverage_detail.get('anomaly', '?')}、"
+            f"時效損失 {self._coverage_detail.get('freshness_loss', '?')}",
             f"服務版本：{VERSION}",
             "",
             "此為監控提醒，非交易指令。",
@@ -1453,6 +1979,12 @@ class Monitor:
 
     def maybe_daily_summary(self, now: datetime, shadow: bool = False) -> bool:
         cfg = self.cfg
+        if shadow or cfg.get("shadow_mode"):
+            return False
+        if not cfg["live_fetch_enabled"] and not self.fixture_mode:
+            return False  # disabled mode: no summary from no data
+        if not effective_notify(cfg):
+            return False
         if cfg["trading_day_summary_only"] and not is_trading_day(now.date(), cfg):
             return False
         if now.time() < _parse_hm(cfg["daily_summary_time"]):
@@ -1477,19 +2009,53 @@ class Monitor:
             c.close()
 
     # ----- maintenance -----
-    def prune(self, now: datetime | None = None) -> None:
+    def prune(self, now: datetime | None = None, dry_run: bool = False) -> dict:
+        """Retention: raw ticks keep N trading days; alerts/outbox kept.
+        Dry-run reports counts and deletes nothing."""
         now = now or self.clock()
-        cutoff = (now - timedelta(days=int(self.cfg["retention_days"]))).isoformat()
+        keep = int(self.cfg.get("retention_raw_trading_days", 90))
+        d, counted = now.date(), 0
+        while counted < keep:
+            d -= timedelta(days=1)
+            if is_trading_day(d, self.cfg):
+                counted += 1
+        cutoff = datetime(d.year, d.month, d.day, tzinfo=TZ).isoformat()
         c = self._db()
+        counts = {}
         try:
-            c.execute("DELETE FROM ticks WHERE fetched_at < ?", (cutoff,))
-            c.execute("DELETE FROM heartbeats WHERE at < ?", (cutoff,))
-            c.execute("DELETE FROM cycle_stats WHERE started_at < ?", (cutoff,))
-            c.execute("DELETE FROM errors WHERE id NOT IN "
-                      "(SELECT id FROM errors ORDER BY id DESC LIMIT 1000)")
-            c.commit()
+            for table, col in (("ticks", "fetched_at"),
+                               ("heartbeats", "at"),
+                               ("cycle_stats", "started_at")):
+                counts[table] = c.execute(
+                    f"SELECT COUNT(*) FROM {table} WHERE {col}<?",
+                    (cutoff,)).fetchone()[0]
+                if not dry_run:
+                    c.execute(f"DELETE FROM {table} WHERE {col}<?", (cutoff,))
+            if not dry_run:
+                c.execute("DELETE FROM errors WHERE id NOT IN "
+                          "(SELECT id FROM errors ORDER BY id DESC LIMIT 1000)")
+                c.commit()
+                try:
+                    c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                except sqlite3.Error as exc:
+                    log.warning("WAL checkpoint failed: %s", redact(exc))
+            counts["cutoff"] = cutoff
+            counts["dry_run"] = dry_run
+            return counts
         finally:
             c.close()
+
+    def rotate_backups(self) -> int:
+        bdir = self.dir / "backups"
+        if not bdir.exists():
+            return 0
+        files = sorted(bdir.glob("monitor-*.db"),
+                       key=lambda f: f.stat().st_mtime, reverse=True)
+        removed = 0
+        for f in files[int(self.cfg.get("backup_keep", 14)):]:
+            f.unlink()
+            removed += 1
+        return removed
 
     def health(self) -> dict:
         now = self.clock()
@@ -1510,7 +2076,9 @@ class Monitor:
                      if self.last_fetch_ok_at else None)
         snap = self._last_snapshot
         in_session = sess == "open"
-        ready = db_ok and (
+        disk_low = disk.free < int(self.cfg.get("disk_free_min_bytes", 0))
+        db_writable = db_ok and os.access(self.db_path, os.W_OK)
+        ready = db_ok and not disk_low and (
             not in_session
             or not self.cfg["live_fetch_enabled"]
             or (fetch_age is not None and fetch_age <= 180
@@ -1522,6 +2090,16 @@ class Monitor:
             "version": VERSION,
             "commit": os.environ.get("GIT_COMMIT", "unknown"),
             "session": sess,
+            "mode": mode_of(self.cfg, fixture=self.fixture_mode),
+            "notify_enabled": effective_notify(self.cfg),
+            "coverage_detail": self._coverage_detail,
+            "db_writable": db_writable,
+            "disk_low": disk_low,
+            "sender_last_pump_at": self.sender_last_pump_at.isoformat()
+            if self.sender_last_pump_at else None,
+            "loop_age_seconds": (now - self.last_cycle_finished_at
+                                 ).total_seconds()
+            if self.last_cycle_finished_at else None,
             "live_fetch_enabled": bool(self.cfg["live_fetch_enabled"]),
             "process_heartbeat_age_seconds": (now - self.process_heartbeat_at).total_seconds(),
             "last_fetch_ok_at": self.last_fetch_ok_at.isoformat() if self.last_fetch_ok_at else None,
@@ -1546,10 +2124,13 @@ class Monitor:
 
 
 # ---------- telegram transport + outbox sender ----------
-def telegram_send_once(text: str) -> tuple[bool, str | None, str | None, float | None]:
-    """One Telegram send attempt. Returns (ok, message_id, error, retry_after)."""
+def telegram_send_once(text: str, chat_override: str | None = None
+                       ) -> tuple[bool, str | None, str | None, float | None]:
+    """One Telegram send attempt. Returns (ok, message_id, error, retry_after).
+    Token comes from the environment only and is redacted from all errors.
+    Plain text (no parse_mode): HTML/Markdown specials need no escaping."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    chat = chat_override or os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         return False, None, "telegram credentials not configured", None
     url = f"https://api.telegram.org/bot{token}/sendMessage"
@@ -1564,18 +2145,27 @@ def telegram_send_once(text: str) -> tuple[bool, str | None, str | None, float |
             data = json.loads(r.read().decode())
         if data.get("ok"):
             return True, str(data["result"]["message_id"]), None, None
-        return False, None, str(data.get("description", "telegram error")), None
+        params = data.get("parameters") or {}
+        if params.get("migrate_to_chat_id"):
+            return False, None, f"chat_migrated:{params['migrate_to_chat_id']}", None
+        code = data.get("error_code")
+        return (False, None,
+                redact(f"HTTP {code}: {data.get('description', 'telegram error')}"),
+                params.get("retry_after"))
     except urllib.error.HTTPError as e:
         retry_after = None
         try:
             data = json.loads(e.read().decode())
-            retry_after = (data.get("parameters") or {}).get("retry_after")
+            params = data.get("parameters") or {}
+            retry_after = params.get("retry_after")
+            if params.get("migrate_to_chat_id"):
+                return False, None, f"chat_migrated:{params['migrate_to_chat_id']}", None
             desc = data.get("description", str(e))
         except Exception:  # noqa: BLE001
             desc = str(e)
-        return False, None, f"HTTP {e.code}: {desc}", retry_after
+        return False, None, redact(f"HTTP {e.code}: {desc}"), retry_after
     except Exception as exc:  # noqa: BLE001
-        return False, None, str(exc), None
+        return False, None, redact(exc), None
 
 
 class OutboxSender(threading.Thread):
@@ -1592,6 +2182,7 @@ class OutboxSender(threading.Thread):
         self.send_fn = send_fn or telegram_send_once
         self.stop_event = threading.Event()
         self._last_send_at = 0.0
+        self._send_times: deque[float] = deque()
 
     def stop(self):
         self.stop_event.set()
@@ -1607,6 +2198,25 @@ class OutboxSender(threading.Thread):
 
     def pump_once(self, now: datetime | None = None) -> bool:
         now = now or self.monitor.clock()
+        self.monitor.sender_last_pump_at = now
+        if not effective_notify(self.cfg) or self.cfg.get("shadow_mode"):
+            return False  # never send legacy formal outbox while disabled
+        # Reclaim rows stuck in 'sending' (crash after Telegram received
+        # the message but before we recorded it): delivery is uncertain,
+        # so retry with the same event_id rather than losing the alert.
+        c = self.monitor._db()
+        try:
+            reclaim_before = (now - timedelta(seconds=int(self.cfg.get(
+                "outbox_sending_reclaim_seconds", 120)))).isoformat()
+            c.execute(
+                "UPDATE outbox SET status='pending',"
+                "delivery_state='uncertain',next_retry_at=?,"
+                "last_error='reclaimed from sending (delivery uncertain)' "
+                "WHERE status='sending' AND created_at<?",
+                (now.isoformat(), reclaim_before))
+            c.commit()
+        finally:
+            c.close()
         c = self.monitor._db()
         try:
             rows = c.execute(
@@ -1623,8 +2233,14 @@ class OutboxSender(threading.Thread):
         c = self.monitor._db()
         try:
             for r in rows:
-                if r["expires_at"] and now.isoformat() > r["expires_at"]:
-                    c.execute("UPDATE outbox SET status='expired' WHERE event_id=?",
+                cross_day = (r["event_type"] in (
+                    "first_breach", "urgent_upgrade", "expansion",
+                    "direction_reversal", "delivery_recovery", "recovery")
+                    and r["trading_date"] != now.strftime("%Y-%m-%d"))
+                if cross_day or (r["expires_at"]
+                                 and now.isoformat() > r["expires_at"]):
+                    c.execute("UPDATE outbox SET status='expired',"
+                              "delivery_state='expired' WHERE event_id=?",
                               (r["event_id"],))
                 else:
                     live_rows.append(r)
@@ -1645,40 +2261,81 @@ class OutboxSender(threading.Thread):
         else:
             batch = [live_rows[0]]
             text = batch[0]["payload_text"]
-        # Respect Telegram group rate limits.
+        max_chars = int(self.cfg.get("telegram_message_max_chars", 3900))
+        if len(text) > max_chars:
+            text = text[:max_chars] + "\n…（截斷，其餘請看儀表板）"
+        # Respect Telegram group rate limits (interval + per-minute cap).
         wait = self.cfg["telegram_min_send_interval_seconds"] - (
             time.monotonic() - self._last_send_at)
         if wait > 0:
             time.sleep(wait)
+        now_m = time.monotonic()
+        while self._send_times and now_m - self._send_times[0] >= 60:
+            self._send_times.popleft()
+        if len(self._send_times) >= int(self.cfg.get(
+                "telegram_max_per_minute", 15)):
+            return False  # leave pending; next pump after the window
         c = self.monitor._db()
         try:
+            claimed = []
             for r in batch:
-                c.execute("UPDATE outbox SET status='sending', attempts=attempts+1 "
-                          "WHERE event_id=?", (r["event_id"],))
+                cur = c.execute(
+                    "UPDATE outbox SET status='sending',attempts=attempts+1,"
+                    "delivery_state='sending' WHERE event_id=? "
+                    "AND status='pending'", (r["event_id"],))
+                if cur.rowcount:
+                    claimed.append(r)
             c.commit()
+            batch = claimed
+            if not batch:
+                return True
         finally:
             c.close()
         ok, message_id, error, retry_after = self.send_fn(text)
         self._last_send_at = time.monotonic()
+        self._send_times.append(self._last_send_at)
+        error = redact(error) if error else error
+        # Group migration: record the new chat id and retry once via meta.
+        if error and error.startswith("chat_migrated:"):
+            new_chat = error.split(":", 1)[1]
+            c = self.monitor._db()
+            try:
+                c.execute("INSERT INTO meta(key,value) VALUES"
+                          "('telegram_chat_id_override',?) "
+                          "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                          (new_chat,))
+                c.commit()
+            finally:
+                c.close()
+            if self.send_fn is telegram_send_once:
+                ok, message_id, error, retry_after = telegram_send_once(
+                    text, chat_override=new_chat)
+                error = redact(error) if error else error
         c = self.monitor._db()
         try:
             for r in batch:
                 if ok:
                     c.execute(
                         "UPDATE outbox SET status='sent', sent_at=?, "
-                        "telegram_message_id=?, last_error=NULL WHERE event_id=?",
+                        "telegram_message_id=?, last_error=NULL,"
+                        "delivery_state='delivered' WHERE event_id=?",
                         (now.isoformat(), message_id, r["event_id"]))
                 else:
                     attempts = int(r["attempts"] or 0) + 1
-                    if attempts >= int(self.cfg["outbox_max_attempts"]):
+                    permanent = bool(error) and any(
+                        f"HTTP {code}" in error for code in (401, 403, 404))
+                    if permanent or attempts >= int(
+                            self.cfg["outbox_max_attempts"]):
                         c.execute(
-                            "UPDATE outbox SET status='failed', last_error=? "
-                            "WHERE event_id=?", (error, r["event_id"]))
+                            "UPDATE outbox SET status='failed', last_error=?,"
+                            "delivery_state='failed' WHERE event_id=?",
+                            (error, r["event_id"]))
                     else:
                         delay = retry_after if retry_after else min(
                             300, 5 * (2 ** (attempts - 1)))
                         c.execute(
-                            "UPDATE outbox SET status='pending', last_error=?, "
+                            "UPDATE outbox SET status='pending', last_error=?,"
+                            "delivery_state='pending',"
                             "next_retry_at=? WHERE event_id=?",
                             (error, (now + timedelta(seconds=delay)).isoformat(),
                              r["event_id"]))
@@ -1756,7 +2413,7 @@ async function load(){
     card(data.premium_breach_count??0,'溢價突破','bad')+
     card(data.discount_breach_count??0,'折價突破')+
     card(data.urgent_count??0,'urgent','bad')+
-    card(data.day_max_premium?data.day_max_premium.code+' '+data.day_max_premium.pd.toFixed(2)+'%':'–','當日最高溢價')+
+    card(data.day_max_premium?data.day_max_premium.code+' '+data.day_max_premium.pd.toFixed(4)+'%':'–','當日最高溢價')+
     card(data.day_min_discount?data.day_min_discount.code+' '+data.day_min_discount.pd.toFixed(2)+'%':'–','當日最低折價')+
     card(data.outbox_pending??0,'待發通知',(data.outbox_pending>0)?'warn':'ok')+
     card(data.telegram_configured?'已設定':'未設定','Telegram',data.telegram_configured?'ok':'warn');
@@ -1869,11 +2526,14 @@ class Handler(BaseHTTPRequestHandler):
         mon = Handler.monitor
         try:
             if u.path in ("/health/live",):
-                self._json({"ok": True, "version": VERSION})
+                self._json({"ok": True, "version": VERSION,
+                            "mode": mode_of(Handler.cfg,
+                                            fixture=bool(mon and mon.fixture_mode))})
             elif u.path in ("/health/ready",):
                 h = mon.health()
                 # Minimal public health info only.
                 self._json({"ok": h["ready"], "session": h["session"],
+                            "mode": h["mode"],
                             "fetch_age_seconds": h["fetch_age_seconds"],
                             "version": VERSION},
                            200 if h["ready"] else 503)
@@ -1890,8 +2550,13 @@ class Handler(BaseHTTPRequestHandler):
                     snap = json.loads(mon.latest_path.read_text())
                 limit = q.get("limit", [None])[0]
                 if limit is not None:
-                    offset = int(q.get("offset", ["0"])[0])
-                    snap = {**snap, "etfs": snap.get("etfs", [])[offset:offset + int(limit)]}
+                    try:
+                        offset = max(0, int(q.get("offset", ["0"])[0]))
+                        lim = min(1000, max(0, int(limit)))
+                    except ValueError:
+                        self._json({"error": "invalid pagination"}, 400)
+                        return
+                    snap = {**snap, "etfs": snap.get("etfs", [])[offset:offset + lim]}
                 self._json(snap)
             elif u.path == "/api/history":
                 code = (q.get("code") or [""])[0]
@@ -1899,7 +2564,8 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     rows = c.execute(
                         "SELECT pd, fetched_at FROM ticks WHERE code=? "
-                        "AND trading_date=? AND status='ok' ORDER BY fetched_at",
+                        "AND trading_date=? AND status='ok' "
+                        "ORDER BY fetched_at LIMIT 1000",
                         (code, now_taipei().strftime("%Y-%m-%d"))).fetchall()
                 finally:
                     c.close()
@@ -1948,7 +2614,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         u = urllib.parse.urlparse(self.path)
         if u.path == "/api/test-notify":
-            if not Handler.cfg.get("test_notify_enabled"):
+            if not Handler.cfg.get("test_notify_enabled") \
+                    or not effective_notify(Handler.cfg) \
+                    or Handler.cfg.get("shadow_mode"):
                 self._json({"error": "test notify disabled"}, 403)
                 return
             if not self._authorized():
@@ -2047,6 +2715,7 @@ def serve(cfg: dict, host: str, port: int, monitor: Monitor | None = None):
                     mon.process_heartbeat_at = now
                 if last_prune_day != now.date():
                     mon.prune(now)
+                    mon.rotate_backups()
                     last_prune_day = now.date()
             except Exception as exc:  # noqa: BLE001 - loop must never die
                 log.exception("cycle failed: %s", exc)
@@ -2164,6 +2833,8 @@ def main(argv=None) -> int:
                              directory / "backups")
             print(f"backup written: {dest}")
             return 0
+        if args.shadow:
+            cfg["shadow_mode"] = True
         mon = Monitor(cfg, directory)
         if args.once:
             shadow = args.shadow or args.no_notify

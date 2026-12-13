@@ -10,10 +10,15 @@ services:
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
       DASHBOARD_URL: ${DASHBOARD_URL:-}
       DASHBOARD_TOKEN: ${DASHBOARD_TOKEN:-}
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    # Loopback only: never publish 8765 to all interfaces.
     ports:
-      - "8765:8765"
+      - "127.0.0.1:8765:8765"
     volumes:
       - etf-data:/data
       - ../v2/config.json:/app/v2/config.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp
 volumes:
   etf-data:

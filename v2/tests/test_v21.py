@@ -511,7 +511,7 @@ class TestInfra(MonitorCase):
     def test_35_restart_state_preserved(self):  # spec 20.35 (partial: no Oracle)
         unit = (Path(__file__).resolve().parents[1]
                 / "etf-monitor.service").read_text()
-        self.assertIn("Restart=always", unit)
+        self.assertIn("Restart=on-failure", unit)  # v2.2: deliberate; clean stop (maintenance) must not auto-restart
         self.assertIn("User=etfmon", unit)
         self.one(104.0, 100.0, 104.0)
         mon2 = srv.Monitor(self.cfg, self.dir, clock=lambda: FRI)

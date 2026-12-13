@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 台灣 ETF 折溢價監控 v2.1 — 從備份還原 SQLite 資料庫
+# 台灣 ETF 折溢價監控 v2.2 — 從備份還原 SQLite 資料庫
 #
 # 用法：
 #   sudo /opt/etf-monitor/v2/scripts/restore.sh <備份檔路徑>
@@ -20,6 +20,13 @@
 #   BACKUP_DIR       備份目錄（預設 /var/backups/etf-monitor）
 #   SERVICE_NAME     systemd 服務名（預設 etf-monitor）
 #   SKIP_SYSTEMCTL=1 跳過停 / 啟服務（僅供測試，正式還原勿用）
+#   ETF_APP_DIR      部署目錄（預設 /opt/etf-monitor，用於讀程式 SCHEMA_VERSION）
+#   HEALTH_LIVE_URL  健康檢查位址（預設 http://127.0.0.1:8765/health/live）
+#
+# 相容性閘門：備份的 schema 版本若高於目前程式支援的 SCHEMA_VERSION，
+# 預設拒絕還原（不得把新版 DB 交給不相容的舊版程式）；確定要做時
+# 加 --allow-newer-schema。備份旁有 .sha256 sidecar 時先驗證 checksum。
+# 非互動執行必須帶 --yes，否則拒絕（避免排程誤觸還原）。
 
 set -euo pipefail
 
@@ -28,7 +35,11 @@ DB_PATH="${ETF_DB_PATH:-${DATA_DIR}/monitor.db}"
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/etf-monitor}"
 SERVICE_NAME="${SERVICE_NAME:-etf-monitor}"
 ASSUME_YES=0
+ALLOW_NEWER_SCHEMA=0
+APP_DIR="${ETF_APP_DIR:-/opt/etf-monitor}"
+HEALTH_LIVE_URL="${HEALTH_LIVE_URL:-http://127.0.0.1:8765/health/live}"
 BACKUP_FILE=""
+umask 077
 
 log()  { echo "[restore] $*"; }
 warn() { echo "[restore][警告] $*" >&2; }
@@ -37,8 +48,9 @@ die()  { echo "[restore][錯誤] $*" >&2; exit 1; }
 for arg in "$@"; do
   case "$arg" in
     --yes|-y) ASSUME_YES=1 ;;
+    --allow-newer-schema) ALLOW_NEWER_SCHEMA=1 ;;
     -h|--help)
-      echo "用法：sudo restore.sh [--yes] <備份檔路徑>"
+      echo "用法：sudo restore.sh [--yes] [--allow-newer-schema] <備份檔路徑>"
       echo "不帶參數時列出 ${BACKUP_DIR} 中的可用備份。"
       exit 0
       ;;
@@ -77,6 +89,10 @@ if [[ "$(readlink -f "${BACKUP_FILE}")" == "$(readlink -f "${DB_PATH}" 2>/dev/nu
   die "備份檔路徑與現行 DB 相同（${DB_PATH}），已停止。"
 fi
 
+if [[ "${ASSUME_YES}" -ne 1 && ! -t 0 ]]; then
+  die "非互動模式必須帶 --yes 才會還原（避免排程/腳本誤觸）。用法：sudo restore.sh --yes <備份檔路徑>"
+fi
+
 if [[ "${SKIP_SYSTEMCTL:-0}" != "1" && "${EUID}" -ne 0 ]]; then
   die "還原需要停 / 啟 systemd 服務，請以 root 執行：sudo bash $0 ${BACKUP_FILE}"
 fi
@@ -98,6 +114,57 @@ if result != "ok":
 print("[restore] 備份檔 integrity_check 通過（ok）")
 PYEOF
 
+# --- 1b. checksum sidecar（有才驗）與 schema 相容性閘門 ---
+if [[ -f "${BACKUP_FILE}.sha256" ]]; then
+  log "驗證備份 checksum：${BACKUP_FILE}.sha256"
+  BACKUP_FILE="${BACKUP_FILE}" python3 - <<'PYEOF' || die "備份 checksum 不符，檔案可能損壞或被竄改，已中止還原。"
+import hashlib, os, sys
+from pathlib import Path
+path = Path(os.environ["BACKUP_FILE"])
+expected = Path(str(path) + ".sha256").read_text(encoding="utf-8").split()[0].strip().lower()
+actual = hashlib.sha256(path.read_bytes()).hexdigest()
+if actual != expected:
+    print("[restore][錯誤] sha256 不符", file=sys.stderr)
+    sys.exit(1)
+print("[restore] sha256 驗證通過")
+PYEOF
+else
+  warn "備份旁無 .sha256 sidecar（舊備份），僅以 integrity_check 驗證。"
+fi
+
+BACKUP_SCHEMA="$(BACKUP_FILE="${BACKUP_FILE}" python3 - <<'PYEOF'
+import os, sqlite3
+from urllib.parse import quote
+try:
+    conn = sqlite3.connect("file:" + quote(os.environ["BACKUP_FILE"]) + "?mode=ro",
+                           uri=True, timeout=30)
+    try:
+        row = conn.execute("SELECT MAX(version) FROM schema_version").fetchone()
+        print(row[0] if row and row[0] is not None else "")
+    except sqlite3.Error:
+        print("")
+    finally:
+        conn.close()
+except sqlite3.Error:
+    print("")
+PYEOF
+)"
+CODE_SCHEMA=""
+if [[ -f "${APP_DIR}/v2/server.py" ]]; then
+  CODE_SCHEMA="$(grep -E '^SCHEMA_VERSION[[:space:]]*=' "${APP_DIR}/v2/server.py" | head -n 1 | grep -oE '[0-9]+' | head -n 1 || true)"
+fi
+if [[ -n "${BACKUP_SCHEMA}" && -n "${CODE_SCHEMA}" ]]; then
+  log "備份 schema_version=${BACKUP_SCHEMA}，目前程式 SCHEMA_VERSION=${CODE_SCHEMA}"
+  if [[ "${BACKUP_SCHEMA}" -gt "${CODE_SCHEMA}" && "${ALLOW_NEWER_SCHEMA}" -ne 1 ]]; then
+    die "備份 schema（${BACKUP_SCHEMA}）比程式支援版本（${CODE_SCHEMA}）新，拒絕把新版 DB 交給舊版程式。請先更新程式，或確定相容時加 --allow-newer-schema。"
+  fi
+  if [[ "${BACKUP_SCHEMA}" -lt "${CODE_SCHEMA}" ]]; then
+    log "備份 schema 較舊，服務啟動時會自動遷移（migrate）到 ${CODE_SCHEMA}。"
+  fi
+else
+  warn "無法判定備份/程式 schema 版本（備份='${BACKUP_SCHEMA}' 程式='${CODE_SCHEMA}'），請人工確認相容性。"
+fi
+
 # --- 確認（互動模式） ---
 if [[ "${ASSUME_YES}" -ne 1 && -t 0 ]]; then
   echo
@@ -109,6 +176,7 @@ fi
 
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 PRE_RESTORE="${DB_PATH}.pre-restore-${TIMESTAMP}"
+[[ -e "${PRE_RESTORE}" ]] && PRE_RESTORE="${PRE_RESTORE}-$$"
 
 start_service() {
   if [[ "${SKIP_SYSTEMCTL:-0}" == "1" ]]; then
@@ -188,7 +256,7 @@ then
   die "還原失敗，已回復還原前的 DB。"
 fi
 
-chmod 640 "${DB_PATH}"
+chmod 600 "${DB_PATH}"
 if [[ "${EUID}" -eq 0 ]] && id etfmon >/dev/null 2>&1; then
   chown etfmon:etfmon "${DB_PATH}" || true
 fi
@@ -197,10 +265,10 @@ fi
 start_service
 
 if [[ "${SKIP_SYSTEMCTL:-0}" != "1" ]]; then
-  log "等待服務就緒，檢查 http://127.0.0.1:8765/health/live …"
+  log "等待服務就緒，檢查 ${HEALTH_LIVE_URL} …"
   healthy=0
   for _ in $(seq 1 15); do
-    if curl -fsS -m 3 "http://127.0.0.1:8765/health/live" >/dev/null 2>&1; then
+    if curl -fsS -m 3 "${HEALTH_LIVE_URL}" >/dev/null 2>&1; then
       healthy=1
       break
     fi

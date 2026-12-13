@@ -1,24 +1,75 @@
+# 台灣 ETF 折溢價監控 v2.2 — Docker Compose
+# Usage (from v2/):  docker compose up -d --build
+#
+# Exposure boundary: the host port is bound to 127.0.0.1 only, so the
+# dashboard is reachable from this host (or an SSH tunnel / reverse
+# proxy on loopback) and never directly from the public internet.
+# Do not change the ports line to "8765:8765".
+#
+# Secrets: put TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID / DASHBOARD_TOKEN
+# in an env file (default: ./.env next to this file, git-ignored;
+# override with ETF_ENV_FILE=/path/to/file). They are intentionally NOT
+# interpolated through `environment:` so they do not show up in
+# `docker compose config` output. Never commit the env file.
+# live_fetch_enabled=false in config.json stays as-is until the
+# data-source licence question is resolved.
 services:
   etf-monitor:
     build:
       context: ..
       dockerfile: v2/Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
     container_name: etf-monitor-v2
     restart: unless-stopped
+    init: true
+    # Fixed non-root uid/gid matching the Dockerfile.
+    user: "10001:10001"
+    env_file:
+      - path: ${ETF_ENV_FILE:-.env}
+        required: false
     environment:
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
-      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
-      DASHBOARD_URL: ${DASHBOARD_URL:-}
-      DASHBOARD_TOKEN: ${DASHBOARD_TOKEN:-}
+      # Non-secret only. Secrets come from env_file above.
       GIT_COMMIT: ${GIT_COMMIT:-unknown}
-    # Loopback only: never publish 8765 to all interfaces.
+      ETF_DATA_DIR: /data
+      ETF_CONFIG: /app/v2/config.json
     ports:
       - "127.0.0.1:8765:8765"
     volumes:
+      # SQLite DB/WAL/SHM + state live here and survive image rebuilds.
       - etf-data:/data
+      # Read-only config; edit on the host, then `docker compose restart`.
+      # The file must exist before first `up`, or Docker creates a
+      # directory in its place and the app fails to start.
       - ../v2/config.json:/app/v2/config.json:ro
+    # Read-only root filesystem; the app writes only to /data (volume)
+    # and /tmp (tmpfs). PYTHONDONTWRITEBYTECODE is set in the image.
     read_only: true
     tmpfs:
-      - /tmp
+      - /tmp:size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 0.5
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request,json; d=json.load(urllib.request.urlopen('http://127.0.0.1:8765/health/live',timeout=8)); raise SystemExit(0 if d.get('ok') else 1)"
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   etf-data:

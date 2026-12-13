@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 台灣 ETF 折溢價監控 v2.1 — Oracle Cloud Always Free 安裝腳本
+# 台灣 ETF 折溢價監控 v2.2 — Oracle Cloud Always Free 安裝腳本
 #
 # 目標環境：Oracle Cloud VM.Standard.A1.Flex（1 OCPU / 2 GB）、
 #           Ubuntu 24.04、ARM64（aarch64）。
@@ -9,6 +9,18 @@
 # 用法（在 repo 根目錄或任意目錄皆可，腳本會自行定位來源）：
 #   sudo bash v2/scripts/install-oracle.sh
 #   sudo bash v2/scripts/install-oracle.sh --force   # 非 Ubuntu 24.04 時仍繼續
+#
+# 版本與安全預設：
+#   - 預設部署分支 v2.2-production-readiness。若來源是 Git repo 且目前
+#     分支/commit 與 ETF_EXPECTED_REF（預設該分支）不符，預設中止，
+#     避免裝到舊分支（如 v2-persistent-monitor）；確定要裝其他版本
+#     用 --allow-any-ref，並建議改用 update.sh 固定 tag/SHA 更新。
+#   - config.json 必須 live_fetch_enabled=false、host=127.0.0.1，
+#     否則中止（正式擷取未授權、儀表板不得公開）。
+#   - 專用非 root 帳號 etfmon（nologin）、env 檔 root:root 權限 600、
+#     儀表板只綁 127.0.0.1、UFW 不開 8765。
+#   - 重跑不覆蓋既有 config.json（保留現場設定並提示差異）、不覆蓋
+#     env 檔、不動 DB 與備份。
 #
 # 特性：
 #   - 可重複執行（idempotent）：重跑只會更新程式檔與 unit，不會重建使用者。
@@ -32,12 +44,16 @@ SERVICE_NAME="etf-monitor"
 SERVICE_USER="etfmon"
 SSH_PORT="${SSH_PORT:-22}"
 FORCE=0
+ALLOW_ANY_REF=0
+EXPECTED_REF="${ETF_EXPECTED_REF:-v2.2-production-readiness}"
+umask 077
 
 for arg in "$@"; do
   case "$arg" in
     --force) FORCE=1 ;;
+    --allow-any-ref) ALLOW_ANY_REF=1 ;;
     -h|--help)
-      echo "用法：sudo bash install-oracle.sh [--force]"
+      echo "用法：sudo bash install-oracle.sh [--force] [--allow-any-ref]"
       echo "  --force  即使不是 Ubuntu 24.04 / ARM64 也繼續安裝"
       exit 0
       ;;
@@ -57,6 +73,9 @@ die()  { echo "[install][錯誤] $*" >&2; exit 1; }
 # ---------------------------------------------------------------------------
 if [[ "${EUID}" -ne 0 ]]; then
   die "請以 root 執行：sudo bash $0"
+fi
+if [[ ! "${SSH_PORT}" =~ ^[0-9]+$ || "${SSH_PORT}" -lt 1 || "${SSH_PORT}" -gt 65535 ]]; then
+  die "SSH_PORT 必須是 1-65535 的整數，目前為「${SSH_PORT}」。"
 fi
 
 ARCH="$(uname -m)"
@@ -100,6 +119,39 @@ for required in "${V2_DIR}/server.py" "${V2_DIR}/config.json" "${V2_DIR}/etf-mon
   fi
 done
 
+# 版本確認：來源 repo 的分支/commit 必須符合預期（預設 v2.2 分支）
+if [[ -d "${REPO_DIR}/.git" ]] && command -v git >/dev/null 2>&1; then
+  CURRENT_BRANCH="$(git -C "${REPO_DIR}" rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+  CURRENT_COMMIT="$(git -C "${REPO_DIR}" rev-parse HEAD 2>/dev/null || echo unknown)"
+  log "來源版本：branch=${CURRENT_BRANCH} commit=${CURRENT_COMMIT}（預期 ref：${EXPECTED_REF}）"
+  if [[ "${CURRENT_BRANCH}" != "${EXPECTED_REF}" && "${CURRENT_COMMIT}" != "${EXPECTED_REF}" ]]; then
+    if [[ "${ALLOW_ANY_REF}" -eq 1 ]]; then
+      warn "來源版本與預期 ref 不符，但已指定 --allow-any-ref，繼續安裝 ${CURRENT_COMMIT}。"
+    else
+      die "來源版本（${CURRENT_BRANCH}@${CURRENT_COMMIT}）不是預期的 ${EXPECTED_REF}，已中止。請先 git checkout ${EXPECTED_REF}，或確定要裝此版本時加 --allow-any-ref。"
+    fi
+  fi
+else
+  warn "來源不是 Git repo（或無 git），無法驗證版本；請自行確認程式來自 ${EXPECTED_REF} 或固定 tag/SHA。"
+  CURRENT_COMMIT="unknown"
+fi
+
+# config 安全預設閘門（安裝前檢查來源 config）
+V2_DIR="${V2_DIR}" python3 - <<'PYEOF' || die "來源 config.json 安全預設檢查失敗，已中止安裝。"
+import json, os, sys
+from pathlib import Path
+cfg = json.loads((Path(os.environ["V2_DIR"]) / "config.json").read_text(encoding="utf-8"))
+problems = []
+if cfg.get("live_fetch_enabled") is not False:
+    problems.append("live_fetch_enabled 不是 false（正式擷取未授權，禁止預設啟用）")
+if cfg.get("host") != "127.0.0.1":
+    problems.append(f"host={cfg.get('host')!r} 不是 127.0.0.1（儀表板不得對公網開放）")
+for problem in problems:
+    print(f"[install][錯誤] {problem}", file=sys.stderr)
+sys.exit(1 if problems else 0)
+PYEOF
+log "config 安全預設檢查通過（live_fetch_enabled=false、host=127.0.0.1）。"
+
 # ---------------------------------------------------------------------------
 # 1. 安裝系統套件（Python 3.12 標準函式庫服務，無第三方相依）
 # ---------------------------------------------------------------------------
@@ -120,6 +172,14 @@ PYEOF
 # ---------------------------------------------------------------------------
 if id "${SERVICE_USER}" >/dev/null 2>&1; then
   log "使用者 ${SERVICE_USER} 已存在，跳過建立。"
+  if [[ "$(id -u "${SERVICE_USER}")" -eq 0 ]]; then
+    die "使用者 ${SERVICE_USER} 的 uid 為 0（root），拒絕以 root 身分跑服務，請人工修正帳號。"
+  fi
+  USER_SHELL="$(getent passwd "${SERVICE_USER}" | cut -d: -f7)"
+  case "${USER_SHELL}" in
+    */nologin|*/false) ;;
+    *) warn "使用者 ${SERVICE_USER} 的 shell 為 ${USER_SHELL}（非 nologin），建議改為 /usr/sbin/nologin。" ;;
+  esac
 else
   log "建立系統使用者 ${SERVICE_USER}（無登入 shell）…"
   useradd --system \
@@ -152,7 +212,29 @@ copy_file() {
 }
 
 copy_file "${V2_DIR}/server.py"   "${APP_DIR}/v2/server.py"   0644
-copy_file "${V2_DIR}/config.json" "${APP_DIR}/v2/config.json" 0644
+# config：既有部署的現場設定不覆蓋（避免重跑安裝把 live_fetch/host 等
+# 現場調整洗掉，或反之把已授權設定改回預設而無人察覺）；有差異就提示，
+# 版本升級的 config 同步請走 update.sh（會先備份再同步）。
+if [[ -f "${APP_DIR}/v2/config.json" ]] && \
+   [[ "$(readlink -f "${V2_DIR}/config.json")" != "$(readlink -f "${APP_DIR}/v2/config.json")" ]]; then
+  if cmp -s "${V2_DIR}/config.json" "${APP_DIR}/v2/config.json"; then
+    log "config.json 與來源相同，保留不動。"
+  else
+    warn "既有 ${APP_DIR}/v2/config.json 與來源不同，保留既有設定不覆蓋。"
+    warn "如需套用新版 config，請用 update.sh（會先備份）或人工比對後複製。"
+    # 既有 config 同樣要守安全預設，否則重啟後可能公開/啟用擷取
+    APP_DIR="${APP_DIR}" python3 - <<'PYEOF' || warn "既有 config 安全檢查未通過，請人工確認 live_fetch_enabled 與 host 後再重啟服務。"
+import json, os, sys
+from pathlib import Path
+cfg = json.loads((Path(os.environ["APP_DIR"]) / "v2/config.json").read_text(encoding="utf-8"))
+ok = cfg.get("live_fetch_enabled") is False and cfg.get("host") == "127.0.0.1"
+print("[install] 既有 config 安全預設：" + ("通過" if ok else "未通過"))
+sys.exit(0 if ok else 1)
+PYEOF
+  fi
+else
+  copy_file "${V2_DIR}/config.json" "${APP_DIR}/v2/config.json" 0644
+fi
 if [[ -f "${V2_DIR}/.env.example" ]]; then
   copy_file "${V2_DIR}/.env.example" "${APP_DIR}/v2/.env.example" 0644
 fi
@@ -176,7 +258,7 @@ if [[ -f "${ENV_FILE}" ]]; then
 else
   log "建立環境變數檔範本：${ENV_FILE}（請手動填入機密值）"
   cat > "${ENV_FILE}" <<EOF
-# 台灣 ETF 折溢價監控 v2.1 環境變數（正式檔，權限 600，勿提交到 Git）
+# 台灣 ETF 折溢價監控 v2.2 環境變數（正式檔，權限 600，勿提交到 Git）
 # 填寫後執行：sudo systemctl restart ${SERVICE_NAME}
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
@@ -186,8 +268,11 @@ ETF_DATA_DIR=${DATA_DIR}
 ETF_CONFIG=${APP_DIR}/v2/config.json
 EOF
 fi
+# 無論新建或既有，一律校正為 root:root 600（systemd 以 root 讀取後
+# 才降權到 etfmon，服務帳號本身不需要讀取權限）。
 chown root:root "${ENV_FILE}"
 chmod 600 "${ENV_FILE}"
+log "env 檔權限已校正：$(stat -c '%a %U:%G' "${ENV_FILE}") ${ENV_FILE}"
 
 # ---------------------------------------------------------------------------
 # 6. 安裝 systemd unit
@@ -272,6 +357,8 @@ PYEOF
 # 本機 watchdog：systemd timer 每分鐘執行 watchdog.sh
 # （watchdog 以 root 執行，因為它需要 systemctl restart 權限）
 log "安裝 watchdog service / timer（每分鐘檢查一次）…"
+touch /var/log/etf-monitor-watchdog.log
+chmod 640 /var/log/etf-monitor-watchdog.log
 cat > "/etc/systemd/system/${SERVICE_NAME}-watchdog.service" <<EOF
 [Unit]
 Description=Taiwan ETF premium monitor local watchdog
@@ -279,7 +366,20 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+# Runs as root only because it must systemctl restart the service;
+# everything else is locked down. ReadWritePaths covers the watchdog
+# state/lock files (data dir) and its log file.
 ExecStart=${APP_DIR}/v2/scripts/watchdog.sh
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=${DATA_DIR} /var/log/etf-monitor-watchdog.log
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 EOF
 cat > "/etc/systemd/system/${SERVICE_NAME}-watchdog.timer" <<EOF
 [Unit]
@@ -320,6 +420,8 @@ log "重新載入 systemd 並啟用服務…"
 systemctl daemon-reload
 systemctl enable "${SERVICE_NAME}.service" >/dev/null
 systemctl enable --now "${SERVICE_NAME}-watchdog.timer" >/dev/null
+echo "${CURRENT_COMMIT:-unknown}" > "${APP_DIR}/v2/.deployed-commit"
+chmod 644 "${APP_DIR}/v2/.deployed-commit" || true
 systemctl restart "${SERVICE_NAME}.service"
 
 log "等待服務就緒，檢查 http://127.0.0.1:8765/health/live …"

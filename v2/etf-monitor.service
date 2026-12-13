@@ -1,39 +1,87 @@
 [Unit]
-Description=Taiwan ETF premium/discount monitor v2.1
+Description=Taiwan ETF premium/discount monitor v2.2
+Documentation=file:/opt/etf-monitor/v2/README.md
 After=network-online.target
 Wants=network-online.target
+# Restart-loop brake (these belong in [Unit], not [Service]):
+# at most 10 starts in 10 minutes, then systemd leaves the unit failed
+# for a human / the watchdog timer instead of spinning forever.
+StartLimitIntervalSec=600
+StartLimitBurst=10
 
 [Service]
 Type=simple
+# Dedicated non-root account created by install-oracle.sh (nologin shell).
 User=etfmon
 Group=etfmon
 WorkingDirectory=/opt/etf-monitor
+# Dashboard binds loopback only; never expose 8765 on a public interface.
 ExecStart=/usr/bin/python3 /opt/etf-monitor/v2/server.py --serve --host 127.0.0.1 --port 8765
-Restart=always
+# Recover from crashes, but do not resurrect a clean/intentional stop.
+Restart=on-failure
 RestartSec=15
-# Avoid infinite fast restart loops; systemd still recovers real crashes.
-StartLimitIntervalSec=600
-StartLimitBurst=10
+TimeoutStopSec=30
+KillSignal=SIGTERM
+KillMode=mixed
+SendSIGKILL=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=etf-monitor
+UMask=0027
 Environment=ETF_DATA_DIR=/var/lib/etf-monitor
 Environment=ETF_CONFIG=/opt/etf-monitor/v2/config.json
-# Secrets live only in this file (chmod 600, root:etfmon). Never commit it.
+Environment=PYTHONUNBUFFERED=1
+# /opt is read-only under ProtectSystem=strict; do not try to write .pyc.
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Secrets live only in this file. systemd (running as root) reads it before
+# dropping to User=etfmon, so root:root mode 600 works and is required.
+# Never commit it, never widen its permissions for the service account.
 EnvironmentFile=/etc/etf-monitor/etf-monitor.env
-TimeoutStopSec=20
-KillSignal=SIGTERM
 # Resource limits (Oracle Always Free 1 OCPU / 2 GB headroom)
 MemoryMax=512M
 CPUQuota=50%
-# Hardening
+TasksMax=64
+LimitNOFILE=4096
+# --- Hardening ---
+# Verified compatible with the app's needs:
+#   * SQLite DB/WAL/SHM + latest.json + lock: /var/lib/etf-monitor (RW below)
+#   * backup output dir: /var/backups/etf-monitor (RW below; backup.sh also
+#     runs outside this unit, but the app's own --backup path stays covered)
+#   * outbound HTTPS (TWSE/Telegram) + loopback dashboard: AF_INET/6/UNIX
+#   * config/env/program files: read-only via ProtectSystem=strict
+# Deliberately NOT set: PrivateUsers= (UID remapping can make the data
+# directory appear foreign-owned and break SQLite writes) and
+# MemoryDenyWriteExecute= (not needed for a pure-stdlib app; avoids
+# surprise breakage from future stdlib/native code paths).
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=/var/lib/etf-monitor /var/backups/etf-monitor
 ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
 ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+LockPersonality=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+KeyringMode=private
+SystemCallArchitectures=native
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
-# Note: no WatchdogSec here. The app does not speak sd_notify; liveness is
-# checked by scripts/watchdog.sh via a systemd timer (see DEPLOY_ORACLE.md).
+# Note: no WatchdogSec here. The app does not speak sd_notify, so systemd
+# cannot tell a hung-but-alive process from a healthy one. Liveness is
+# checked by scripts/watchdog.sh via a systemd timer (installed by
+# install-oracle.sh), which restarts the unit after repeated
+# /health/live failures. Do not add WatchdogSec without adding sd_notify
+# support to server.py first, or systemd will kill a healthy service.
 
 [Install]
 WantedBy=multi-user.target

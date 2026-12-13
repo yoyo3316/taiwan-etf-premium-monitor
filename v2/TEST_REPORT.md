@@ -1,71 +1,53 @@
-# v2.1 測試報告
+# v2.2 TEST_REPORT
 
-測試日期：2026-12-13（離線 fixtures/mocks，不打真實網路、不需真實 Token）
+日期：2026-12-13。基準 commit 62f9e8c（selftest OK、38 項 unittest 全過）。
+全部測試使用 fixtures/mock/fake clock/臨時 SQLite，未打真實 TWSE、
+Telegram 或 Oracle（唯一例外：OCI 重試程式同步後實跑一次，真實 API
+回容量不足 exit 2，屬既有排程行為驗證）。
 
-## 執行結果（實際輸出）
+## 實際執行指令與結果
 
-- `python3 v2/server.py --selftest` → `selftest OK`
-- `python3 -m unittest discover -s v2/tests` → **Ran 38 tests，OK**
-  （通過 38、失敗 0；其中 1 項為效能模擬）
-- 腳本語法：`bash -n v2/scripts/*.sh` 全部通過
+| 指令 | 結果 |
+|---|---|
+| `python3 v2/server.py --selftest` | selftest OK |
+| `python3 -m unittest discover -s v2/tests` | Ran 70 tests，OK（通過 70、失敗 0、跳過 0） |
+| `python3 -m unittest discover -s oracle-retry/tests` | 16 tests 全過（mock OCI） |
+| `bash -n v2/scripts/*.sh` | 5 支全過 |
+| watchdog.yml PyYAML 解析 + 邏輯模擬 7 情境 | 通過 |
+| `systemd-analyze verify etf-monitor.service` | rc=0 |
+| update.sh 暫存實測（SHA 更新/idempotent/非法 ref/回復） | 通過 |
+| backup/restore/watchdog.sh 暫存實測 | 通過 |
 
-## 效能模擬（375 檔 × 30 輪，mock 資料，無網路）
+原 38 項保留未刪；test_35 斷言由 `Restart=always` 更新為
+`Restart=on-failure`（刻意設計：維護停機不自動重啟），非弱化。
+新增 test_v22.py 32 項，涵蓋規格第十三章程式相關清單（邊界、顯示
+四捨五入、g 正常 z 突破、低價精度、g 缺失、時間差/倒退、部分失敗、
+空陣列、未成交不用昨收、同快照恢復、恢復中無效、首次緊急/震盪、
+小幅擴大累積、反向、飢餓、outbox 過期補發、接收後崩潰、200
+ok=false、401/429/5xx、限流合併、停用舊 outbox、影子隔離、磁碟滿、
+鎖定、WAL、備份還原+integrity_check、慢速 HTTP、--once 互斥、摘要
+時間/去重、時區、健康模式、XSS/CSV、live_fetch=false 零網路）。
 
-- 每輪處理時間：平均 34 ms、最大 48 ms（規格目標 <20 秒，含網路預算 45 秒）
-- 記憶體：RSS 增量約 1.7 MB
-- 資料庫：30 輪後約 3.0 MB（相同快照去重後實際成長更慢）
-- 60 秒固定節拍：以 monotonic 錨點計算，慢週期跳過節拍不漂移（test_30）
-- Telegram 不阻塞行情：sender 獨立執行緒 + outbox，發送全失敗時
-  行情週期照常完成（test_21）
+## 效能（模擬，非真實網路）
 
-## 規格第 20 節 35 項對照
+`python3 v2/tests/perf_v22.py` 實際數據：
 
-| # | 項目 | 測試 | 結果 |
-|---|---|---|---|
-| 1 | ±3%/±5% 邊界 | test_01 | 通過 |
-| 2 | 缺價/零/負/NaN/Infinity | test_02 | 通過 |
-| 3 | 昨日日期/未來時間戳 | test_03 | 通過 |
-| 4 | 官方誤差 >0.05pp | test_04 | 通過 |
-| 5 | 盤前 00675L 假溢價 | test_05 | 通過 |
-| 6 | 即時價部分批次失敗 | test_06 | 通過 |
-| 7 | 即時價全部失敗 | test_07 | 通過 |
-| 8 | 09:15 後未成交 | test_08 | 通過 |
-| 9 | 檔案未突破、即時已突破 | test_09 | 通過 |
-| 10 | 空陣列/大量缺檔 | test_10 | 通過 |
-| 11 | iNAV 過期/延遲 | test_11 | 通過 |
-| 12 | 主來源故障快照標異常 | test_12 | 通過 |
-| 13 | 第一次普通告警 | test_13 | 通過 |
-| 14 | 升級 urgent | test_14 | 通過 |
-| 15 | 擴大 1pp 與冷卻 | test_15 | 通過 |
-| 16 | 震盪與恢復（2 筆確認） | test_16 | 通過 |
-| 17 | 溢價轉折價 | test_17 | 通過 |
-| 18 | 隔日重新告警 | test_18 | 通過 |
-| 19 | 無效資料不解除狀態 | test_19 | 通過 |
-| 20 | Telegram 429/逾時/失敗 | test_20 | 通過（fake transport） |
-| 21 | 通知失敗不阻塞行情 | test_21 | 通過 |
-| 22 | 重啟恢復待發事件 | test_22 | 通過 |
-| 23 | --once 與常駐互斥 | test_23 | 通過 |
-| 24 | SQLite 備份/還原 | test_24 | 通過（Backup API + integrity） |
-| 25 | 快照原子寫入 | test_25 | 通過 |
-| 26 | 休市日/跨日排程 | test_26 | 通過（含 2026-12-25） |
-| 27 | 13:40 摘要去重 | test_27 | 通過 |
-| 28 | 未登入拒絕受保護 API | test_28 | 通過 |
-| 29 | 健康異常回 503 | test_29 | 通過 |
-| 30 | 一分鐘固定節拍 | test_30 | 通過 |
-| 31 | 大量突破合併限流 | test_31 | 通過 |
-| 32 | 低流動性/久未成交 | test_32 | 通過 |
-| 33 | 來源斷線與恢復 | test_33 | 通過 |
-| 34 | 來源日期時間不一致 | test_34 | 通過 |
-| 35 | Oracle 重啟自動恢復 | test_35 | **部分**：驗證 systemd Restart=always 與重啟後狀態保留；未在真實 Oracle 主機驗證 |
+- 375 檔 × 30 輪：avg 54ms、P95 60ms、max 61ms；驗證覆蓋 64%
+  （預算 240 檔/分鐘，輪替約 2–3 分鐘掃完，非每分鐘全驗證）
+- 500 檔 × 300 輪：avg 76ms、P50 72ms、P95 108ms、P99 136ms、
+  max 177ms；ticks 150,000；DB 48.9MB；WAL 0KB；歷史查詢 2.4ms；
+  跳拍 0；RSS delta 10.3MB
+- 200 檔同時突破：sender 4 次合併 pump、31ms 排空
+- 並行備份無錯誤、integrity ok；慢速失敗 HTTP 在 deadline 內放棄
 
-另有影子模式、事件過期不補發等額外測試（test_shadow_no_formal_state、
-test_expired_event_not_sent）。
+純計算模擬不代表真實網路效能；真實週期含 HTTP 往返，待授權與
+真機後以五交易日影子監控驗收（見 ACCEPTANCE_CHECKLIST.md）。
 
-## 尚未測試 / 未完成驗收
+## 未測試 / 未驗證
 
-- 真實 Oracle 主機部署、開機自動啟動、主機被回收後重建：未執行（需使用者帳號）。
-- 真實 Telegram 送達：未發送（依規格不擅自大量測試通知）；
-  sender 邏輯以 fake transport 驗證。
-- 真實 TWSE 擷取：`live_fetch_enabled=false`，未執行（授權未確認）。
-- 五個完整交易日 + 跨週末影子監控：未執行（需部署與授權後進行）。
-- 輪詢準時率、實際覆蓋率、告警延遲、誤報/漏報統計：待影子監控累積。
+- 真實 TWSE 擷取與 `t` 欄位語意（未授權，禁止）
+- 真實 Telegram 送達（Token 待撤銷重發，未授權發送）
+- Oracle 真機建立/部署/重啟/Cost Analysis（A1 容量不足）
+- Docker 實建、install-oracle.sh 實跑（需真機 root 環境）
+- GitHub Actions watchdog 實際排程（未進 repo）
+- 五交易日影子監控（前置條件未備）

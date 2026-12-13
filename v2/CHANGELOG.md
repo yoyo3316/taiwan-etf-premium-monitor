@@ -1,5 +1,44 @@
 # Changelog
 
+## v2.2.0 — production readiness（分支 v2.2-production-readiness）
+
+> 狀態：程式與離線測試完成。授權未取得（`live_fetch_enabled=false`）、
+> Oracle 主機未開成，尚未部署、尚未上線。判定 CONDITIONAL PASS。
+
+### 模式與開關
+- 執行模式明確化：`disabled`／`fixture`／`shadow`／`active`。
+- 正式擷取與正式通知改為獨立開關（`live_fetch_enabled`／
+  `notify_enabled`），另有 `shadow_mode`、`delayed_alert_enabled`；
+  出廠預設全部關閉，未授權前不抓真實行情、不發正式通知。
+- 未授權前禁止真實影子監控（shadow 抓真實行情同屬自動化擷取）。
+
+### 文件與查證（2026-12-13）
+- DATA_SOURCE_POLICY.md：重新查證 TWSE 使用條款、MIS 使用規範、
+  TPEx 網站使用條款、TWSE OpenAPI、政府資料開放平臺授權、
+  TWSE Data E-Shop；結論維持未授權，新增啟用條件、各入口封鎖清單，
+  以及 P0-1 舊路徑盤點（main／v2-persistent-monitor 的排程
+  workflow、Streamlit、scripts 仍可能自動擷取，停用待使用者同意）。
+- DEPLOY_ORACLE.md：重新查證 Oracle Always Free 官方額度
+  （A1 總額度 2 OCPU／12 GB），區分五個層次（額度允許／主機建立／
+  服務部署／真機測試／Cost Analysis US$0）；新增 P0-4 單一 active
+  monitor 跨主機切換、停用與回復程序。
+- SECURITY.md：憑證管理、Token 撤銷重發操作說明（使用者本人執行）、
+  儀表板私人存取、外部 watchdog 最小資訊、systemd hardening 說明。
+- 新增 KNOWN_LIMITATIONS.md 與 ACCEPTANCE_CHECKLIST.md
+  （五交易日影子監控驗收標準）。
+- README.md 更新至 v2.2（模式、獨立開關、現況與限制連結）。
+
+### 程式與部署修正（詳見 REVIEW_REPORT.md）
+- P0-1 擷取封鎖守衛、notify 獨立開關、影子隔離、健康模式標示。
+- P0-2 憑證遮蔽 redact()；Git 歷史秘密掃描無命中（447 commits）。
+- P0-3 update.sh 預設改本分支、安全更新與自動相容回復。
+- P1 公式顯示精度、時間同步、時效邊界、覆蓋率防飢餓、狀態機
+  恢復去重、outbox 過期後 delivery_recovery、排程 deadline、
+  SQLite 保留/dry-run、systemd hardening、watchdog 重寫、
+  OCI 重試程式 idempotency/退避/白名單。
+- 測試：selftest OK；unittest 70 項全過（原 38 + 新增 32）；
+  OCI 重試 mock 16 項全過。效能模擬見 TEST_REPORT.md。
+
 ## v2.1.0 — stability hardening（分支 v2.1-stability-hardening）
 
 ### P0 修正

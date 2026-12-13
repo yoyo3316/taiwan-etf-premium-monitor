@@ -1,58 +1,23 @@
 #!/usr/bin/env python3
-"""Verify TWSE official all_etf.txt endpoint and field cross-check."""
+"""DISABLED 2026-12-13：即時監控暫停，等待資料授權。
 
-from __future__ import annotations
+本入口原本會自動擷取未授權行情（TWSE/MIS 或第三方網站）並可能
+發送 Telegram 通知。授權未取得前禁止執行擷取，因此改為停用 stub：
+不連線、不擷取、不通知，直接結束。
+
+原版程式保留於 Git 歷史。恢復方法：取得資料來源書面授權後，
+git revert 本次停用 commit（或從歷史還原原檔），並確認只有一個
+active monitor、完成正式切換程序後再啟用。
+詳見 v2.2 分支 v2/DATA_SOURCE_POLICY.md 與 v2/DISABLED_LEGACY.md。
+"""
 
 import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.monitor import compute_premium_discount
-from src.twse_client import fetch_all_etf_raw, parse_all_etf
 
 
 def main() -> int:
-    payload = fetch_all_etf_raw()
-    rows = parse_all_etf(payload)
-    print(f"blocks={len(payload.get('a1') or [])} records={len(rows)}")
-
-    ok = bad = skip = 0
-    max_diff = 0.0
-    for r in rows:
-        calc = compute_premium_discount(r.get("market_price"), r.get("estimated_nav"))
-        official = r.get("official_premium_discount_pct")
-        if calc is None or official is None:
-            skip += 1
-            continue
-        diff = abs(calc - official)
-        max_diff = max(max_diff, diff)
-        if diff > 0.05:
-            bad += 1
-            print(
-                f"  anomaly {r['code']}: official={official} calc={calc:.4f} "
-                f"diff={diff:.4f}"
-            )
-        else:
-            ok += 1
-
-    print(f"cross-check ok={ok} anomaly={bad} skip={skip} max_diff={max_diff:.4f}")
-    if rows:
-        s = rows[0]
-        print(
-            "sample:",
-            s["code"],
-            s["name"],
-            s["market_price"],
-            s["estimated_nav"],
-            s["official_premium_discount_pct"],
-            s["data_date"],
-            s["data_time"],
-        )
-    return 0 if rows else 1
+    print("即時監控暫停，等待資料授權。本程式已停用，不擷取行情。")
+    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

@@ -56,7 +56,7 @@ active monitor 切換程序；不得與 Oracle v2.2 同時告警。
 | 排程 `etf-v2-interim-watch` | 每 10 分鐘巡查（週一至五 08:50–13:30 跑 v2 `--once` 抓 MIS 並通知） | cron.remove 移除 | 移除後 cron.list 確認不存在 |
 | 排程 `etf-v2-daily-close-summary` | 每日 13:40 收盤總結（抓取+回報） | cron.remove 移除 | 同上 |
 | 本機 v2 常駐服務 | `~/workspace/etf-v2/v2/server.py --serve` 127.0.0.1:8765，20 秒輪詢 | 檢查時已無程序（機器重啟後未再啟動）；確認不重啟 | ps 無 server.py 程序、8765 無回應；心跳檔最後時間 2026-12-13 12:24（台北） |
-| 手機儀表板 artifact `etf-zhe-yi-jia-jian-kong` | 讀 GitHub v1 快照、四來源切換、60 秒更新 | 編輯為顯著標示「即時監控暫停，等待資料授權」+ 最後資料時間，不再呈現為即時監控 | artifact 編輯（結果見工作紀錄） |
+| 手機儀表板 artifact `etf-zhe-yi-jia-jian-kong` | 讀 GitHub v1 快照、四來源切換、60 秒更新 | 編輯為唯讀歷史快照：頂部醒目標示「即時監控暫停，等待資料授權」+ 最後資料時間 2026-12-10 22:52:26（Asia/Taipei，內建快照 fetched_at），移除 60 秒自動抓取/四來源重試/立即更新按鈕 | artifact 編輯完成並驗證：全文搜尋無 fetch/資料來源 URL/自動更新殘留，375 檔歷史快照雜湊未改動 |
 
 本機歷史資料（`~/workspace/etf-v2/data-v2/` SQLite、快照、
 日誌）保留未刪。恢復方法：授權後依 v2.2 正式切換程序決定

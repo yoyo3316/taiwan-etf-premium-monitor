@@ -7,6 +7,10 @@ Contract (unchanged; the scheduler depends on it):
   exit 1 = other error (human attention; do not blindly retry)
 
 Safety properties:
+  * Single-runner file lock (state.json.lock, flock): a second
+    concurrent run exits 2 without any API call, so overlapping
+    scheduler invocations cannot both pass the same-name check and
+    launch duplicates with different retry tokens.
   * Same-name check before every launch attempt, and again after any
     launch whose response was lost (timeout/connection error): if the
     server actually created the instance, the next check finds it by
@@ -38,6 +42,7 @@ Safety properties:
 Spec is fixed: A1.Flex 1 OCPU / 2 GB, 50 GB boot, public subnet,
 public IP, Ubuntu 24.04 aarch64, Osaka (ap-osaka-1).
 """
+import fcntl
 import hashlib
 import json
 import os
@@ -125,7 +130,7 @@ class RetryRunner:
 
     def __init__(self, compute=None, details_factory=None, sleep=time.sleep,
                  state_path=STATE, log_path=LOG, token_path=TOKEN_FILE,
-                 ssh_pubkey_path=SSH_PUBKEY, spec=None):
+                 ssh_pubkey_path=SSH_PUBKEY, spec=None, lock_path=None):
         self._compute = compute
         self._details_factory = details_factory
         self.sleep = sleep
@@ -134,6 +139,7 @@ class RetryRunner:
         self.token_path = token_path
         self.ssh_pubkey_path = ssh_pubkey_path
         self.spec = dict(spec or {})
+        self.lock_path = lock_path or (self.state_path + ".lock")
 
     # -- logging / state -------------------------------------------------
     def log(self, msg):
@@ -309,6 +315,26 @@ class RetryRunner:
 
     # -- main flow ----------------------------------------------------------
     def run(self):
+        # Hold an exclusive flock for the whole run. The lock file lives
+        # next to state.json; the fd is released on process exit, so a
+        # crashed run never wedges the scheduler.
+        try:
+            lock_fh = open(self.lock_path, "a+", encoding="utf-8")
+        except OSError as exc:
+            self.log(f"cannot open lock file {self.lock_path}: {exc}")
+            return 1
+        try:
+            try:
+                fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                self.log("another launch_retry run holds the lock; "
+                         "exiting 2 for the next schedule")
+                return 2
+            return self._run_locked()
+        finally:
+            lock_fh.close()
+
+    def _run_locked(self):
         # Whitelist first: a bad spec must not even reach the API.
         try:
             validate_spec(**self.spec)
@@ -333,6 +359,10 @@ class RetryRunner:
                      f"{type(exc).__name__}: {getattr(exc, 'message', exc)}")
             return 2 if kind in ("capacity", "rate_limited", "transient") else 1
         if existing:
+            if len(existing) > 1:
+                self.log(f"WARNING: {len(existing)} instances already "
+                         f"named {DISPLAY_NAME}; not creating another, "
+                         "manual cleanup required")
             inst = existing[0]
             self.log(f"existing instance {_short_id(inst.id)} "
                      f"state={inst.lifecycle_state}; not creating another")

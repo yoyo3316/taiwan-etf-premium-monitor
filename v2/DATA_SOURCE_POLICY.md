@@ -153,6 +153,15 @@ v2 分支另有 `v2/` 目錄（其 `v2/config.json` 為 v2.0 設定，無
 （見 DEPLOY_ORACLE.md 單一 active monitor 切換程序）。是否已停用，
 本輪唯讀工具無法確認 Actions 啟用狀態，須由使用者在 GitHub 網頁確認。
 
+**2026-12-13 更新（使用者已同意停用並已執行）**：main 入口腳本
+（run_monitor/update_pairs/verify_endpoint/fetch_wantgoo_history）
+已 stub 化、streamlit_app.py 改唯讀歷史快照、本機巡查與每日總結
+排程已移除、本機 v2 服務已停止。workflow YAML 因 GitHub App
+Workflows 權限 403 無法由程式修改，排程仍會觸發但入口 stub
+不擷取不通知；建議使用者在 GitHub 網頁 Disable 兩個 workflow。
+完整清單、commit 與恢復方法見 DISABLED_LEGACY.md。既有快照的
+公開展示授權仍未確認，待使用者決定 repo 可見性與 Streamlit 部署。
+
 ## 本專案的因應
 
 1. `live_fetch_enabled=false` 為預設；啟用即代表操作者已取得授權，

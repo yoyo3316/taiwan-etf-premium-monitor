@@ -144,13 +144,15 @@ cfg = json.loads((Path(os.environ["V2_DIR"]) / "config.json").read_text(encoding
 problems = []
 if cfg.get("live_fetch_enabled") is not False:
     problems.append("live_fetch_enabled 不是 false（正式擷取未授權，禁止預設啟用）")
+if cfg.get("notify_enabled") is not False:
+    problems.append("notify_enabled 不是 false（正式通知未授權，禁止預設啟用）")
 if cfg.get("host") != "127.0.0.1":
     problems.append(f"host={cfg.get('host')!r} 不是 127.0.0.1（儀表板不得對公網開放）")
 for problem in problems:
     print(f"[install][錯誤] {problem}", file=sys.stderr)
 sys.exit(1 if problems else 0)
 PYEOF
-log "config 安全預設檢查通過（live_fetch_enabled=false、host=127.0.0.1）。"
+log "config 安全預設檢查通過（live_fetch_enabled=false、notify_enabled=false、host=127.0.0.1）。"
 
 # ---------------------------------------------------------------------------
 # 1. 安裝系統套件（Python 3.12 標準函式庫服務，無第三方相依）
@@ -227,7 +229,9 @@ if [[ -f "${APP_DIR}/v2/config.json" ]] && \
 import json, os, sys
 from pathlib import Path
 cfg = json.loads((Path(os.environ["APP_DIR"]) / "v2/config.json").read_text(encoding="utf-8"))
-ok = cfg.get("live_fetch_enabled") is False and cfg.get("host") == "127.0.0.1"
+ok = (cfg.get("live_fetch_enabled") is False
+      and cfg.get("notify_enabled") is False
+      and cfg.get("host") == "127.0.0.1")
 print("[install] 既有 config 安全預設：" + ("通過" if ok else "未通過"))
 sys.exit(0 if ok else 1)
 PYEOF

@@ -183,13 +183,15 @@ cfg = json.loads((Path(os.environ["STAGE_DIR"]) / "v2/config.json").read_text(en
 problems = []
 if cfg.get("live_fetch_enabled") is not False and os.environ.get("ETF_ALLOW_LIVE_FETCH") != "1":
     problems.append("live_fetch_enabled 不是 false（正式擷取未授權；確定已授權才設 ETF_ALLOW_LIVE_FETCH=1）")
+if cfg.get("notify_enabled") is not False and os.environ.get("ETF_ALLOW_NOTIFY") != "1":
+    problems.append("notify_enabled 不是 false（正式通知未授權；確定已授權才設 ETF_ALLOW_NOTIFY=1）")
 if cfg.get("host") != "127.0.0.1" and os.environ.get("ETF_ALLOW_NON_LOOPBACK") != "1":
     problems.append(f"host={cfg.get('host')!r} 不是 127.0.0.1（儀表板不得公開；確定要改才設 ETF_ALLOW_NON_LOOPBACK=1）")
 for p in problems:
     print(f"[update][錯誤] 目標 config 不安全：{p}", file=sys.stderr)
 sys.exit(1 if problems else 0)
 PYEOF
-log "目標 config 安全預設檢查通過（live_fetch/host）。"
+log "目標 config 安全預設檢查通過（live_fetch/notify/host）。"
 
 # 現有 DB schema 不得比目標程式新
 db_schema() {  # 印出 DB 的 schema_version（無 DB/無表時印空字串）
@@ -237,6 +239,9 @@ fi
 
 # --- 2. 備份 DB 與設定（停機前完成；DB 存在時備份失敗即中止） ---
 BACKUP_PATH=""
+CONFIG_BACKUP=""
+UNIT_BACKUP=""
+UNIT_CHANGED=0
 BACKUP_SCRIPT="${SCRIPT_DIR}/backup.sh"
 [[ -f "${BACKUP_SCRIPT}" ]] || BACKUP_SCRIPT="${STAGE_DIR}/v2/scripts/backup.sh"
 if [[ -f "${DB_PATH}" ]]; then
@@ -363,6 +368,17 @@ compatible_rollback() {
     sync_program_files "${old_stage}" || warn "同步舊程式檔失敗，請人工複製 ${old_stage}/v2/ 到 ${APP_DIR}/v2/"
   fi
   rm -rf "${old_stage}"
+  # 現場 config 可能與舊 commit 不同：以更新前備份精確回復，不用舊版預設值
+  if [[ -n "${CONFIG_BACKUP}" && -f "${CONFIG_BACKUP}" ]]; then
+    install -m 0644 "${CONFIG_BACKUP}" "${APP_DIR}/v2/config.json" \
+      || warn "回復現場 config 失敗，請人工複製 ${CONFIG_BACKUP} 到 ${APP_DIR}/v2/config.json"
+  fi
+  # systemd unit 若已換新版，一併回復舊版並 daemon-reload
+  if [[ "${UNIT_CHANGED}" -eq 1 && -n "${UNIT_BACKUP}" && -f "${UNIT_BACKUP}" ]]; then
+    install -m 0644 "${UNIT_BACKUP}" "/etc/systemd/system/${SERVICE_NAME}.service" \
+      || warn "回復 systemd unit 失敗，請人工複製 ${UNIT_BACKUP}"
+    systemctl daemon-reload || warn "systemctl daemon-reload 失敗，請人工執行"
+  fi
   echo "${OLD_COMMIT}" > "${APP_DIR}/v2/.deployed-commit" 2>/dev/null || true
   rm -f "${MAINTENANCE_FILE}" || true
   if [[ "${SKIP_SYSTEMCTL:-0}" != "1" ]]; then
@@ -401,6 +417,11 @@ sync_program_files "${REPO_DIR}" || compatible_rollback "同步程式檔失敗"
 if [[ "${SKIP_SYSTEMCTL:-0}" != "1" && -f "${REPO_DIR}/v2/etf-monitor.service" ]]; then
   if ! cmp -s "${REPO_DIR}/v2/etf-monitor.service" "/etc/systemd/system/${SERVICE_NAME}.service" 2>/dev/null; then
     log "systemd unit 有變更，安裝新版並 daemon-reload…"
+    if [[ -f "/etc/systemd/system/${SERVICE_NAME}.service" ]]; then
+      UNIT_BACKUP="${BACKUP_DIR}/unit-pre-update-${STAMP}.service"
+      install -m 0600 "/etc/systemd/system/${SERVICE_NAME}.service" "${UNIT_BACKUP}"
+    fi
+    UNIT_CHANGED=1
     install -m 0644 "${REPO_DIR}/v2/etf-monitor.service" "/etc/systemd/system/${SERVICE_NAME}.service" \
       || compatible_rollback "安裝 systemd unit 失敗"
     systemctl daemon-reload || compatible_rollback "systemctl daemon-reload 失敗"
@@ -448,7 +469,8 @@ if [[ "${SKIP_SYSTEMCTL:-0}" != "1" ]]; then
   log "啟動服務 ${SERVICE_NAME}…"
   systemctl start "${SERVICE_NAME}" || compatible_rollback "systemctl start 失敗"
 fi
-rm -f "${MAINTENANCE_FILE}" || true
+# 維護旗標保留到健康與版本驗證通過後才移除，避免 watchdog 在驗證/
+# 回復期間擅自重啟服務。
 
 log "等待服務就緒，檢查 ${HEALTH_LIVE_URL} …"
 healthy=0
@@ -472,6 +494,7 @@ ACTUAL_VERSION="$(python3 "${APP_DIR}/v2/server.py" --version 2>/dev/null || tru
 [[ "${ACTUAL_VERSION}" == "${NEW_VERSION}" ]] \
   || compatible_rollback "部署程式 --version 不符（${ACTUAL_VERSION} != ${NEW_VERSION}）"
 
+rm -f "${MAINTENANCE_FILE}" || true
 log "健康檢查通過：/health/live VERSION=${NEW_VERSION}，commit=${TARGET_COMMIT}"
 log "更新完成：${OLD_COMMIT} → ${TARGET_COMMIT}（ref ${REF}）"
 [[ -n "${BACKUP_PATH}" ]] && log "更新前備份保留於：${BACKUP_PATH}（標籤 pre-update，不自動刪除）"

@@ -331,17 +331,21 @@ def load_config(path: Path | None = None) -> dict:
         except Exception as exc:  # noqa: BLE001
             log.warning("config unreadable, using defaults: %s", exc)
     # Environment overrides (deployment-time, never secrets in config.json)
-    if os.environ.get("LIVE_FETCH_ENABLED") in ("1", "true", "yes"):
+    live_env = (os.environ.get("LIVE_FETCH_ENABLED") or "").strip().lower()
+    if live_env in ("1", "true", "yes"):
         cfg["live_fetch_enabled"] = True
+    elif live_env in ("0", "false", "no"):
+        cfg["live_fetch_enabled"] = False  # explicit kill switch wins
     if os.environ.get("ETF_PORT"):
         try:
             cfg["port"] = int(os.environ["ETF_PORT"])
         except ValueError:
             pass
-    if os.environ.get("NOTIFY_ENABLED") in ("1", "true", "yes"):
+    notify_env = (os.environ.get("NOTIFY_ENABLED") or "").strip().lower()
+    if notify_env in ("1", "true", "yes"):
         cfg["notify_enabled"] = True
-    elif os.environ.get("NOTIFY_ENABLED") in ("0", "false", "no"):
-        cfg["notify_enabled"] = False
+    elif notify_env in ("0", "false", "no"):
+        cfg["notify_enabled"] = False  # explicit kill switch wins
     return validate_config(cfg)
 
 
@@ -1089,15 +1093,27 @@ def backup_db(db_path: Path, backup_dir: Path) -> Path:
     backup_dir.mkdir(parents=True, exist_ok=True)
     stamp = now_taipei().strftime("%Y%m%d-%H%M%S")
     dest_path = backup_dir / f"monitor-{stamp}.db"
-    src = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    tmp_path = backup_dir / f".monitor-{stamp}.db.tmp.{os.getpid()}"
     try:
-        dest = sqlite3.connect(dest_path)
+        src = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         try:
-            src.backup(dest)
+            dest = sqlite3.connect(tmp_path)
+            try:
+                src.backup(dest)
+            finally:
+                dest.close()
         finally:
-            dest.close()
-    finally:
-        src.close()
+            src.close()
+        if integrity_check(tmp_path) != "ok":
+            raise sqlite3.DatabaseError("backup integrity_check failed")
+        os.replace(tmp_path, dest_path)  # never leave a partial backup
+        Path(str(tmp_path) + "-wal").unlink(missing_ok=True)
+        Path(str(tmp_path) + "-shm").unlink(missing_ok=True)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        Path(str(tmp_path) + "-wal").unlink(missing_ok=True)
+        Path(str(tmp_path) + "-shm").unlink(missing_ok=True)
+        raise
     return dest_path
 
 
@@ -1380,8 +1396,8 @@ class Monitor:
         self.last_cycle_started_at = now
         t0 = time.monotonic()
         deadline = t0 + float(cfg["cycle_deadline_seconds"])
+        self.fixture_mode = fetchers is not None
         if fetchers is not None:
-            self.fixture_mode = True
             if not cfg["live_fetch_enabled"]:
                 shadow = True  # fixture data never pollutes formal state
         if cfg.get("shadow_mode"):
@@ -1417,7 +1433,8 @@ class Monitor:
                 payload = fetch_all_etf(self.http, deadline=deadline)
             rows_raw, parse_stats = parse_rows(payload)
         except Exception as exc:  # noqa: BLE001
-            self.consecutive_failures += 1
+            if not shadow:
+                self.consecutive_failures += 1
             result["errors"].append(str(exc))
             result["source_state"] = "source_error"
             self._record_failure(now, sess, str(exc), shadow)
@@ -1439,11 +1456,12 @@ class Monitor:
         payload_hash = hashlib.sha256(
             json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
         identical = payload_hash == self._last_payload_hash
-        self._last_payload_hash = payload_hash
-        self.consecutive_failures = 0
-        self.last_fetch_ok_at = now
-        if self._system_alert_active and not self._coverage_alert_active:
-            self._system_recovery(now, shadow)
+        if not shadow:
+            self._last_payload_hash = payload_hash
+            self.consecutive_failures = 0
+            self.last_fetch_ok_at = now
+            if self._system_alert_active and not self._coverage_alert_active:
+                self._system_recovery(now, shadow)
 
         expected_before = self.expected_universe()
         expected = max(expected_before, len(rows_raw))
@@ -1457,16 +1475,18 @@ class Monitor:
                     and cur[1] < prev[1] and r["status"] == "ok":
                 r["status"] = "anomaly"
                 r["issues"] = ["iNAV 時間倒退"]
-            if cur[1]:
+            if cur[1] and not shadow:
                 self._seen_times[r["code"]] = cur
 
         # --- live-price verification (open session; warm-up skips alerts) ---
         plan_info = {}
         if sess == "open":
             locked = self.locked_codes(trading_date)
-            codes, self.rotation_cursor, plan_info = verification_plan(
+            codes, new_cursor, plan_info = verification_plan(
                 evaluated, locked, cfg, self.rotation_cursor,
                 wait_seconds=self._verify_waits(now))
+            if not shadow:
+                self.rotation_cursor = new_cursor
             if codes:
                 try:
                     if fetchers and "quotes" in fetchers:
@@ -1530,7 +1550,7 @@ class Monitor:
                 return None
             v = sorted(vals)
             return v[min(len(v) - 1, int(q * len(v)))]
-        self._coverage_detail = {
+        coverage_detail = {
             "expected_total": expected, "returned": len(evaluated),
             "verified_this_minute": sum(1 for r in evaluated if r["verified"]),
             "valid": sum(1 for r in evaluated if r["status"] == "ok"),
@@ -1559,19 +1579,22 @@ class Monitor:
         verify_coverage = (verified / expected * 100) if expected else 0.0
         degraded = coverage < cfg["coverage_warning_pct"]
         critical = coverage < cfg["coverage_critical_pct"]
+        if not shadow:
+            self._coverage_detail = coverage_detail
         result.update({"ok": True, "total": len(evaluated), "valid": valid,
                        "verified": verified, "expected": expected,
                        "coverage_pct": round(coverage, 2),
                        "verify_coverage_pct": round(verify_coverage, 2),
                        "degraded": degraded, "critical": critical,
-                       "coverage_detail": self._coverage_detail,
+                       "coverage_detail": coverage_detail,
                        "valid_coverage_pct": round(
                            valid / expected * 100, 2) if expected else 0.0,
                        "deadline_exceeded": time.monotonic() > deadline,
                        "parse": parse_stats, "plan": plan_info,
                        "latency_ms": int((time.monotonic() - t0) * 1000),
                        "source": "TWSE all_etf.txt + getStockInfo.jsp"})
-        if critical and sess == "open" and not self._coverage_alert_active:
+        if critical and sess == "open" and not shadow \
+                and not self._coverage_alert_active:
             self._coverage_alert_active = True
             self._maybe_system_alert(
                 now, sess,
@@ -1646,7 +1669,8 @@ class Monitor:
                     events.extend(self.process_alert_state(c, r, now, shadow))
                 if not shadow:
                     events.extend(self._delivery_recovery_events(
-                        c, evaluated, now, trading_date))
+                        c, evaluated, now, trading_date,
+                        pending_codes={ev.get("etf_code") for ev in events}))
                     present = {r["code"] for r in evaluated}
                     locked_now = {r[0] for r in c.execute(
                         "SELECT code FROM alert_state WHERE trading_date=? "
@@ -1692,12 +1716,15 @@ class Monitor:
         self.last_cycle_finished_at = self.clock()
         return result
 
-    def _delivery_recovery_events(self, c, evaluated, now, trading_date):
+    def _delivery_recovery_events(self, c, evaluated, now, trading_date,
+                                  pending_codes=None):
         """Expired/failed market alert + still breaching now -> re-notify
         with CURRENT data (never resend the stale payload, never unlock).
         """
         out = []
         for r in evaluated:
+            if r["code"] in (pending_codes or ()):
+                continue  # same-cycle event already notifies this code
             if r["status"] != "ok" or not r.get("verified") \
                     or r.get("alert_direction") is None:
                 continue
@@ -1782,9 +1809,9 @@ class Monitor:
             c.close()
 
     def _system_recovery(self, now, shadow):
-        self._system_alert_active = False
         if shadow:
-            return
+            return  # never clear formal alert state from a shadow cycle
+        self._system_alert_active = False
         ev = {"event_id": f"system_recovery:{now.strftime('%Y%m%d%H%M')}:{uuid.uuid4().hex[:8]}",
               "event_type": "system_recovery", "etf_code": None,
               "trading_date": now.strftime("%Y-%m-%d"), "severity": "normal",
@@ -1833,7 +1860,8 @@ class Monitor:
             "source_state": source_state,
             "mode": mode_of(cfg, fixture=self.fixture_mode, shadow=shadow),
             "notify_enabled": effective_notify(cfg),
-            "coverage_detail": self._coverage_detail,
+            "coverage_detail": result.get("coverage_detail",
+                                          self._coverage_detail),
             "live_fetch_enabled": bool(cfg["live_fetch_enabled"]),
             "status_counts": dict(counts),
             "premium_breach_count": sum(1 for r in ok_rows
@@ -2198,9 +2226,9 @@ class OutboxSender(threading.Thread):
 
     def pump_once(self, now: datetime | None = None) -> bool:
         now = now or self.monitor.clock()
-        self.monitor.sender_last_pump_at = now
         if not effective_notify(self.cfg) or self.cfg.get("shadow_mode"):
             return False  # never send legacy formal outbox while disabled
+        self.monitor.sender_last_pump_at = now
         # Reclaim rows stuck in 'sending' (crash after Telegram received
         # the message but before we recorded it): delivery is uncertain,
         # so retry with the same event_id rather than losing the alert.
@@ -2208,11 +2236,17 @@ class OutboxSender(threading.Thread):
         try:
             reclaim_before = (now - timedelta(seconds=int(self.cfg.get(
                 "outbox_sending_reclaim_seconds", 120)))).isoformat()
+            # While status='sending', next_retry_at holds the claim
+            # timestamp (set at claim time below); reclaim by claim age,
+            # not created age, so a just-claimed old event is not resent
+            # by a concurrent/restarted pump. Legacy rows fall back to
+            # created_at via COALESCE.
             c.execute(
                 "UPDATE outbox SET status='pending',"
                 "delivery_state='uncertain',next_retry_at=?,"
                 "last_error='reclaimed from sending (delivery uncertain)' "
-                "WHERE status='sending' AND created_at<?",
+                "WHERE status='sending' "
+                "AND COALESCE(next_retry_at, created_at)<?",
                 (now.isoformat(), reclaim_before))
             c.commit()
         finally:
@@ -2281,8 +2315,9 @@ class OutboxSender(threading.Thread):
             for r in batch:
                 cur = c.execute(
                     "UPDATE outbox SET status='sending',attempts=attempts+1,"
-                    "delivery_state='sending' WHERE event_id=? "
-                    "AND status='pending'", (r["event_id"],))
+                    "delivery_state='sending',next_retry_at=? "
+                    "WHERE event_id=? AND status='pending'",
+                    (now.isoformat(), r["event_id"]))
                 if cur.rowcount:
                     claimed.append(r)
             c.commit()

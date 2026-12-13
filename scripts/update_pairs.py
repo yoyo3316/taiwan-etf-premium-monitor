@@ -1,91 +1,23 @@
 #!/usr/bin/env python3
-"""Weekly job: fetch holdings, verify overlap, write pair list."""
+"""DISABLED 2026-12-13：即時監控暫停，等待資料授權。
 
-from __future__ import annotations
+本入口原本會自動擷取未授權行情（TWSE/MIS 或第三方網站）並可能
+發送 Telegram 通知。授權未取得前禁止執行擷取，因此改為停用 stub：
+不連線、不擷取、不通知，直接結束。
 
-import argparse
-import json
-import logging
+原版程式保留於 Git 歷史。恢復方法：取得資料來源書面授權後，
+git revert 本次停用 commit（或從歷史還原原檔），並確認只有一個
+active monitor、完成正式切換程序後再啟用。
+詳見 v2.2 分支 v2/DATA_SOURCE_POLICY.md 與 v2/DISABLED_LEGACY.md。
+"""
+
 import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.config import DATA_DIR, ensure_data_dir
-from src.holdings_client import fetch_many
-from src.pair_builder import PAIR_UNIVERSE, build_pairs_payload
-from src.twse_client import fetch_etf_records
-
-logger = logging.getLogger(__name__)
-
-PAIRS_DIR = DATA_DIR / "pairs"
-HOLDINGS_PATH = PAIRS_DIR / "holdings_snapshot.json"
-PAIRS_PATH = PAIRS_DIR / "etf_pairs.json"
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update ETF pair overlap list")
-    parser.add_argument(
-        "--codes",
-        nargs="*",
-        default=None,
-        help="ETF codes (default: PAIR_UNIVERSE)",
-    )
-    parser.add_argument(
-        "--no-live",
-        action="store_true",
-        help="Skip attaching live TWSE premium gap",
-    )
-    parser.add_argument("-v", "--verbose", action="store_true")
-    args = parser.parse_args()
-
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
-        format="%(asctime)s [%(levelname)s] %(message)s",
-    )
-
-    ensure_data_dir()
-    PAIRS_DIR.mkdir(parents=True, exist_ok=True)
-
-    codes = args.codes or PAIR_UNIVERSE
-    logger.info("Fetching holdings for %s ETFs…", len(codes))
-    holdings = fetch_many(list(codes))
-    HOLDINGS_PATH.write_text(
-        json.dumps(holdings, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    logger.info("Wrote %s", HOLDINGS_PATH)
-
-    etf_rows = None
-    if not args.no_live:
-        try:
-            etf_rows, _meta = fetch_etf_records()
-            logger.info("Live TWSE rows: %s", len(etf_rows))
-        except Exception as exc:
-            logger.warning("Live TWSE fetch failed: %s", exc)
-
-    payload = build_pairs_payload(holdings, etf_rows=etf_rows)
-    PAIRS_PATH.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    logger.info(
-        "Wrote %s pairs=%s",
-        PAIRS_PATH,
-        payload.get("pair_count"),
-    )
-    for p in (payload.get("pairs") or [])[:12]:
-        print(
-            f"{p['a']}/{p['b']} same_index={p.get('same_index')} "
-            f"wmin={p.get('weighted_min_overlap_pct')} "
-            f"within={p.get('within_top_overlap_pct')} "
-            f"gap={p.get('premium_gap_a_minus_b')} "
-            f"reason={p.get('qualify_reason')}"
-        )
+    print("即時監控暫停，等待資料授權。本程式已停用，不擷取行情。")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

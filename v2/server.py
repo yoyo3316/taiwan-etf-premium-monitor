@@ -1,122 +1,202 @@
 #!/usr/bin/env python3
-"""Taiwan ETF intraday premium/discount monitor — v2 persistent service.
+"""Taiwan ETF intraday premium/discount monitor — v2.1 stability hardening.
 
-Single-file, stdlib-only service (no pip install needed):
-  * poll loop: every POLL_SECONDS (default 20s) in session 08:50-13:30 Asia/Taipei,
-    60s outside session; sleeps on holidays/weekends.
-  * data: TWSE official https://mis.twse.com.tw/stock/data/all_etf.txt
-    (market price e, estimated NAV / indicator value f, official % g).
-    Formula: (price / nav - 1) * 100. Cross-checked vs official g within
-    0.05pp; mismatch -> anomaly, no alert. Stale (>10 min in session) -> no alert.
-    There is NO second official iNAV source with the same coverage: the
-    fallback is retry + last-good snapshot clearly marked STALE, never a
-    fabricated NAV. Price-only sources cannot produce a premium/discount.
-  * live price check: before 09:00 the all_etf.txt "market price" is still
-    yesterday's close, so a pre-market premium computed from it is fake.
-    Any breach candidate is therefore re-checked against TWSE real-time
-    quotes (mis.twse.com.tw getStockInfo.jsp, z = latest trade price):
-    no trade yet -> status no_trade, recorded but never alerted; a live
-    price that differs replaces the file price and the premium is
-    recomputed (official-g cross-check is skipped then, because g tracks
-    the file price, not the live price).
-  * storage: SQLite (ticks, alerts, errors, heartbeats, daily stats).
-    Ticks retained 30 days, daily aggregates kept.
-  * notify: Telegram Bot API, retry x3 with backoff, per-code+direction lock,
-    re-alert only on +1pp expansion after COOLDOWN_SECONDS (default 1800s),
-    recovery notice when back inside thresholds. Daily open/close summaries.
-  * dashboard: http://host:PORT/ — dark financial style, mobile friendly,
-    auto-refresh, search, ranking, history chart (canvas), CSV export,
-    /health, /api/latest, /api/history?code=, /api/alerts, /api/errors.
-  * safety: single-instance file lock, heartbeat.json every cycle,
-    all secrets from env only (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID,
-    DASHBOARD_TOKEN optional). Never trades.
+Single-file, stdlib-only service (no pip install needed). Monitoring and
+notification only: this program never places orders and holds no broker
+credentials.
+
+Key v2.1 rules (see README.md / CHANGELOG.md):
+  * 60-second fixed-beat polling (monotonic clock) 09:00-13:30 Asia/Taipei;
+    08:50-09:00 is warm-up only and never raises market alerts.
+  * premium_pct = (market_price / estimated_nav - 1) * 100, computed with
+    Decimal; thresholds are judged on the unrounded value.
+  * A market alert requires status=ok AND a same-day verified trade price.
+    The all_etf.txt file price alone never alerts: before the open (and for
+    not-yet-traded ETFs all session) it is yesterday's close. There is no
+    09:15 fail-open. Unverified / no-trade / stale / anomaly rows are
+    recorded and shown as blind spots, never silently treated as normal.
+  * Live-price verification priority: file-price breaches, locked alerts,
+    near-threshold (|pd| >= 2%), then rotation over the rest. The snapshot
+    reports verification coverage and the rotation scan period honestly.
+  * Alerts go through a SQLite transactional outbox; a separate sender
+    thread delivers to Telegram so sending never blocks monitoring.
+  * live_fetch_enabled defaults to false: until the data-source licence is
+    confirmed, the service does not fetch production quotes. Development
+    and tests use fixtures/mocks. Enabling it asserts permission obtained.
+  * Secrets come from environment variables only. Dashboard binds
+    127.0.0.1 by default and market APIs require a Bearer token.
 
 Usage:
-  python3 v2/server.py --once            # one cycle (cron / Actions friendly)
-  python3 v2/server.py --serve           # poll loop + dashboard (default)
-  python3 v2/server.py --serve --port 8765 --host 127.0.0.1
-  python3 v2/server.py --test-notify     # send one test Telegram message
-  python3 v2/server.py --selftest        # offline logic tests, no network
+  python3 v2/server.py --serve            # poll loop + dashboard (default)
+  python3 v2/server.py --once             # one cycle (takes the instance lock)
+  python3 v2/server.py --once --shadow    # shadow cycle: no formal state change
+  python3 v2/server.py --selftest         # offline logic tests, no network
+  python3 v2/server.py --backup           # consistent SQLite backup, then exit
+  python3 v2/server.py --integrity-check  # PRAGMA integrity_check, then exit
+  python3 v2/server.py --version
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import fcntl
+import hashlib
+import hmac
 import io
 import json
 import logging
+import math
 import os
 import random
+import shutil
+import signal
 import sqlite3
+import ssl
 import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
+from collections import deque
 from datetime import date, datetime, time as dtime, timedelta
+from decimal import Decimal, InvalidOperation
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+VERSION = "2.1.0"
+SCHEMA_VERSION = 3
 TZ = ZoneInfo("Asia/Taipei")
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = Path(os.environ.get("ETF_DATA_DIR") or (ROOT / "data-v2"))
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-DB_PATH = DATA_DIR / "monitor.db"
-HEARTBEAT_PATH = DATA_DIR / "heartbeat.json"
-LATEST_PATH = DATA_DIR / "latest.json"
-CONFIG_PATH = Path(os.environ.get("ETF_CONFIG") or (ROOT / "v2" / "config.json"))
 
 TWSE_URL = "https://mis.twse.com.tw/stock/data/all_etf.txt"
 TWSE_QUOTE_URL = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
 TWSE_HOLIDAY_URL = "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidayList"
 TWSE_PAGE = "https://mis.twse.com.tw/stock/various-areas/etf-price/indicator-disclosure-etf?lang=zhHant"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; taiwan-etf-premium-monitor-v2/2.0)",
+    "User-Agent": "taiwan-etf-premium-monitor/2.1 (private monitoring; contact: repo owner)",
     "Accept": "application/json,text/plain,*/*",
     "Referer": TWSE_PAGE,
 }
-# Fallback holidays actually verified in v1 (2026). 2027: only 2027-01-01 is
-# certain here; the live TWSE holiday API is primary for 2027+. If that API
-# fails, weekdays are treated as trading days (fail-open, logged).
+
+# Fallback TWSE holidays. The official holiday API is primary; when it fails
+# or returns empty, this verified list is used instead of assuming every
+# weekday trades. 2026-12-25 (行憲紀念日) is a market holiday.
 FALLBACK_HOLIDAYS = {
     "2026-01-01", "2026-01-02", "2026-02-16", "2026-02-17", "2026-02-18",
     "2026-02-19", "2026-02-20", "2026-02-27", "2026-04-03", "2026-04-06",
     "2026-05-01", "2026-06-19", "2026-09-25", "2026-10-09", "2026-10-12",
-    # 2027 (TWSE 116年開休市公告, verified 2026-12-10 via TWSE announcement
-    # summaries; 2/2-2/3 are settlement-only, no trading):
+    "2026-12-25",
+    # 2027 (TWSE 116年開休市公告, verified 2026-12-10; 2027-02-02/03 are
+    # settlement-only days with no trading):
     "2027-01-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05",
     "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09", "2027-02-10",
     "2027-03-01", "2027-04-05", "2027-04-06", "2027-04-30", "2027-06-09",
     "2027-09-15", "2027-09-28", "2027-10-11", "2027-10-25", "2027-12-24",
     "2027-12-31",
 }
+
 DEFAULT_CONFIG = {
-    "premium_threshold": 3.0, "discount_threshold": -3.0,
-    "data_max_age_minutes": 10, "cross_check_tolerance_pp": 0.05,
-    "poll_seconds": 20, "idle_poll_seconds": 60,
-    "cooldown_seconds": 1800, "expansion_pp": 1.0,
-    "urgent_threshold": 5.0, "watchlist": None, "port": 8765,
-    "live_price_check": True, "live_price_batch": 20,
+    "timezone": "Asia/Taipei",
+    "poll_seconds": 60,
+    "premarket_start": "08:50",
+    "market_start": "09:00",
+    "market_end": "13:30",
+    "daily_summary_time": "13:40",
+    "premium_threshold_pct": 3.0,
+    "discount_threshold_pct": -3.0,
+    "urgent_threshold_pct": 5.0,
+    "expansion_pp": 1.0,
+    "cooldown_minutes": 30,
+    "recovery_threshold_abs_pct": 2.8,
+    "recovery_confirm_ticks": 2,
+    "official_tolerance_pp": 0.05,
+    "delayed_seconds": 120,
+    "alert_max_data_age_seconds": 180,
+    "stale_seconds": 600,
+    "future_timestamp_tolerance_seconds": 5,
+    "retention_days": 30,
+    "consecutive_failure_alert": 2,
+    "coverage_warning_pct": 98,
+    "coverage_critical_pct": 90,
+    "price_verify_near_threshold_pct": 2.0,
+    "quote_batch_size": 20,
+    "quote_max_batches_per_cycle": 12,
+    "cycle_deadline_seconds": 45,
+    "heartbeat_seconds": 30,
+    # Formal quote fetching stays OFF until the data-source licence is
+    # confirmed (see DATA_SOURCE_POLICY.md). Tests use fixtures/mocks.
+    "live_fetch_enabled": False,
+    "trading_day_summary_only": True,
+    "port": 8765,
+    "host": "127.0.0.1",
+    "watchlist": None,
+    "test_notify_enabled": False,
+    "manual_holidays": [],
+    "manual_trading_days": [],
+    # outbound request budget / resilience
+    "request_budget_per_minute": 30,
+    "request_timeout_seconds": 15,
+    "request_max_attempts": 3,
+    "response_max_bytes": 8 * 1024 * 1024,
+    "circuit_breaker_failures": 5,
+    "circuit_breaker_cooldown_seconds": 120,
+    # telegram outbox
+    "outbox_market_event_ttl_seconds": 900,
+    "outbox_max_attempts": 8,
+    "telegram_min_send_interval_seconds": 3.5,
+    "telegram_merge_threshold": 5,
 }
-log = logging.getLogger("etf-v2")
+# v2 config key compatibility (old name -> v2.1 name)
+_CONFIG_ALIASES = {
+    "premium_threshold": "premium_threshold_pct",
+    "discount_threshold": "discount_threshold_pct",
+    "urgent_threshold": "urgent_threshold_pct",
+    "cross_check_tolerance_pp": "official_tolerance_pp",
+    "cooldown_seconds": None,  # handled specially (seconds -> minutes)
+    "live_price_batch": "quote_batch_size",
+}
+log = logging.getLogger("etf-v2.1")
 
 
-def load_config() -> dict:
+def data_dir() -> Path:
+    d = Path(os.environ.get("ETF_DATA_DIR") or (ROOT / "data-v2"))
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def config_path() -> Path:
+    return Path(os.environ.get("ETF_CONFIG") or (ROOT / "v2" / "config.json"))
+
+
+def load_config(path: Path | None = None) -> dict:
     cfg = dict(DEFAULT_CONFIG)
-    if CONFIG_PATH.exists():
+    p = path or config_path()
+    if p.exists():
         try:
-            cfg.update(json.loads(CONFIG_PATH.read_text(encoding="utf-8")))
-        except Exception as exc:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+            for k, v in raw.items():
+                if k in _CONFIG_ALIASES:
+                    new = _CONFIG_ALIASES[k]
+                    if new:
+                        cfg[new] = v
+                    elif k == "cooldown_seconds":
+                        cfg["cooldown_minutes"] = max(1, int(round(float(v) / 60)))
+                elif k in cfg:
+                    cfg[k] = v
+                else:
+                    log.warning("unknown config key ignored: %s", k)
+        except Exception as exc:  # noqa: BLE001
             log.warning("config unreadable, using defaults: %s", exc)
-    for k, env in (("premium_threshold", "PREMIUM_THRESHOLD"),
-                   ("discount_threshold", "DISCOUNT_THRESHOLD")):
-        if os.environ.get(env):
-            try:
-                cfg[k] = float(os.environ[env])
-            except ValueError:
-                pass
+    # Environment overrides (deployment-time, never secrets in config.json)
+    if os.environ.get("LIVE_FETCH_ENABLED") in ("1", "true", "yes"):
+        cfg["live_fetch_enabled"] = True
+    if os.environ.get("ETF_PORT"):
+        try:
+            cfg["port"] = int(os.environ["ETF_PORT"])
+        except ValueError:
+            pass
     return cfg
 
 
@@ -124,122 +204,132 @@ def now_taipei() -> datetime:
     return datetime.now(TZ)
 
 
+def _parse_hm(s: str) -> dtime:
+    h, m = s.split(":")
+    return dtime(int(h), int(m))
+
+
 # ---------- market calendar ----------
 _holiday_cache: dict[int, set[date]] = {}
 
 
-def fetch_holidays(year: int) -> set[date]:
+def fallback_holidays(year: int) -> set[date]:
+    out = set()
+    for s in FALLBACK_HOLIDAYS:
+        d = datetime.strptime(s, "%Y-%m-%d").date()
+        if d.year == year:
+            out.add(d)
+    return out
+
+
+def fetch_holidays(year: int, http=None) -> set[date]:
+    """Official holiday list with verified fallback.
+
+    An empty/error API response never turns every weekday into a trading
+    day: the fallback list stays authoritative for its years.
+    """
     if year in _holiday_cache:
         return _holiday_cache[year]
-    out: set[date] = set()
-    try:
-        req = urllib.request.Request(
-            f"{TWSE_HOLIDAY_URL}?response=json&queryYear={year}",
-            headers={"User-Agent": "taiwan-etf-premium-monitor-v2/2.0"}, method="GET")
-        with urllib.request.urlopen(req, timeout=20) as r:
-            payload = json.loads(r.read().decode("utf-8"))
-        rows = payload.get("data") or []
-        for row in rows:
-            if isinstance(row, (list, tuple)) and row:
-                try:
-                    out.add(datetime.strptime(str(row[0]).strip(), "%Y%m%d").date())
-                except ValueError:
-                    pass
-    except Exception as exc:
-        log.warning("TWSE holiday API failed for %s: %s (using fallback)", year, exc)
-    for s in FALLBACK_HOLIDAYS:
+    out = fallback_holidays(year)
+    if http is not None:
         try:
-            d = datetime.strptime(s, "%Y-%m-%d").date()
-            if d.year == year:
-                out.add(d)
-        except ValueError:
-            pass
+            payload = http.get_json(
+                f"{TWSE_HOLIDAY_URL}?response=json&queryYear={year}")
+            rows = payload.get("data") or []
+            api_days = set()
+            for row in rows:
+                if isinstance(row, (list, tuple)) and row:
+                    try:
+                        api_days.add(datetime.strptime(
+                            str(row[0]).strip(), "%Y%m%d").date())
+                    except ValueError:
+                        pass
+            if api_days:
+                out |= api_days
+            else:
+                log.warning("TWSE holiday API empty for %s; using fallback", year)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("TWSE holiday API failed for %s: %s (using fallback)",
+                        year, exc)
     _holiday_cache[year] = out
     return out
 
 
-def is_trading_day(d: date | None = None) -> bool:
+def is_trading_day(d: date | None = None, cfg: dict | None = None,
+                   http=None) -> bool:
     d = d or now_taipei().date()
-    return d.weekday() < 5 and d not in fetch_holidays(d.year)
+    cfg = cfg or DEFAULT_CONFIG
+    if d.isoformat() in set(cfg.get("manual_trading_days") or []):
+        return True
+    if d.isoformat() in set(cfg.get("manual_holidays") or []):
+        return False
+    return d.weekday() < 5 and d not in fetch_holidays(d.year, http=http)
 
 
-def session_state(when: datetime | None = None) -> str:
+def session_state(when: datetime | None = None, cfg: dict | None = None,
+                  http=None) -> str:
+    """closed_day | standby | pre_market | open | after_market"""
+    cfg = cfg or DEFAULT_CONFIG
     when = when or now_taipei()
-    if not is_trading_day(when.date()):
+    if not is_trading_day(when.date(), cfg, http=http):
         return "closed_day"
     t = when.time()
-    if t < dtime(8, 50):
-        return "before_watch"
-    if t < dtime(9, 0):
+    if t < _parse_hm(cfg["premarket_start"]):
+        return "standby"
+    if t < _parse_hm(cfg["market_start"]):
         return "pre_market"
-    if t <= dtime(13, 30):
+    if t <= _parse_hm(cfg["market_end"]):
         return "open"
     return "after_market"
 
 
-# ---------- TWSE fetch ----------
-def _f(v):
-    if v is None:
+# ---------- numeric helpers (Decimal, NaN/Inf safe) ----------
+def dec(v) -> Decimal | None:
+    if v is None or isinstance(v, bool):
         return None
+    if isinstance(v, Decimal):
+        return v if v.is_finite() else None
     if isinstance(v, (int, float)):
-        return float(v)
+        if isinstance(v, float) and not math.isfinite(v):
+            return None
+        try:
+            return Decimal(str(v))
+        except InvalidOperation:
+            return None
     s = str(v).strip().replace(",", "")
-    if s in ("", "-", "--", "N/A", "null"):
+    if s in ("", "-", "--", "N/A", "null", "NaN", "nan", "Infinity", "inf",
+             "-Infinity", "-inf"):
         return None
     try:
-        return float(s)
-    except ValueError:
+        d = Decimal(s)
+    except InvalidOperation:
         return None
+    return d if d.is_finite() else None
 
 
-def fetch_twse(attempts: int = 4, timeout: int = 15) -> dict:
-    last: Exception | None = None
-    for i in range(1, attempts + 1):
-        try:
-            url = f"{TWSE_URL}?_={int(time.time()*1000)}"
-            req = urllib.request.Request(url, headers=HEADERS, method="GET")
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                if r.status not in (200,):
-                    raise urllib.error.HTTPError(url, r.status, "bad status", None, None)
-                data = json.loads(r.read().decode("utf-8"))
-            if not isinstance(data, dict) or "a1" not in data:
-                raise ValueError("unexpected all_etf.txt structure")
-            return data
-        except Exception as exc:  # noqa: BLE001 - retryable by design
-            last = exc
-            if i == attempts:
-                break
-            delay = min(8, 2 ** (i - 1)) + random.uniform(0, 0.5)
-            log.warning("TWSE fetch attempt %d/%d failed: %s; retry in %.1fs", i, attempts, exc, delay)
-            time.sleep(delay)
-    raise RuntimeError(f"TWSE fetch failed after {attempts} attempts") from last
-
-
-def parse_rows(payload: dict) -> list[dict]:
-    rows, seen = [], set()
-    for block in payload.get("a1") or []:
-        for row in (block.get("msgArray") or []):
-            code = str(row.get("a") or "").strip()
-            if not code or code in seen:
-                continue
-            seen.add(code)
-            rows.append({
-                "code": code, "name": str(row.get("b") or "").strip(),
-                "market_price": _f(row.get("e")), "estimated_nav": _f(row.get("f")),
-                "official_pd": _f(row.get("g")), "prev_nav": _f(row.get("h")),
-                "data_date": str(row.get("i") or ""), "data_time": str(row.get("j") or ""),
-            })
-    rows.sort(key=lambda r: r["code"])
-    return rows
-
-
-def premium(price, nav):
-    if price is None or nav is None or nav <= 0 or price <= 0:
+def premium_pct(price, nav) -> Decimal | None:
+    """(price/nav - 1) * 100 with Decimal; None for invalid inputs."""
+    p, n = dec(price), dec(nav)
+    if p is None or n is None or p <= 0 or n <= 0:
         return None
-    return (price - nav) / nav * 100.0
+    return (p / n - Decimal(1)) * Decimal(100)
 
 
-def parse_twse_dt(ds: str, ts: str):
+def direction_of(pd: Decimal | None, cfg: dict) -> str | None:
+    if pd is None:
+        return None
+    if pd >= dec(cfg["premium_threshold_pct"]):
+        return "premium"
+    if pd <= dec(cfg["discount_threshold_pct"]):
+        return "discount"
+    return None
+
+
+def is_urgent(pd: Decimal | None, cfg: dict) -> bool:
+    return pd is not None and abs(pd) >= dec(cfg["urgent_threshold_pct"])
+
+
+def parse_twse_dt(ds: str, ts: str) -> datetime | None:
     if not ds or not ts:
         return None
     for fmt in ("%Y%m%d %H:%M:%S", "%Y%m%d %H:%M"):
@@ -250,164 +340,420 @@ def parse_twse_dt(ds: str, ts: str):
     return None
 
 
-def evaluate(row: dict, cfg: dict, now: datetime) -> dict:
-    calc = premium(row["market_price"], row["estimated_nav"])
-    off = row["official_pd"]
-    dt = parse_twse_dt(row["data_date"], row["data_time"])
-    max_age = cfg["data_max_age_minutes"]
-    if session_state(now) == "pre_market":
-        max_age = max(max_age, 18 * 60)
-    stale = True if dt is None else (now - dt) > timedelta(minutes=max_age)
-    status, issues = "ok", []
-    if row["market_price"] is None:
-        status, issues = "missing", ["缺市價"]
-    elif row["estimated_nav"] is None:
-        status, issues = "missing", ["缺預估淨值"]
-    elif calc is None:
-        status, issues = "invalid", ["市價/淨值<=0"]
-    elif off is not None and abs(calc - off) > cfg["cross_check_tolerance_pp"]:
-        status, issues = "anomaly", [f"交叉驗證誤差 {abs(calc-off):.4f}pp"]
-    elif stale:
-        status, issues = "stale", [f"資料超過 {max_age} 分鐘"]
-    direction = None
-    if status == "ok" and calc is not None:
-        if calc >= cfg["premium_threshold"]:
-            direction = "premium"
-        elif calc <= cfg["discount_threshold"]:
-            direction = "discount"
-    return {**row, "premium_discount_pct": None if calc is None else round(calc, 4),
-            "data_time_iso": dt.isoformat() if dt else None, "is_stale": stale,
-            "status": status, "issues": issues, "alert_direction": direction,
-            "price_source": "all_etf",
-            "source": "TWSE mis.twse.com.tw all_etf.txt"}
+def atomic_write_text(path: Path, text: str) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
 
 
-def fetch_live_prices(codes: list[str], attempts: int = 3, timeout: int = 20, batch: int = 20) -> dict:
-    """Real-time trade prices from TWSE MIS getStockInfo.jsp.
+# ---------- outbound HTTP: budget, breaker, retry, size cap ----------
+class SourceError(Exception):
+    """Data-source failure (network, HTTP, malformed payload, breaker open)."""
 
-    Returns {code: {"price": float|None, "prev_close": float|None}}.
-    price is the latest trade price (z); if there is no trade yet but an
-    opening-auction price (o) exists, that is used instead — it is still a
-    real price from today. price is None only when neither exists, which
-    is exactly the pre-open case where all_etf.txt still shows yesterday's
-    close. Tries tse_ then otc_ for codes not found. Batches are kept
-    small (default 20): one big batch timed out at the 09:00 open.
-    A total failure returns {} and the caller decides (see apply_live_prices).
+
+class RateLimiter:
+    """Global outbound request budget (requests per rolling minute)."""
+
+    def __init__(self, per_minute: int):
+        self.per_minute = max(1, int(per_minute))
+        self._times: deque[float] = deque()
+        self._lock = threading.Lock()
+        self.total = 0
+        self.by_day: dict[str, int] = {}
+
+    def acquire(self, deadline: float | None = None) -> None:
+        while True:
+            with self._lock:
+                now_m = time.monotonic()
+                while self._times and now_m - self._times[0] >= 60:
+                    self._times.popleft()
+                if len(self._times) < self.per_minute:
+                    self._times.append(now_m)
+                    self.total += 1
+                    day = now_taipei().strftime("%Y-%m-%d")
+                    self.by_day[day] = self.by_day.get(day, 0) + 1
+                    return
+                wait = 60 - (now_m - self._times[0]) + 0.05
+            if deadline is not None and time.monotonic() + wait > deadline:
+                raise SourceError("request budget exhausted within cycle deadline")
+            time.sleep(min(wait, 5))
+
+    def stats(self) -> dict:
+        with self._lock:
+            now_m = time.monotonic()
+            recent = sum(1 for t in self._times if now_m - t < 60)
+            day = now_taipei().strftime("%Y-%m-%d")
+            return {"requests_last_minute": recent,
+                    "requests_today": self.by_day.get(day, 0),
+                    "requests_total": self.total,
+                    "budget_per_minute": self.per_minute}
+
+
+class CircuitBreaker:
+    def __init__(self, failures: int, cooldown_seconds: int):
+        self.threshold = max(1, int(failures))
+        self.cooldown = int(cooldown_seconds)
+        self.consecutive_failures = 0
+        self.open_until = 0.0
+        self._lock = threading.Lock()
+
+    def check(self) -> None:
+        with self._lock:
+            if time.monotonic() < self.open_until:
+                raise SourceError("circuit breaker open (source failing)")
+
+    def record_success(self) -> None:
+        with self._lock:
+            self.consecutive_failures = 0
+            self.open_until = 0.0
+
+    def record_failure(self) -> None:
+        with self._lock:
+            self.consecutive_failures += 1
+            if self.consecutive_failures >= self.threshold:
+                self.open_until = time.monotonic() + self.cooldown
+                log.warning("circuit breaker opened for %ss after %d failures",
+                            self.cooldown, self.consecutive_failures)
+
+
+class HttpClient:
+    """Bounded, polite HTTP GET JSON client. TLS verification stays on."""
+
+    def __init__(self, cfg: dict, opener=None):
+        self.cfg = cfg
+        self.limiter = RateLimiter(cfg["request_budget_per_minute"])
+        self.breaker = CircuitBreaker(cfg["circuit_breaker_failures"],
+                                      cfg["circuit_breaker_cooldown_seconds"])
+        self._opener = opener  # injectable for tests: fn(url, timeout)->(status, headers, bytes)
+
+    def _raw_get(self, url: str, timeout: float):
+        if self._opener is not None:
+            return self._opener(url, timeout)
+        req = urllib.request.Request(url, headers=HEADERS, method="GET")
+        ctx = ssl.create_default_context()  # certificate verification on
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                body = r.read(self.cfg["response_max_bytes"] + 1)
+                return r.status, dict(r.headers), body
+        except urllib.error.HTTPError as e:
+            body = e.read(self.cfg["response_max_bytes"] + 1) if e.fp else b""
+            return e.code, dict(e.headers or {}), body
+
+    def get_json(self, url: str, deadline: float | None = None) -> dict:
+        self.breaker.check()
+        attempts = max(1, int(self.cfg["request_max_attempts"]))
+        last: Exception | None = None
+        for attempt in range(1, attempts + 1):
+            try:
+                self.limiter.acquire(deadline=deadline)
+                timeout = float(self.cfg["request_timeout_seconds"])
+                if deadline is not None:
+                    timeout = max(1.0, min(timeout, deadline - time.monotonic()))
+                status, headers, body = self._raw_get(url, timeout)
+                if len(body) > self.cfg["response_max_bytes"]:
+                    raise SourceError("response exceeds size limit")
+                if status == 429:
+                    retry_after = headers.get("Retry-After") or headers.get("retry-after")
+                    wait = float(retry_after) if retry_after and str(retry_after).isdigit() else min(30, 2 ** attempt)
+                    last = SourceError(f"HTTP 429 rate limited; Retry-After {wait}s")
+                    if attempt < attempts:
+                        if deadline is not None and time.monotonic() + wait > deadline:
+                            break
+                        time.sleep(wait)
+                        continue
+                    break
+                if status != 200:
+                    raise SourceError(f"HTTP {status}")
+                try:
+                    data = json.loads(body.decode("utf-8"))
+                except (ValueError, UnicodeDecodeError) as exc:
+                    raise SourceError(f"malformed JSON response: {exc}") from exc
+                if not isinstance(data, dict):
+                    raise SourceError("unexpected JSON structure (not an object)")
+                self.breaker.record_success()
+                return data
+            except SourceError as exc:
+                last = exc
+                if attempt < attempts:
+                    delay = min(8, 2 ** (attempt - 1)) + random.uniform(0, 0.5)
+                    if deadline is not None and time.monotonic() + delay > deadline:
+                        break
+                    time.sleep(delay)
+            except Exception as exc:  # noqa: BLE001 - network errors are retryable
+                last = SourceError(str(exc))
+                if attempt < attempts:
+                    delay = min(8, 2 ** (attempt - 1)) + random.uniform(0, 0.5)
+                    if deadline is not None and time.monotonic() + delay > deadline:
+                        break
+                    time.sleep(delay)
+        self.breaker.record_failure()
+        raise SourceError(str(last) if last else "request failed")
+
+
+# ---------- data source fetch + parse ----------
+def fetch_all_etf(http: HttpClient, deadline: float | None = None) -> dict:
+    url = f"{TWSE_URL}?_={int(time.time() * 1000)}"
+    data = http.get_json(url, deadline=deadline)
+    if "a1" not in data:
+        raise SourceError("all_etf.txt structure unexpected (missing a1)")
+    return data
+
+
+def parse_rows(payload: dict) -> tuple[list[dict], dict]:
+    """Parse all_etf.txt. Returns (rows, parse_stats).
+
+    Empty payloads, HTML error pages (already rejected as malformed JSON),
+    zero rows and mass duplication are source errors, not success.
+    """
+    rows, seen, duplicates = [], set(), 0
+    for block in payload.get("a1") or []:
+        for row in (block.get("msgArray") or []):
+            code = str(row.get("a") or "").strip()
+            if not code:
+                continue
+            if code in seen:
+                duplicates += 1
+                continue
+            seen.add(code)
+            rows.append({
+                "code": code,
+                "name": str(row.get("b") or "").strip(),
+                "file_price": dec(row.get("e")),
+                "estimated_nav": dec(row.get("f")),
+                "official_pd": dec(row.get("g")),
+                "prev_nav": dec(row.get("h")),
+                "data_date": str(row.get("i") or ""),
+                "data_time": str(row.get("j") or ""),
+            })
+    rows.sort(key=lambda r: r["code"])
+    stats = {"rows": len(rows), "duplicates": duplicates}
+    if not rows:
+        raise SourceError("all_etf.txt contained zero ETF rows")
+    return rows, stats
+
+
+def fetch_quotes(http: HttpClient, codes: list[str], cfg: dict,
+                 deadline: float | None = None) -> dict:
+    """Same-day trade evidence from getStockInfo.jsp.
+
+    Returns {code: {price, prev_close, trade_date, trade_time}} where price
+    is z (latest trade) or o (opening auction) — both are today's trades.
+    prev_close (y) is recorded for reference and NEVER used as today's
+    price. Codes missing from the response are simply absent: the caller
+    marks them unverified (partial failure must not verify the rest).
     """
     out: dict[str, dict] = {}
     remaining = list(dict.fromkeys(codes))
-    if not remaining:
-        return out
+    batch = max(1, int(cfg["quote_batch_size"]))
     for prefix in ("tse", "otc"):
         if not remaining:
             break
         for i in range(0, len(remaining), batch):
             chunk = remaining[i:i + batch]
             ex_ch = "|".join(f"{prefix}_{c}.tw" for c in chunk)
-            url = f"{TWSE_QUOTE_URL}?ex_ch={urllib.parse.quote(ex_ch, safe='|._')}&json=1&delay=0"
-            for attempt in range(1, attempts + 1):
-                try:
-                    req = urllib.request.Request(url, headers=HEADERS, method="GET")
-                    with urllib.request.urlopen(req, timeout=timeout) as r:
-                        data = json.loads(r.read().decode("utf-8"))
-                    for m in data.get("msgArray") or []:
-                        code = str(m.get("c") or "").strip()
-                        if code:
-                            price = _f(m.get("z"))
-                            if price is None:
-                                price = _f(m.get("o"))
-                            out[code] = {"price": price, "prev_close": _f(m.get("y"))}
-                    break
-                except Exception as exc:  # noqa: BLE001
-                    log.warning("live quote %s attempt %d failed: %s", prefix, attempt, exc)
-                    if attempt < attempts:
-                        time.sleep(1)
-        found = set(out)
-        remaining = [c for c in remaining if c not in found]
+            url = (f"{TWSE_QUOTE_URL}?ex_ch="
+                   f"{urllib.parse.quote(ex_ch, safe='|._')}&json=1&delay=0")
+            try:
+                data = http.get_json(url, deadline=deadline)
+            except SourceError as exc:
+                log.warning("live quote %s batch failed: %s", prefix, exc)
+                continue
+            for m in data.get("msgArray") or []:
+                code = str(m.get("c") or "").strip()
+                if not code:
+                    continue
+                price = dec(m.get("z"))
+                price_kind = "latest" if price is not None else None
+                if price is None:
+                    price = dec(m.get("o"))
+                    price_kind = "open" if price is not None else None
+                out[code] = {
+                    "price": price,
+                    "price_kind": price_kind,
+                    "prev_close": dec(m.get("y")),
+                    "trade_date": str(m.get("d") or ""),
+                    "trade_time": str(m.get("t") or ""),
+                }
+        remaining = [c for c in remaining if c not in out]
     return out
 
 
-def recheck_with_live(row: dict, live: dict | None, cfg: dict) -> dict:
-    """Pure re-check of one breach candidate against a live trade price."""
-    if live is None:
-        # Quote endpoint gave nothing for this code: keep the file price,
-        # do not invent a verdict.
-        return row
-    price = live.get("price")
-    if price is None:
-        # No trade yet today: the file price is yesterday's close, so any
-        # premium computed from it is not tradable. Record, never alert.
-        return {**row, "status": "no_trade", "issues": ["尚未成交（無即時成交價）"],
-                "alert_direction": None}
-    if row["market_price"] is not None and abs(price - row["market_price"]) < 1e-9:
-        return {**row, "price_source": "live_quote"}
-    calc = premium(price, row["estimated_nav"])
-    if calc is None:
-        return {**row, "status": "invalid", "issues": ["即時市價/淨值<=0"],
-                "alert_direction": None}
-    direction = None
-    if calc >= cfg["premium_threshold"]:
-        direction = "premium"
-    elif calc <= cfg["discount_threshold"]:
-        direction = "discount"
-    # Official g tracks the all_etf.txt file price, not the live price, so
-    # the g cross-check no longer applies once the price is replaced.
-    return {**row, "market_price": price,
-            "premium_discount_pct": round(calc, 4),
-            "status": "ok", "issues": [], "alert_direction": direction,
-            "price_source": "live_quote"}
-
-
-def apply_live_prices(evaluated: list[dict], cfg: dict, now: datetime | None = None, fetcher=None) -> list[dict]:
-    """Re-check breach candidates against real-time quotes.
-
-    Only candidates are checked (load control); non-breach rows use the
-    all_etf.txt price, which is a live trade price during the session.
-    If the quote endpoint fails completely, pre-market and the first 15
-    minutes after the open are fail-closed: candidates are marked
-    "unverified" and do not alert, because the file price there is still
-    yesterday's close. After 09:15 the file price is a live trade price
-    for anything that trades, so unverified rows keep their alert.
+# ---------- per-ETF evaluation ----------
+def evaluate(row: dict, cfg: dict, now: datetime) -> dict:
+    """File-data evaluation. Live verification happens afterwards; a row
+    only becomes alertable once apply_verification confirms today's trade.
     """
-    if not cfg.get("live_price_check", True):
-        return evaluated
-    cands = [r for r in evaluated if r["status"] == "ok" and r["alert_direction"]]
-    if not cands:
-        return evaluated
-    try:
-        live = (fetcher or (lambda codes: fetch_live_prices(codes, batch=cfg.get("live_price_batch", 20))))([r["code"] for r in cands])
-    except Exception as exc:  # noqa: BLE001
-        log.warning("live price check unavailable, keeping file prices: %s", exc)
-        live = {}
-    if not live:
-        when = now or now_taipei()
-        sess = session_state(when)
-        early = sess == "pre_market" or (sess == "open" and when.time() < dtime(9, 15))
-        if early:
-            log.warning("live price check returned no data in %s; suppressing %d unverified breach(es)", sess, len(cands))
-            by_code = {r["code"]: r for r in evaluated}
-            for r in cands:
-                by_code[r["code"]] = {**r, "status": "unverified",
-                                      "issues": ["即時報價無法對照，暫不告警"],
-                                      "alert_direction": None}
-            return [by_code[r["code"]] for r in evaluated]
-        log.warning("live price check returned no data after 09:15, keeping file prices")
-        return evaluated
-    by_code = {r["code"]: r for r in evaluated}
-    for r in cands:
-        by_code[r["code"]] = recheck_with_live(r, live.get(r["code"]), cfg)
-    return [by_code[r["code"]] for r in evaluated]
+    file_pd = premium_pct(row["file_price"], row["estimated_nav"])
+    off = row["official_pd"]
+    dt = parse_twse_dt(row["data_date"], row["data_time"])
+    issues: list[str] = []
+    status = "ok"
+    if row["file_price"] is None:
+        status, issues = "missing", ["缺檔案市價或市價無效"]
+    elif row["estimated_nav"] is None or row["estimated_nav"] <= 0:
+        status, issues = "missing", ["缺盤中預估淨值或淨值無效"]
+    elif file_pd is None:
+        status, issues = "missing", ["市價/淨值不合理"]
+    elif dt is None:
+        status, issues = "missing", ["缺資料日期時間"]
+    elif dt.date() != now.date():
+        status, issues = "stale", [f"資料日期 {dt.date()} 不是今日"]
+    elif (dt - now).total_seconds() > cfg["future_timestamp_tolerance_seconds"]:
+        status, issues = "anomaly", ["資料時間為未來時間戳"]
+    elif off is None:
+        status, issues = "unverified", ["官方折溢價 g 缺失，驗證資訊不足"]
+    elif abs(file_pd - off) > dec(cfg["official_tolerance_pp"]):
+        status, issues = "anomaly", [
+            f"檔案交叉驗證誤差 {abs(file_pd - off):.4f}pp"]
+    else:
+        age = (now - dt).total_seconds()
+        if age > cfg["stale_seconds"]:
+            status, issues = "stale", [f"iNAV 資料年齡 {int(age)} 秒"]
+        elif age > cfg["delayed_seconds"]:
+            status, issues = "delayed", [f"iNAV 資料年齡 {int(age)} 秒（延遲）"]
+            if age > cfg["alert_max_data_age_seconds"]:
+                issues.append("超過告警時效，不發新市場告警")
+    return {
+        **row,
+        "file_pd": file_pd,
+        "premium_discount_pct": file_pd,
+        "market_price": row["file_price"],
+        "live_price": None,
+        "price_source": "all_etf",
+        "verified": False,
+        "data_time_iso": dt.isoformat() if dt else None,
+        "data_age_seconds": (now - dt).total_seconds() if dt else None,
+        "status": status,
+        "issues": issues,
+        "alert_direction": None,  # set only after live verification
+        "source": "TWSE mis.twse.com.tw all_etf.txt",
+    }
+
+
+def apply_verification(rows: list[dict], quotes: dict, cfg: dict,
+                       now: datetime) -> list[dict]:
+    """Attach same-day trade evidence. Only verified rows may alert.
+
+    Partial quote failure is per-ETF: a code absent from `quotes` becomes
+    unverified even if every other code succeeded. Yesterday's close (y)
+    is never used as today's price. There is no time-of-day fail-open.
+    """
+    for r in rows:
+        if r["status"] in ("missing", "anomaly", "stale"):
+            continue
+        q = quotes.get(r["code"])
+        if q is None:
+            if r["status"] == "ok":
+                r["status"] = "unverified"
+                r["issues"] = ["即時報價未取得（部分失敗或未排入驗證）"]
+            continue
+        r["live_price"] = q["price"]
+        r["prev_close"] = q["prev_close"]
+        r["trade_date"] = q["trade_date"]
+        r["trade_time"] = q["trade_time"]
+        if q["price"] is None:
+            r["status"] = "no_trade"
+            r["issues"] = ["今日尚未成交（無即時成交價/開盤價）"]
+            continue
+        if q["trade_date"] and q["trade_date"] != now.strftime("%Y%m%d"):
+            r["status"] = "no_trade"
+            r["issues"] = [f"報價日期 {q['trade_date']} 不是今日"]
+            continue
+        # Verified same-day trade. Recompute from the live price; the file
+        # e/f/g consistency was already checked in evaluate().
+        live_pd = premium_pct(q["price"], r["estimated_nav"])
+        if live_pd is None:
+            r["status"] = "missing"
+            r["issues"] = ["即時成交價/淨值不合理"]
+            continue
+        r["verified"] = True
+        r["price_source"] = "live_quote"
+        r["market_price"] = q["price"]
+        r["premium_discount_pct"] = live_pd
+        if r["status"] == "ok":
+            r["alert_direction"] = direction_of(live_pd, cfg)
+        # delayed rows stay delayed (no new alert); direction stays None.
+    return rows
+
+
+def verification_plan(rows: list[dict], locked_codes: set[str], cfg: dict,
+                      rotation_cursor: int) -> tuple[list[str], int, dict]:
+    """Priority order for live-price verification within request budget.
+
+    Tier 1: file-price breaches. Tier 2: locked (already alerted) ETFs.
+    Tier 3: near threshold (|file pd| >= 2%). Tier 4: rotation over rest.
+    Returns (codes_to_verify, new_cursor, plan_info).
+    """
+    max_codes = int(cfg["quote_max_batches_per_cycle"]) * int(cfg["quote_batch_size"])
+    near = dec(cfg["price_verify_near_threshold_pct"])
+    tier1 = [r["code"] for r in rows if r["status"] in ("ok", "delayed")
+             and r["file_pd"] is not None
+             and direction_of(r["file_pd"], cfg) is not None]
+    tier2 = [c for c in locked_codes if c not in tier1]
+    tier3 = [r["code"] for r in rows if r["status"] in ("ok", "delayed")
+             and r["code"] not in tier1 and r["code"] not in tier2
+             and r["file_pd"] is not None and abs(r["file_pd"]) >= near]
+    rest = [r["code"] for r in rows if r["status"] in ("ok", "delayed")
+            and r["code"] not in tier1 and r["code"] not in tier2
+            and r["code"] not in tier3]
+    chosen = tier1 + tier2 + tier3
+    remaining_budget = max(0, max_codes - len(chosen))
+    rotated: list[str] = []
+    if rest and remaining_budget:
+        start = rotation_cursor % len(rest)
+        take = min(remaining_budget, len(rest))
+        rotated = [rest[(start + i) % len(rest)] for i in range(take)]
+        rotation_cursor = start + take
+    chosen = chosen + rotated
+    # Full-market scan period for the rotation tier (minutes per sweep).
+    per_cycle = max(1, len(rotated)) if rest else max(1, len(rest))
+    scan_minutes = (len(rest) + per_cycle - 1) // per_cycle if rest else 1
+    info = {"tier1_breach": len(tier1), "tier2_locked": len(tier2),
+            "tier3_near": len(tier3), "tier4_rotation_pool": len(rest),
+            "tier4_this_cycle": len(rotated),
+            "rotation_scan_minutes": scan_minutes,
+            "verify_budget_codes": max_codes}
+    return chosen, rotation_cursor, info
 
 
 # ---------- storage ----------
-def db() -> sqlite3.Connection:
-    c = sqlite3.connect(DB_PATH, timeout=30)
+def open_db(path: Path) -> sqlite3.Connection:
+    c = sqlite3.connect(path, timeout=30)
+    c.row_factory = sqlite3.Row
     c.execute("PRAGMA journal_mode=WAL")
+    c.execute("PRAGMA busy_timeout=5000")
+    c.execute("PRAGMA synchronous=NORMAL")
+    migrate(c)
+    return c
+
+
+def migrate(c: sqlite3.Connection) -> None:
     c.executescript("""
+    CREATE TABLE IF NOT EXISTS schema_version(version INT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS ticks(
-      id INTEGER PRIMARY KEY, code TEXT, name TEXT, price REAL, nav REAL,
-      pd REAL, status TEXT, data_time TEXT, fetched_at TEXT);
+      id INTEGER PRIMARY KEY, code TEXT, name TEXT,
+      file_price REAL, live_price REAL, price REAL, nav REAL,
+      official_pd REAL, file_pd REAL, pd REAL, status TEXT,
+      price_source TEXT, verified INT, data_time TEXT, trade_time TEXT,
+      trading_date TEXT, fetched_at TEXT);
+    CREATE INDEX IF NOT EXISTS idx_ticks_fetched ON ticks(fetched_at);
+    CREATE INDEX IF NOT EXISTS idx_ticks_date ON ticks(trading_date);
     CREATE INDEX IF NOT EXISTS idx_ticks_code_time ON ticks(code, fetched_at);
+    CREATE TABLE IF NOT EXISTS etf_universe(
+      code TEXT PRIMARY KEY, name TEXT, first_seen TEXT, last_seen TEXT,
+      last_verified_at TEXT, active INT DEFAULT 1);
+    CREATE TABLE IF NOT EXISTS alert_state(
+      trading_date TEXT, code TEXT, direction TEXT, state TEXT,
+      first_breach_at TEXT, last_notified_pd REAL, last_notified_at TEXT,
+      urgent_notified INT DEFAULT 0, recovery_count INT DEFAULT 0,
+      updated_at TEXT, PRIMARY KEY(trading_date, code));
+    CREATE TABLE IF NOT EXISTS outbox(
+      event_id TEXT PRIMARY KEY, event_type TEXT, etf_code TEXT,
+      trading_date TEXT, severity TEXT, created_at TEXT, expires_at TEXT,
+      status TEXT, attempts INT DEFAULT 0, next_retry_at TEXT,
+      sent_at TEXT, telegram_message_id TEXT, last_error TEXT,
+      payload_text TEXT);
+    CREATE INDEX IF NOT EXISTS idx_outbox_status ON outbox(status, next_retry_at);
     CREATE TABLE IF NOT EXISTS alerts(
       id INTEGER PRIMARY KEY, code TEXT, name TEXT, direction TEXT,
       rate REAL, price REAL, nav REAL, data_time TEXT, notified_at TEXT,
@@ -417,443 +763,1420 @@ def db() -> sqlite3.Connection:
     CREATE TABLE IF NOT EXISTS heartbeats(
       id INTEGER PRIMARY KEY, at TEXT, session TEXT, total INT, valid INT,
       notified INT, source TEXT, latency_ms INT);
-    CREATE TABLE IF NOT EXISTS locks(
-      code TEXT, direction TEXT, rate REAL, notified_at TEXT,
-      last_expand_at TEXT, PRIMARY KEY(code, direction));
+    CREATE TABLE IF NOT EXISTS cycle_stats(
+      id INTEGER PRIMARY KEY, trading_date TEXT, started_at TEXT,
+      finished_at TEXT, session TEXT, ok INT, total INT, valid INT,
+      verified INT, coverage_pct REAL, verify_coverage_pct REAL,
+      latency_ms INT, skipped_beats INT DEFAULT 0, note TEXT);
+    CREATE INDEX IF NOT EXISTS idx_cycle_date ON cycle_stats(trading_date);
     CREATE TABLE IF NOT EXISTS daily_stats(
       date TEXT, code TEXT, max_pd REAL, min_pd REAL, alerts INT,
       PRIMARY KEY(date, code));
+    CREATE TABLE IF NOT EXISTS shadow_events(
+      id INTEGER PRIMARY KEY, at TEXT, trading_date TEXT, code TEXT,
+      event_type TEXT, pd REAL, note TEXT);
+    CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
     """)
+    # v2 -> v2.1 column additions for pre-existing ticks tables
+    cols = {r[1] for r in c.execute("PRAGMA table_info(ticks)")}
+    for col, typ in (("file_price", "REAL"), ("live_price", "REAL"),
+                     ("official_pd", "REAL"), ("file_pd", "REAL"),
+                     ("price_source", "TEXT"), ("verified", "INT"),
+                     ("trade_time", "TEXT"), ("trading_date", "TEXT")):
+        if col not in cols:
+            c.execute(f"ALTER TABLE ticks ADD COLUMN {col} {typ}")
+    c.execute("INSERT OR IGNORE INTO schema_version(version) VALUES(?)",
+              (SCHEMA_VERSION,))
     c.commit()
-    return c
 
 
-def log_error(kind: str, detail: str):
+def backup_db(db_path: Path, backup_dir: Path) -> Path:
+    """Consistent backup via the SQLite Backup API (safe under WAL)."""
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    stamp = now_taipei().strftime("%Y%m%d-%H%M%S")
+    dest_path = backup_dir / f"monitor-{stamp}.db"
+    src = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
-        c = db()
-        c.execute("INSERT INTO errors(at,kind,detail) VALUES(?,?,?)",
-                  (now_taipei().isoformat(), kind, detail[:2000]))
-        c.execute("DELETE FROM errors WHERE id NOT IN (SELECT id FROM errors ORDER BY id DESC LIMIT 500)")
-        c.commit(); c.close()
-    except Exception:
-        log.exception("log_error failed")
-
-
-def prune():
-    try:
-        c = db()
-        cutoff = (now_taipei() - timedelta(days=30)).isoformat()
-        c.execute("DELETE FROM ticks WHERE fetched_at < ?", (cutoff,))
-        c.execute("DELETE FROM heartbeats WHERE at < ?", (cutoff,))
-        c.commit(); c.close()
-    except Exception:
-        log.exception("prune failed")
-
-
-# ---------- Telegram ----------
-def telegram_send(text: str, retries: int = 3) -> bool:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token or not chat:
-        log.warning("Telegram credentials missing; notification skipped (not an error in data path)")
-        return False
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    body = json.dumps({"chat_id": chat, "text": text, "disable_web_page_preview": True}).encode()
-    for i in range(1, retries + 1):
+        dest = sqlite3.connect(dest_path)
         try:
-            req = urllib.request.Request(url, data=body,
-                                         headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=30) as r:
-                if json.loads(r.read().decode()).get("ok"):
-                    return True
-        except Exception as exc:  # noqa: BLE001
-            log.warning("Telegram send attempt %d/%d failed: %s", i, retries, exc)
-            time.sleep(min(8, 2 ** (i - 1)))
-    return False
+            src.backup(dest)
+        finally:
+            dest.close()
+    finally:
+        src.close()
+    return dest_path
 
 
-def alert_text(row: dict, kind: str, dash: str) -> str:
+def integrity_check(db_path: Path) -> str:
+    c = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        return str(c.execute("PRAGMA integrity_check").fetchone()[0])
+    finally:
+        c.close()
+
+
+# ---------- alert text ----------
+def _fmt_dec(v, places=2) -> str:
+    return "N/A" if v is None else f"{float(v):.{places}f}"
+
+
+def market_alert_text(row: dict, event_type: str, now: datetime) -> str:
+    pd = row["premium_discount_pct"]
     direction = row["alert_direction"]
-    title = {"premium": "🔴 溢價警示", "discount": "🔵 折價警示"}.get(direction, "⚠️ ETF 折溢價警示")
-    if kind == "recovery":
-        title = "✅ 已恢復正常"
-    elif kind == "expansion":
-        title += "（持續擴大）"
-    elif kind == "urgent":
-        title = "🚨 " + title
-    lines = [title, "", f"代號：{row['code']}", f"名稱：{row['name']}",
-             f"市價：{row['market_price']:.4f}" if row["market_price"] is not None else "市價：N/A",
-             f"預估淨值：{row['estimated_nav']:.4f}" if row["estimated_nav"] is not None else "預估淨值：N/A",
-             f"折溢價：{row['premium_discount_pct']:+.2f}%" if row["premium_discount_pct"] is not None else "折溢價：N/A",
-             f"資料時間：{row['data_time_iso'] or ''}",
-             f"資料來源：TWSE {TWSE_PAGE}",
-             f"市價來源：{'即時報價（已對照）' if row.get('price_source') == 'live_quote' else 'TWSE ETF 檔案'}",
-             f"狀態：{row['status']}",
-             f"儀表板：{dash}" if dash else "儀表板：未設定 DASHBOARD_URL",
-             "※僅供參考，非投資建議；本系統不下單"]
+    urgent = abs(pd) >= Decimal(5)
+    if event_type == "recovery":
+        title = "✅ ETF 折溢價已恢復正常"
+    elif direction == "premium":
+        title = "🚨 ETF 溢價緊急警報" if urgent else "🔴 ETF 溢價警報"
+    else:
+        title = "🚨 ETF 折價緊急警報" if urgent else "🔵 ETF 折價警報"
+    kind_zh = {"first_breach": "首次突破", "urgent_upgrade": "升級為緊急",
+               "expansion": "持續擴大", "recovery": "已恢復正常",
+               "direction_reversal": "方向反轉"}.get(event_type, event_type)
+    age = row.get("data_age_seconds")
+    lines = [title, "",
+             f"代號：{row['code']}",
+             f"名稱：{row['name']}",
+             f"即時成交價：{_fmt_dec(row['market_price'])} 元",
+             f"盤中預估淨值：{_fmt_dec(row['estimated_nav'])} 元",
+             f"折溢價：{float(pd):+.2f}%",
+             f"狀態：{kind_zh}",
+             f"資料時間：{(row.get('data_time_iso') or '')[11:19]}",
+             "價格驗證：已確認當日成交",
+             f"資料年齡：{int(age)} 秒" if age is not None else "資料年齡：未知",
+             f"通知時間：{now.strftime('%H:%M:%S')}",
+             "",
+             "此為監控提醒，非交易指令。"]
     return "\n".join(lines)
 
 
-# ---------- one cycle ----------
-def run_cycle(cfg: dict, notify: bool = True) -> dict:
-    now = now_taipei()
-    sess = session_state(now)
-    t0 = time.monotonic()
-    result: dict = {"fetched_at": now.isoformat(), "session": sess, "ok": False,
-                    "total": 0, "valid": 0, "notified": [], "errors": []}
-    try:
-        payload = fetch_twse()
-        rows = parse_rows(payload)
-    except Exception as exc:  # noqa: BLE001
-        log_error("fetch", str(exc))
-        result["errors"].append(str(exc))
-        _heartbeat(now, sess, 0, 0, 0, "TWSE", int((time.monotonic() - t0) * 1000), ok=False)
-        return result
-    latency = int((time.monotonic() - t0) * 1000)
-    watch = cfg.get("watchlist")
-    if watch:
-        rows = [r for r in rows if r["code"] in set(watch)]
-    evaluated = [evaluate(r, cfg, now) for r in rows]
-    evaluated = apply_live_prices(evaluated, cfg, now)
-    valid = sum(1 for r in evaluated if r["status"] == "ok")
-    result.update({"ok": True, "total": len(evaluated), "valid": valid,
-                   "latency_ms": latency, "source": "TWSE all_etf.txt"})
-    dash = os.environ.get("DASHBOARD_URL") or ""
-    c = db()
-    try:
-        for r in evaluated:
-            c.execute("INSERT INTO ticks(code,name,price,nav,pd,status,data_time,fetched_at) VALUES(?,?,?,?,?,?,?,?)",
-                      (r["code"], r["name"], r["market_price"], r["estimated_nav"],
-                       r["premium_discount_pct"], r["status"], r["data_time_iso"], now.isoformat()))
-        # locks: recovery + cooldown/expansion + urgent escalation
-        for r in evaluated:
-            code, direction, pd = r["code"], r["alert_direction"], r["premium_discount_pct"]
-            lock = c.execute("SELECT rate, notified_at, last_expand_at FROM locks WHERE code=? AND direction=?",
-                             (code, direction or "")).fetchone() if direction else None
-            if direction is None and r["status"] == "ok" and pd is not None:
-                for d in ("premium", "discount"):
-                    old = c.execute("SELECT rate FROM locks WHERE code=? AND direction=?", (code, d)).fetchone()
-                    if old:
-                        c.execute("DELETE FROM locks WHERE code=? AND direction=?", (code, d))
-                        if notify:
-                            msg = alert_text({**r, "alert_direction": d}, "recovery", dash)
-                            if telegram_send(msg):
-                                c.execute("INSERT INTO alerts(code,name,direction,rate,price,nav,data_time,notified_at,kind,message) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                                          (code, r["name"], d, pd, r["market_price"], r["estimated_nav"], r["data_time_iso"], now.isoformat(), "recovery", msg))
-                                result["notified"].append({"code": code, "kind": "recovery"})
-                continue
-            if not direction or r["status"] != "ok" or not notify:
-                continue
-            if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
-                continue
-            kind = "urgent" if abs(pd) >= cfg["urgent_threshold"] else "alert"
-            if lock is None:
-                msg = alert_text(r, kind, dash)
-                if telegram_send(msg):
-                    c.execute("INSERT OR REPLACE INTO locks VALUES(?,?,?, ?,?)",
-                              (code, direction, pd, now.isoformat(), now.isoformat()))
-                    c.execute("INSERT INTO alerts(code,name,direction,rate,price,nav,data_time,notified_at,kind,message) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                              (code, r["name"], direction, pd, r["market_price"], r["estimated_nav"], r["data_time_iso"], now.isoformat(), kind, msg))
-                    result["notified"].append({"code": code, "kind": kind, "rate": pd})
-            else:
-                old_rate, _, last_expand = lock
-                last = datetime.fromisoformat(last_expand) if last_expand else datetime.fromisoformat(lock[1])
-                expanded = abs(pd) - abs(old_rate) >= cfg["expansion_pp"]
-                cooled = (now - last) >= timedelta(seconds=cfg["cooldown_seconds"])
-                if expanded and cooled:
-                    msg = alert_text(r, "expansion", dash)
-                    if telegram_send(msg):
-                        c.execute("UPDATE locks SET rate=?, last_expand_at=? WHERE code=? AND direction=?",
-                                  (pd, now.isoformat(), code, direction))
-                        c.execute("INSERT INTO alerts(code,name,direction,rate,price,nav,data_time,notified_at,kind,message) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                                  (code, r["name"], direction, pd, r["market_price"], r["estimated_nav"], r["data_time_iso"], now.isoformat(), "expansion", msg))
-                        result["notified"].append({"code": code, "kind": "expansion", "rate": pd})
-        # daily stats (max/min pd per code today)
+# ---------- monitor core ----------
+class Monitor:
+    def __init__(self, cfg: dict, directory: Path, http: HttpClient | None = None,
+                 clock=None):
+        self.cfg = cfg
+        self.dir = Path(directory)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.db_path = self.dir / "monitor.db"
+        self.latest_path = self.dir / "latest.json"
+        self.heartbeat_path = self.dir / "heartbeat.json"
+        self.http = http or HttpClient(cfg)
+        self.clock = clock or now_taipei
+        self.rotation_cursor = 0
+        self.consecutive_failures = 0
+        self.last_fetch_ok_at: datetime | None = None
+        self.last_cycle_started_at: datetime | None = None
+        self.last_cycle_finished_at: datetime | None = None
+        self.skipped_beats = 0
+        self.process_heartbeat_at = self.clock()
+        self._last_payload_hash: str | None = None
+        self._last_snapshot: dict = {}
+        self._system_alert_active = False
+        self._last_system_alert_at: datetime | None = None
+        self._final_snapshot_date: str | None = None
+        self._lock = threading.Lock()
+        open_db(self.db_path).close()
+
+    # ----- helpers -----
+    def _db(self) -> sqlite3.Connection:
+        return open_db(self.db_path)
+
+    def locked_codes(self, trading_date: str) -> set[str]:
+        c = self._db()
+        try:
+            return {r[0] for r in c.execute(
+                "SELECT code FROM alert_state WHERE trading_date=? AND state='alerting'",
+                (trading_date,))}
+        finally:
+            c.close()
+
+    def expected_universe(self) -> int:
+        c = self._db()
+        try:
+            n = c.execute("SELECT COUNT(*) FROM etf_universe WHERE active=1").fetchone()[0]
+            return int(n or 0)
+        finally:
+            c.close()
+
+    def _enqueue(self, c: sqlite3.Connection, event: dict) -> None:
+        c.execute(
+            """INSERT OR IGNORE INTO outbox(event_id,event_type,etf_code,
+               trading_date,severity,created_at,expires_at,status,attempts,
+               next_retry_at,payload_text) VALUES(?,?,?,?,?,?,?,'pending',0,?,?)""",
+            (event["event_id"], event["event_type"], event.get("etf_code"),
+             event["trading_date"], event.get("severity", "normal"),
+             event["created_at"], event["expires_at"], event["created_at"],
+             event["payload_text"]))
+
+    # ----- alert state machine -----
+    def process_alert_state(self, c: sqlite3.Connection, row: dict,
+                            now: datetime, shadow: bool) -> list[dict]:
+        """Advance one ETF's daily alert state; return events to enqueue.
+
+        Invalid data never counts as recovery. Shadow mode computes the
+        same events but writes nothing to formal state/outbox.
+        """
+        cfg = self.cfg
         today = now.strftime("%Y-%m-%d")
+        code = row["code"]
+        state = c.execute(
+            "SELECT * FROM alert_state WHERE trading_date=? AND code=?",
+            (today, code)).fetchone()
+        events: list[dict] = []
+
+        def make_event(event_type: str, severity: str = "normal") -> dict:
+            return {"event_id": f"{event_type}:{today}:{code}:{uuid.uuid4().hex[:12]}",
+                    "event_type": event_type, "etf_code": code,
+                    "trading_date": today, "severity": severity,
+                    "created_at": now.isoformat(),
+                    "expires_at": (now + timedelta(
+                        seconds=cfg["outbox_market_event_ttl_seconds"])).isoformat(),
+                    "payload_text": market_alert_text(row, event_type, now)}
+
+        def save(direction, urgent_notified, last_pd, last_at, recovery_count,
+                 first_at=None):
+            if shadow:
+                return
+            c.execute(
+                """INSERT INTO alert_state(trading_date,code,direction,state,
+                   first_breach_at,last_notified_pd,last_notified_at,
+                   urgent_notified,recovery_count,updated_at)
+                   VALUES(?,?,?,'alerting',?,?,?,?,?,?)
+                   ON CONFLICT(trading_date,code) DO UPDATE SET
+                   direction=excluded.direction, state='alerting',
+                   last_notified_pd=excluded.last_notified_pd,
+                   last_notified_at=excluded.last_notified_at,
+                   urgent_notified=excluded.urgent_notified,
+                   recovery_count=excluded.recovery_count,
+                   updated_at=excluded.updated_at""",
+                (today, code, direction, first_at or now.isoformat(),
+                 float(last_pd) if last_pd is not None else None,
+                 last_at.isoformat() if last_at else None,
+                 1 if urgent_notified else 0, recovery_count, now.isoformat()))
+
+        def clear():
+            if not shadow:
+                c.execute("DELETE FROM alert_state WHERE trading_date=? AND code=?",
+                          (today, code))
+
+        if row["status"] != "ok":
+            return events  # invalid data: no alert, no recovery
+        pd = row["premium_discount_pct"]
+        direction = row["alert_direction"]
+        urgent = is_urgent(pd, cfg)
+        if direction is not None:
+            if state is None:
+                events.append(make_event("first_breach",
+                                         "urgent" if urgent else "normal"))
+                save(direction, urgent, pd, now, 0)
+            elif state["direction"] != direction:
+                events.append(make_event("direction_reversal",
+                                         "urgent" if urgent else "normal"))
+                save(direction, urgent, pd, now, 0)
+            else:
+                last_pd = dec(state["last_notified_pd"])
+                last_at = (datetime.fromisoformat(state["last_notified_at"])
+                           if state["last_notified_at"] else None)
+                if urgent and not state["urgent_notified"]:
+                    events.append(make_event("urgent_upgrade", "urgent"))
+                    save(direction, True, pd, now, 0,
+                         first_at=state["first_breach_at"])
+                elif (last_pd is not None and last_at is not None
+                      and abs(pd) - abs(last_pd) >= dec(cfg["expansion_pp"])
+                      and (now - last_at) >= timedelta(
+                          minutes=cfg["cooldown_minutes"])):
+                    events.append(make_event("expansion",
+                                             "urgent" if urgent else "normal"))
+                    save(direction, urgent or bool(state["urgent_notified"]),
+                         pd, now, 0, first_at=state["first_breach_at"])
+                else:
+                    save(direction, bool(state["urgent_notified"]),
+                         last_pd, last_at, 0,
+                         first_at=state["first_breach_at"])
+        else:
+            if state is not None:
+                if abs(pd) < dec(cfg["recovery_threshold_abs_pct"]):
+                    count = int(state["recovery_count"] or 0) + 1
+                    if count >= int(cfg["recovery_confirm_ticks"]):
+                        rec_row = {**row, "alert_direction": state["direction"]}
+                        ev = make_event("recovery")
+                        ev["payload_text"] = market_alert_text(
+                            rec_row, "recovery", now)
+                        events.append(ev)
+                        clear()
+                    else:
+                        save(state["direction"], bool(state["urgent_notified"]),
+                             dec(state["last_notified_pd"]),
+                             datetime.fromisoformat(state["last_notified_at"])
+                             if state["last_notified_at"] else None,
+                             count, first_at=state["first_breach_at"])
+                else:
+                    save(state["direction"], bool(state["urgent_notified"]),
+                         dec(state["last_notified_pd"]),
+                         datetime.fromisoformat(state["last_notified_at"])
+                         if state["last_notified_at"] else None,
+                         0, first_at=state["first_breach_at"])
+        return events
+
+    # ----- one monitoring cycle -----
+    def run_cycle(self, now: datetime | None = None, shadow: bool = False,
+                  fetchers: dict | None = None) -> dict:
+        """One cycle. `fetchers` injects fixture data for tests:
+        {"all_etf": fn(deadline)->payload, "quotes": fn(codes, deadline)->dict}
+        """
+        cfg = self.cfg
+        now = now or self.clock()
+        sess = session_state(now, cfg)
+        self.process_heartbeat_at = now
+        self.last_cycle_started_at = now
+        t0 = time.monotonic()
+        deadline = t0 + float(cfg["cycle_deadline_seconds"])
+        result = {"fetched_at": now.isoformat(), "session": sess, "ok": False,
+                  "total": 0, "valid": 0, "verified": 0, "events": [],
+                  "errors": [], "shadow": shadow}
+        trading_date = now.strftime("%Y-%m-%d")
+
+        if sess in ("closed_day", "standby"):
+            result.update({"ok": True, "note": "market closed / standby; heartbeat only"})
+            self._write_snapshot(result, [], now, sess, source_state="market_closed")
+            self.last_cycle_finished_at = self.clock()
+            return result
+
+        if not cfg["live_fetch_enabled"] and fetchers is None:
+            # Licence not confirmed: do not fetch production quotes.
+            result.update({"ok": False, "source_state": "live_fetch_disabled",
+                           "errors": ["live_fetch_enabled=false（資料來源授權未確認，未抓取正式行情）"]})
+            self._write_snapshot(result, [], now, sess,
+                                 source_state="live_fetch_disabled")
+            self.last_cycle_finished_at = self.clock()
+            return result
+
+        # --- fetch all_etf ---
+        try:
+            if fetchers and "all_etf" in fetchers:
+                payload = fetchers["all_etf"](deadline)
+            else:
+                payload = fetch_all_etf(self.http, deadline=deadline)
+            rows_raw, parse_stats = parse_rows(payload)
+        except Exception as exc:  # noqa: BLE001
+            self.consecutive_failures += 1
+            result["errors"].append(str(exc))
+            result["source_state"] = "source_error"
+            self._record_failure(now, sess, str(exc), shadow)
+            self._maybe_system_alert(now, sess, f"行情抓取失敗：{exc}", shadow)
+            # Keep last-good snapshot visible, clearly marked, never alerted.
+            snap = dict(self._last_snapshot)
+            snap.update({"source_state": "source_error",
+                         "source_error": str(exc),
+                         "last_fetch_ok_at": self.last_fetch_ok_at.isoformat()
+                         if self.last_fetch_ok_at else None,
+                         "snapshot_age_seconds": (now - self.last_fetch_ok_at).total_seconds()
+                         if self.last_fetch_ok_at else None})
+            if not shadow:
+                atomic_write_text(self.latest_path,
+                                  json.dumps(snap, ensure_ascii=False, default=str))
+            self.last_cycle_finished_at = self.clock()
+            return result
+
+        payload_hash = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+        identical = payload_hash == self._last_payload_hash
+        self._last_payload_hash = payload_hash
+        self.consecutive_failures = 0
+        self.last_fetch_ok_at = now
+        if self._system_alert_active:
+            self._system_recovery(now, shadow)
+
+        expected_before = self.expected_universe()
+        expected = max(expected_before, len(rows_raw))
+        evaluated = [evaluate(r, cfg, now) for r in rows_raw]
+
+        # --- live-price verification (open session; warm-up skips alerts) ---
+        plan_info = {}
+        if sess == "open":
+            locked = self.locked_codes(trading_date)
+            codes, self.rotation_cursor, plan_info = verification_plan(
+                evaluated, locked, cfg, self.rotation_cursor)
+            if codes:
+                try:
+                    if fetchers and "quotes" in fetchers:
+                        quotes = fetchers["quotes"](codes, deadline)
+                    else:
+                        quotes = fetch_quotes(self.http, codes, cfg,
+                                              deadline=deadline)
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("quote fetch failed entirely: %s", exc)
+                    quotes = {}
+                evaluated = apply_verification(evaluated, quotes, cfg, now)
+            else:
+                evaluated = apply_verification(evaluated, {}, cfg, now)
+        elif sess == "pre_market":
+            for r in evaluated:
+                if r["status"] == "ok":
+                    r["status"] = "unverified"
+                    r["issues"] = ["盤前預熱，不發市場告警"]
+        # after_market: final snapshot only, no new market alerts.
+        if sess == "after_market":
+            for r in evaluated:
+                r["alert_direction"] = None
+
+        # --- final freshness re-check after all network work ---
+        fresh_now = self.clock()
         for r in evaluated:
-            if r["premium_discount_pct"] is None:
-                continue
-            c.execute("""INSERT INTO daily_stats(date,code,max_pd,min_pd,alerts) VALUES(?,?,?,?,?)
-                         ON CONFLICT(date,code) DO UPDATE SET
-                         max_pd=MAX(max_pd,excluded.max_pd), min_pd=MIN(min_pd,excluded.min_pd),
-                         alerts=alerts+excluded.alerts""",
-                      (today, r["code"], r["premium_discount_pct"], r["premium_discount_pct"],
-                       1 if r["alert_direction"] else 0))
-        c.commit()
-    finally:
-        c.close()
-    # snapshot for dashboard / external watchdog
-    snap = {**result, "thresholds": {"premium": cfg["premium_threshold"], "discount": cfg["discount_threshold"]},
-            "etfs": evaluated, "disclaimer": "僅供參考，非投資建議；不下單。"}
-    LATEST_PATH.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
-    _heartbeat(now, sess, len(evaluated), valid, len(result["notified"]), "TWSE", latency, ok=True)
-    if now.hour == 13 and now.minute < 5 or sess == "after_market":
-        prune()
-    return result
+            if r["status"] == "ok" and r.get("data_time_iso"):
+                age = (fresh_now - datetime.fromisoformat(
+                    r["data_time_iso"])).total_seconds()
+                r["data_age_seconds"] = age
+                if age > cfg["stale_seconds"]:
+                    r["status"], r["alert_direction"] = "stale", None
+                    r["issues"] = [f"iNAV 資料年齡 {int(age)} 秒"]
+                elif age > cfg["delayed_seconds"]:
+                    r["status"], r["alert_direction"] = "delayed", None
+                    r["issues"] = [f"iNAV 資料年齡 {int(age)} 秒（延遲）"]
+
+        valid = sum(1 for r in evaluated if r["status"] == "ok")
+        verified = sum(1 for r in evaluated if r["verified"])
+        coverage = (len(evaluated) / expected * 100) if expected else 100.0
+        verify_coverage = (verified / expected * 100) if expected else 0.0
+        degraded = coverage < cfg["coverage_warning_pct"]
+        critical = coverage < cfg["coverage_critical_pct"]
+        result.update({"ok": True, "total": len(evaluated), "valid": valid,
+                       "verified": verified, "expected": expected,
+                       "coverage_pct": round(coverage, 2),
+                       "verify_coverage_pct": round(verify_coverage, 2),
+                       "degraded": degraded, "critical": critical,
+                       "parse": parse_stats, "plan": plan_info,
+                       "latency_ms": int((time.monotonic() - t0) * 1000),
+                       "source": "TWSE all_etf.txt + getStockInfo.jsp"})
+        if critical and sess == "open":
+            self._maybe_system_alert(
+                now, sess,
+                f"ETF 覆蓋率嚴重不足：{coverage:.1f}%（{len(evaluated)}/{expected}）",
+                shadow)
+
+        # --- persist + alert state machine in one transaction ---
+        events: list[dict] = []
+        c = self._db()
+        try:
+            c.execute("BEGIN")
+            for r in evaluated:
+                c.execute(
+                    """INSERT INTO etf_universe(code,name,first_seen,last_seen,
+                       last_verified_at,active) VALUES(?,?,?,?,?,1)
+                       ON CONFLICT(code) DO UPDATE SET name=excluded.name,
+                       last_seen=excluded.last_seen, active=1,
+                       last_verified_at=COALESCE(excluded.last_verified_at,
+                                                 etf_universe.last_verified_at)""",
+                    (r["code"], r["name"], now.isoformat(), now.isoformat(),
+                     now.isoformat() if r["verified"] else None))
+            if not identical and not shadow:
+                for r in evaluated:
+                    c.execute(
+                        """INSERT INTO ticks(code,name,file_price,live_price,
+                           price,nav,official_pd,file_pd,pd,status,price_source,
+                           verified,data_time,trade_time,trading_date,fetched_at)
+                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        (r["code"], r["name"],
+                         float(r["file_price"]) if r["file_price"] is not None else None,
+                         float(r["live_price"]) if r.get("live_price") is not None else None,
+                         float(r["market_price"]) if r["market_price"] is not None else None,
+                         float(r["estimated_nav"]) if r["estimated_nav"] is not None else None,
+                         float(r["official_pd"]) if r["official_pd"] is not None else None,
+                         float(r["file_pd"]) if r["file_pd"] is not None else None,
+                         float(r["premium_discount_pct"]) if r["premium_discount_pct"] is not None else None,
+                         r["status"], r["price_source"], 1 if r["verified"] else 0,
+                         r["data_time_iso"], r.get("trade_time"),
+                         trading_date, now.isoformat()))
+                    if r["status"] == "ok" and r["premium_discount_pct"] is not None:
+                        pd_f = float(r["premium_discount_pct"])
+                        c.execute(
+                            """INSERT INTO daily_stats(date,code,max_pd,min_pd,alerts)
+                               VALUES(?,?,?,?,0) ON CONFLICT(date,code) DO UPDATE SET
+                               max_pd=MAX(max_pd,excluded.max_pd),
+                               min_pd=MIN(min_pd,excluded.min_pd)""",
+                            (trading_date, r["code"], pd_f, pd_f))
+            if sess == "open":
+                for r in evaluated:
+                    events.extend(self.process_alert_state(c, r, now, shadow))
+            if shadow:
+                for ev in events:
+                    c.execute(
+                        "INSERT INTO shadow_events(at,trading_date,code,event_type,pd,note)"
+                        " VALUES(?,?,?,?,?,?)",
+                        (now.isoformat(), trading_date, ev.get("etf_code"),
+                         ev["event_type"], None, "shadow mode; formal state untouched"))
+            else:
+                for ev in events:
+                    self._enqueue(c, ev)
+            c.execute(
+                """INSERT INTO cycle_stats(trading_date,started_at,finished_at,
+                   session,ok,total,valid,verified,coverage_pct,
+                   verify_coverage_pct,latency_ms,skipped_beats,note)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (trading_date, now.isoformat(), self.clock().isoformat(), sess,
+                 1, len(evaluated), valid, verified, round(coverage, 2),
+                 round(verify_coverage, 2), result["latency_ms"],
+                 self.skipped_beats, "shadow" if shadow else ""))
+            c.execute(
+                "INSERT INTO heartbeats(at,session,total,valid,notified,source,latency_ms)"
+                " VALUES(?,?,?,?,?,?,?)",
+                (now.isoformat(), sess, len(evaluated), valid, len(events),
+                 "TWSE", result["latency_ms"]))
+            c.commit()
+        finally:
+            c.close()
+        result["events"] = events
+        self._write_snapshot(result, evaluated, now, sess,
+                             source_state="degraded" if degraded else "ok",
+                             shadow=shadow)
+        self.last_cycle_finished_at = self.clock()
+        return result
+
+    def _record_failure(self, now, sess, detail, shadow):
+        if shadow:
+            return
+        c = self._db()
+        try:
+            c.execute("INSERT INTO errors(at,kind,detail) VALUES(?,?,?)",
+                      (now.isoformat(), "fetch", detail[:2000]))
+            c.execute(
+                "INSERT INTO cycle_stats(trading_date,started_at,finished_at,"
+                "session,ok,total,valid,verified,coverage_pct,"
+                "verify_coverage_pct,latency_ms,skipped_beats,note)"
+                " VALUES(?,?,?,?,0,0,0,0,0,0,0,?,?)",
+                (now.strftime("%Y-%m-%d"), now.isoformat(), now.isoformat(),
+                 sess, self.skipped_beats, detail[:500]))
+            c.commit()
+        finally:
+            c.close()
+
+    def _maybe_system_alert(self, now, sess, reason, shadow):
+        cfg = self.cfg
+        stale_data = (self.last_fetch_ok_at is not None
+                      and (now - self.last_fetch_ok_at).total_seconds() > 180)
+        trigger = (self.consecutive_failures >= cfg["consecutive_failure_alert"]
+                   or stale_data or "覆蓋率" in reason)
+        if not trigger or shadow:
+            return
+        if (self._last_system_alert_at is not None
+                and (now - self._last_system_alert_at) < timedelta(minutes=30)):
+            return
+        self._system_alert_active = True
+        self._last_system_alert_at = now
+        ev = {"event_id": f"system_error:{now.strftime('%Y%m%d%H%M')}:{uuid.uuid4().hex[:8]}",
+              "event_type": "system_error", "etf_code": None,
+              "trading_date": now.strftime("%Y-%m-%d"), "severity": "urgent",
+              "created_at": now.isoformat(),
+              "expires_at": (now + timedelta(hours=6)).isoformat(),
+              "payload_text": (f"🚨 ETF 監控系統異常\n\n{reason}\n"
+                               f"時段：{sess}\n時間：{now.strftime('%H:%M:%S')}\n"
+                               "監控能力下降，市場告警可能延遲或缺漏。")}
+        c = self._db()
+        try:
+            self._enqueue(c, ev)
+            c.commit()
+        finally:
+            c.close()
+
+    def _system_recovery(self, now, shadow):
+        self._system_alert_active = False
+        if shadow:
+            return
+        ev = {"event_id": f"system_recovery:{now.strftime('%Y%m%d%H%M')}:{uuid.uuid4().hex[:8]}",
+              "event_type": "system_recovery", "etf_code": None,
+              "trading_date": now.strftime("%Y-%m-%d"), "severity": "normal",
+              "created_at": now.isoformat(),
+              "expires_at": (now + timedelta(hours=6)).isoformat(),
+              "payload_text": (f"✅ ETF 監控系統已恢復\n\n"
+                               f"時間：{now.strftime('%H:%M:%S')}\n"
+                               "行情抓取恢復正常。")}
+        c = self._db()
+        try:
+            self._enqueue(c, ev)
+            c.commit()
+        finally:
+            c.close()
+
+    def _write_snapshot(self, result, evaluated, now, sess, source_state,
+                        shadow=False):
+        cfg = self.cfg
+        from collections import Counter
+        counts = Counter(r["status"] for r in evaluated)
+        ok_rows = [r for r in evaluated if r["status"] == "ok"
+                   and r["premium_discount_pct"] is not None]
+        day_max = day_min = None
+        c = self._db()
+        try:
+            row = c.execute(
+                "SELECT code, max_pd FROM daily_stats WHERE date=? "
+                "ORDER BY max_pd DESC LIMIT 1",
+                (now.strftime("%Y-%m-%d"),)).fetchone()
+            if row:
+                day_max = {"code": row[0], "pd": row[1]}
+            row = c.execute(
+                "SELECT code, min_pd FROM daily_stats WHERE date=? "
+                "ORDER BY min_pd ASC LIMIT 1",
+                (now.strftime("%Y-%m-%d"),)).fetchone()
+            if row:
+                day_min = {"code": row[0], "pd": row[1]}
+            pending = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE status='pending'").fetchone()[0]
+        finally:
+            c.close()
+        snap = {
+            **{k: v for k, v in result.items() if k != "events"},
+            "version": VERSION,
+            "commit": os.environ.get("GIT_COMMIT", "unknown"),
+            "source_state": source_state,
+            "live_fetch_enabled": bool(cfg["live_fetch_enabled"]),
+            "status_counts": dict(counts),
+            "premium_breach_count": sum(1 for r in ok_rows
+                                        if r["alert_direction"] == "premium"),
+            "discount_breach_count": sum(1 for r in ok_rows
+                                         if r["alert_direction"] == "discount"),
+            "urgent_count": sum(1 for r in ok_rows
+                                if r["alert_direction"] and is_urgent(
+                                    r["premium_discount_pct"], cfg)),
+            "day_max_premium": day_max,
+            "day_min_discount": day_min,
+            "outbox_pending": pending,
+            "telegram_configured": bool(os.environ.get("TELEGRAM_BOT_TOKEN")
+                                        and os.environ.get("TELEGRAM_CHAT_ID")),
+            "last_fetch_ok_at": self.last_fetch_ok_at.isoformat()
+            if self.last_fetch_ok_at else None,
+            "thresholds": {"premium": cfg["premium_threshold_pct"],
+                           "discount": cfg["discount_threshold_pct"],
+                           "urgent": cfg["urgent_threshold_pct"]},
+            "etfs": [{**r,
+                      "file_price": float(r["file_price"]) if r.get("file_price") is not None else None,
+                      "live_price": float(r["live_price"]) if r.get("live_price") is not None else None,
+                      "market_price": float(r["market_price"]) if r.get("market_price") is not None else None,
+                      "estimated_nav": float(r["estimated_nav"]) if r.get("estimated_nav") is not None else None,
+                      "official_pd": float(r["official_pd"]) if r.get("official_pd") is not None else None,
+                      "file_pd": float(r["file_pd"]) if r.get("file_pd") is not None else None,
+                      "premium_discount_pct": float(r["premium_discount_pct"]) if r.get("premium_discount_pct") is not None else None,
+                      "prev_close": float(r["prev_close"]) if r.get("prev_close") is not None else None}
+                     for r in evaluated],
+            "disclaimer": "僅供參考，非投資建議；不下單。",
+        }
+        self._last_snapshot = snap
+        target = (self.dir / "shadow-latest.json") if shadow else self.latest_path
+        atomic_write_text(target, json.dumps(snap, ensure_ascii=False, default=str))
+        hb = {"at": now.isoformat(), "session": sess,
+              "total": result.get("total", 0), "valid": result.get("valid", 0),
+              "ok": result.get("ok", False), "source_state": source_state,
+              "pid": os.getpid(), "version": VERSION}
+        if not shadow:
+            atomic_write_text(self.heartbeat_path,
+                              json.dumps(hb, ensure_ascii=False))
+
+    # ----- daily summary -----
+    def build_daily_summary(self, trading_date: str) -> str:
+        cfg = self.cfg
+        c = self._db()
+        try:
+            cycles = c.execute(
+                "SELECT COUNT(*) FROM cycle_stats WHERE trading_date=? AND ok=1",
+                (trading_date,)).fetchone()[0]
+            failed = c.execute(
+                "SELECT COUNT(*) FROM cycle_stats WHERE trading_date=? AND ok=0",
+                (trading_date,)).fetchone()[0]
+            expected_cycles = 271  # 09:00:00..13:30:00 every 60s inclusive
+            last = c.execute(
+                "SELECT total, valid, verified, coverage_pct, verify_coverage_pct "
+                "FROM cycle_stats WHERE trading_date=? AND ok=1 "
+                "ORDER BY id DESC LIMIT 1", (trading_date,)).fetchone()
+            events = dict(c.execute(
+                "SELECT event_type, COUNT(*) FROM outbox WHERE trading_date=? "
+                "GROUP BY event_type", (trading_date,)).fetchall())
+            sent = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? AND status='sent'",
+                (trading_date,)).fetchone()[0]
+            undelivered = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? "
+                "AND status IN ('pending','failed')", (trading_date,)).fetchone()[0]
+            expired = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? AND status='expired'",
+                (trading_date,)).fetchone()[0]
+            breach_codes = c.execute(
+                "SELECT COUNT(DISTINCT etf_code) FROM outbox WHERE trading_date=? "
+                "AND event_type IN ('first_breach','direction_reversal')",
+                (trading_date,)).fetchone()[0]
+            urgent_events = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE trading_date=? AND severity='urgent' "
+                "AND event_type IN ('first_breach','urgent_upgrade','expansion','direction_reversal')",
+                (trading_date,)).fetchone()[0]
+            day_max = c.execute(
+                "SELECT code, max_pd FROM daily_stats WHERE date=? "
+                "ORDER BY max_pd DESC LIMIT 1", (trading_date,)).fetchone()
+            day_min = c.execute(
+                "SELECT code, min_pd FROM daily_stats WHERE date=? "
+                "ORDER BY min_pd ASC LIMIT 1", (trading_date,)).fetchone()
+            gaps = c.execute(
+                "SELECT started_at FROM cycle_stats WHERE trading_date=? AND ok=1 "
+                "ORDER BY started_at", (trading_date,)).fetchall()
+        finally:
+            c.close()
+        downtime = 0
+        prev = None
+        for (started,) in gaps:
+            t = datetime.fromisoformat(started)
+            if prev is not None:
+                gap = (t - prev).total_seconds()
+                if gap > 120:
+                    downtime += int(gap - 60)
+            prev = t
+        total = last[0] if last else 0
+        valid = last[1] if last else 0
+        coverage = last[3] if last else 0
+        verify_cov = last[4] if last else 0
+        lines = [
+            f"📋 ETF 折溢價每日摘要（{trading_date}）", "",
+            f"預期監控檔數：{self.expected_universe()}",
+            f"最後一輪有效檔數：{valid}/{total}",
+            f"資料覆蓋率：{coverage:.1f}%；價格驗證覆蓋率：{verify_cov:.1f}%",
+            f"完成輪詢：{cycles} 輪（預期約 {expected_cycles} 輪）；抓取失敗：{failed} 輪",
+            f"有效突破 ETF：{breach_codes} 檔",
+            f"溢價/折價事件：首次 {events.get('first_breach', 0)}、"
+            f"擴大 {events.get('expansion', 0)}、恢復 {events.get('recovery', 0)}、"
+            f"反轉 {events.get('direction_reversal', 0)}",
+            f"urgent 事件：{urgent_events}",
+            f"當日最高有效溢價：{day_max[0]} {day_max[1]:+.2f}%" if day_max else "當日最高有效溢價：無有效資料",
+            f"當日最低有效折價：{day_min[0]} {day_min[1]:+.2f}%" if day_min else "當日最低有效折價：無有效資料",
+            f"Telegram 成功通知：{sent}；未送達：{undelivered}；過期：{expired}",
+            f"監控中斷時間（估計）：{downtime} 秒",
+            f"服務版本：{VERSION}",
+            "",
+            "此為監控提醒，非交易指令。",
+        ]
+        return "\n".join(lines)
+
+    def maybe_daily_summary(self, now: datetime, shadow: bool = False) -> bool:
+        cfg = self.cfg
+        if cfg["trading_day_summary_only"] and not is_trading_day(now.date(), cfg):
+            return False
+        if now.time() < _parse_hm(cfg["daily_summary_time"]):
+            return False
+        today = now.strftime("%Y-%m-%d")
+        text = self.build_daily_summary(today)
+        ev = {"event_id": f"daily_summary:{today}",
+              "event_type": "daily_summary", "etf_code": None,
+              "trading_date": today, "severity": "normal",
+              "created_at": now.isoformat(),
+              "expires_at": (now + timedelta(hours=12)).isoformat(),
+              "payload_text": text}
+        if shadow:
+            return True
+        c = self._db()
+        try:
+            before = c.total_changes
+            self._enqueue(c, ev)  # INSERT OR IGNORE dedups restarts
+            c.commit()
+            return c.total_changes > before
+        finally:
+            c.close()
+
+    # ----- maintenance -----
+    def prune(self, now: datetime | None = None) -> None:
+        now = now or self.clock()
+        cutoff = (now - timedelta(days=int(self.cfg["retention_days"]))).isoformat()
+        c = self._db()
+        try:
+            c.execute("DELETE FROM ticks WHERE fetched_at < ?", (cutoff,))
+            c.execute("DELETE FROM heartbeats WHERE at < ?", (cutoff,))
+            c.execute("DELETE FROM cycle_stats WHERE started_at < ?", (cutoff,))
+            c.execute("DELETE FROM errors WHERE id NOT IN "
+                      "(SELECT id FROM errors ORDER BY id DESC LIMIT 1000)")
+            c.commit()
+        finally:
+            c.close()
+
+    def health(self) -> dict:
+        now = self.clock()
+        sess = session_state(now, self.cfg)
+        c = self._db()
+        try:
+            db_ok = c.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+            pending = c.execute(
+                "SELECT COUNT(*) FROM outbox WHERE status='pending'").fetchone()[0]
+            oldest = c.execute(
+                "SELECT MIN(created_at) FROM outbox WHERE status='pending'").fetchone()[0]
+        except Exception:  # noqa: BLE001
+            db_ok, pending, oldest = False, -1, None
+        finally:
+            c.close()
+        disk = shutil.disk_usage(self.dir)
+        fetch_age = ((now - self.last_fetch_ok_at).total_seconds()
+                     if self.last_fetch_ok_at else None)
+        snap = self._last_snapshot
+        in_session = sess == "open"
+        ready = db_ok and (
+            not in_session
+            or not self.cfg["live_fetch_enabled"]
+            or (fetch_age is not None and fetch_age <= 180
+                and self.consecutive_failures < 2))
+        return {
+            "ok": bool(ready),
+            "live": True,
+            "ready": bool(ready),
+            "version": VERSION,
+            "commit": os.environ.get("GIT_COMMIT", "unknown"),
+            "session": sess,
+            "live_fetch_enabled": bool(self.cfg["live_fetch_enabled"]),
+            "process_heartbeat_age_seconds": (now - self.process_heartbeat_at).total_seconds(),
+            "last_fetch_ok_at": self.last_fetch_ok_at.isoformat() if self.last_fetch_ok_at else None,
+            "fetch_age_seconds": fetch_age,
+            "last_cycle_started_at": self.last_cycle_started_at.isoformat() if self.last_cycle_started_at else None,
+            "last_cycle_finished_at": self.last_cycle_finished_at.isoformat() if self.last_cycle_finished_at else None,
+            "consecutive_failures": self.consecutive_failures,
+            "expected_etfs": snap.get("expected"),
+            "valid_etfs": snap.get("valid"),
+            "coverage_pct": snap.get("coverage_pct"),
+            "verify_coverage_pct": snap.get("verify_coverage_pct"),
+            "source_state": snap.get("source_state"),
+            "db_ok": db_ok,
+            "disk_free_bytes": disk.free,
+            "outbox_pending": pending,
+            "outbox_oldest_pending_at": oldest,
+            "telegram_configured": bool(os.environ.get("TELEGRAM_BOT_TOKEN")
+                                        and os.environ.get("TELEGRAM_CHAT_ID")),
+            "requests": self.http.limiter.stats(),
+            "skipped_beats": self.skipped_beats,
+        }
 
 
-def _heartbeat(now, sess, total, valid, notified, source, latency, ok=True):
-    hb = {"at": now.isoformat(), "session": sess, "total": total, "valid": valid,
-          "notified": notified, "source": source, "latency_ms": latency, "ok": ok,
-          "pid": os.getpid()}
-    HEARTBEAT_PATH.write_text(json.dumps(hb, ensure_ascii=False), encoding="utf-8")
+# ---------- telegram transport + outbox sender ----------
+def telegram_send_once(text: str) -> tuple[bool, str | None, str | None, float | None]:
+    """One Telegram send attempt. Returns (ok, message_id, error, retry_after)."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        return False, None, "telegram credentials not configured", None
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    body = json.dumps({"chat_id": chat, "text": text,
+                       "disable_web_page_preview": True}).encode()
+    req = urllib.request.Request(url, data=body,
+                                 headers={"Content-Type": "application/json"},
+                                 method="POST")
     try:
-        c = db()
-        c.execute("INSERT INTO heartbeats(at,session,total,valid,notified,source,latency_ms) VALUES(?,?,?,?,?,?,?)",
-                  (hb["at"], sess, total, valid, notified, source, latency))
-        c.commit(); c.close()
-    except Exception:
-        pass
+        with urllib.request.urlopen(req, timeout=20,
+                                    context=ssl.create_default_context()) as r:
+            data = json.loads(r.read().decode())
+        if data.get("ok"):
+            return True, str(data["result"]["message_id"]), None, None
+        return False, None, str(data.get("description", "telegram error")), None
+    except urllib.error.HTTPError as e:
+        retry_after = None
+        try:
+            data = json.loads(e.read().decode())
+            retry_after = (data.get("parameters") or {}).get("retry_after")
+            desc = data.get("description", str(e))
+        except Exception:  # noqa: BLE001
+            desc = str(e)
+        return False, None, f"HTTP {e.code}: {desc}", retry_after
+    except Exception as exc:  # noqa: BLE001
+        return False, None, str(exc), None
+
+
+class OutboxSender(threading.Thread):
+    """Delivers outbox events without ever blocking the monitor loop.
+
+    Telegram cannot guarantee exactly-once delivery; unique event IDs,
+    persisted state and expiry checks minimise loss and duplication.
+    """
+
+    def __init__(self, monitor: Monitor, send_fn=None):
+        super().__init__(daemon=True, name="outbox-sender")
+        self.monitor = monitor
+        self.cfg = monitor.cfg
+        self.send_fn = send_fn or telegram_send_once
+        self.stop_event = threading.Event()
+        self._last_send_at = 0.0
+
+    def stop(self):
+        self.stop_event.set()
+
+    def run(self):
+        while not self.stop_event.is_set():
+            try:
+                did = self.pump_once()
+            except Exception:  # noqa: BLE001
+                log.exception("outbox sender error")
+                did = False
+            self.stop_event.wait(0.5 if did else 2.0)
+
+    def pump_once(self, now: datetime | None = None) -> bool:
+        now = now or self.monitor.clock()
+        c = self.monitor._db()
+        try:
+            rows = c.execute(
+                "SELECT * FROM outbox WHERE status='pending' "
+                "AND (next_retry_at IS NULL OR next_retry_at<=?) "
+                "ORDER BY CASE severity WHEN 'urgent' THEN 0 ELSE 1 END, created_at "
+                "LIMIT 50", (now.isoformat(),)).fetchall()
+        finally:
+            c.close()
+        if not rows:
+            return False
+        # Expire stale market events instead of sending meaningless alerts.
+        live_rows = []
+        c = self.monitor._db()
+        try:
+            for r in rows:
+                if r["expires_at"] and now.isoformat() > r["expires_at"]:
+                    c.execute("UPDATE outbox SET status='expired' WHERE event_id=?",
+                              (r["event_id"],))
+                else:
+                    live_rows.append(r)
+            c.commit()
+        finally:
+            c.close()
+        if not live_rows:
+            return True
+        # Merge bursts of market alerts into one message (urgent first).
+        market = [r for r in live_rows if r["event_type"] in (
+            "first_breach", "urgent_upgrade", "expansion", "direction_reversal")]
+        if len(market) > int(self.cfg["telegram_merge_threshold"]):
+            batch = market
+            header = f"📊 ETF 折溢價警報（合併 {len(batch)} 檔，緊急優先）\n\n"
+            text = header + "\n\n---\n\n".join(r["payload_text"] for r in batch)
+            if len(text) > 3900:
+                text = text[:3900] + "\n…（其餘請看儀表板）"
+        else:
+            batch = [live_rows[0]]
+            text = batch[0]["payload_text"]
+        # Respect Telegram group rate limits.
+        wait = self.cfg["telegram_min_send_interval_seconds"] - (
+            time.monotonic() - self._last_send_at)
+        if wait > 0:
+            time.sleep(wait)
+        c = self.monitor._db()
+        try:
+            for r in batch:
+                c.execute("UPDATE outbox SET status='sending', attempts=attempts+1 "
+                          "WHERE event_id=?", (r["event_id"],))
+            c.commit()
+        finally:
+            c.close()
+        ok, message_id, error, retry_after = self.send_fn(text)
+        self._last_send_at = time.monotonic()
+        c = self.monitor._db()
+        try:
+            for r in batch:
+                if ok:
+                    c.execute(
+                        "UPDATE outbox SET status='sent', sent_at=?, "
+                        "telegram_message_id=?, last_error=NULL WHERE event_id=?",
+                        (now.isoformat(), message_id, r["event_id"]))
+                else:
+                    attempts = int(r["attempts"] or 0) + 1
+                    if attempts >= int(self.cfg["outbox_max_attempts"]):
+                        c.execute(
+                            "UPDATE outbox SET status='failed', last_error=? "
+                            "WHERE event_id=?", (error, r["event_id"]))
+                    else:
+                        delay = retry_after if retry_after else min(
+                            300, 5 * (2 ** (attempts - 1)))
+                        c.execute(
+                            "UPDATE outbox SET status='pending', last_error=?, "
+                            "next_retry_at=? WHERE event_id=?",
+                            (error, (now + timedelta(seconds=delay)).isoformat(),
+                             r["event_id"]))
+            c.commit()
+        finally:
+            c.close()
+        return True
 
 
 # ---------- dashboard ----------
 DASH_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ETF 折溢價監控</title>
+<title>ETF 折溢價監控 v2.1</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,"Noto Sans TC",sans-serif}
 header{padding:14px 16px;border-bottom:1px solid #222;position:sticky;top:0;background:#0b0f14}
 h1{font-size:18px;margin:0}.sub{color:#8b98a5;font-size:12px;margin-top:4px}
 .cards{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}
-.card{flex:1;min-width:110px;background:#161b22;border:1px solid #222;border-radius:10px;padding:10px}
-.card b{font-size:20px;display:block}.card span{color:#8b98a5;font-size:12px}
-.controls{padding:0 16px 12px;display:flex;gap:8px}
-input{flex:1;background:#161b22;border:1px solid #333;color:#e6edf3;border-radius:8px;padding:9px}
+.card{flex:1;min-width:105px;background:#161b22;border:1px solid #222;border-radius:10px;padding:10px}
+.card b{font-size:19px;display:block}.card span{color:#8b98a5;font-size:12px}
+.controls{padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap}
+input,select{flex:1;min-width:140px;background:#161b22;border:1px solid #333;color:#e6edf3;border-radius:8px;padding:9px}
+button{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:9px 14px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:9px 8px;border-bottom:1px solid #1c2128;text-align:right;white-space:nowrap}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 .prem{color:#ff7b72;font-weight:700}.disc{color:#58a6ff;font-weight:700}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#161b22;border:1px solid #333}
-.stale{color:#f0883e}.ok{color:#3fb950}
+.warn{color:#f0883e}.ok{color:#3fb950}.bad{color:#ff7b72}
 a{color:#58a6ff}.wrap{padding:0 8px 40px;overflow-x:auto}
 canvas{width:100%;height:180px;background:#161b22;border-radius:10px}
 section{padding:0 16px 16px}
 </style></head><body>
-<header><h1>台股 ETF 折溢價監控</h1><div class="sub" id="meta">載入中…</div></header>
-<div class="cards">
-<div class="card"><b id="c-total">–</b><span>檔數</span></div>
-<div class="card"><b id="c-valid">–</b><span>有效 / 過期</span></div>
-<div class="card"><b id="c-prem">–</b><span>溢價 ≥3%</span></div>
-<div class="card"><b id="c-disc">–</b><span>折價 ≤-3%</span></div>
-<div class="card"><b id="c-hb">–</b><span>心跳 / 延遲</span></div>
-</div>
-<div class="controls"><input id="q" placeholder="搜尋代號或名稱，例如 0050 / 台灣50"><button onclick="load()" style="background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:9px 14px">更新</button></div>
-<section><canvas id="chart"></canvas><div class="sub">點一列看該檔當日折溢價走勢（每 20 秒一筆，保留 30 天）</div></section>
-<div class="wrap"><table><thead><tr><th>代號</th><th>名稱</th><th>市價</th><th>預估淨值</th><th>折溢價</th><th>狀態</th><th>資料時間</th></tr></thead><tbody id="rows"></tbody></table></div>
-<section><a href="/api/export.csv">匯出最新快照 CSV</a> · <a href="/health">健康檢查</a> · <a href="/api/alerts">通知紀錄</a> · <a href="/api/errors">錯誤紀錄</a><div class="sub">資料來源：TWSE mis.twse.com.tw all_etf.txt（官方）。折溢價=(市價/預估淨值-1)×100%，並與官方 g 欄交叉驗證（誤差&gt;0.05pp 不告警）。突破 ±3% 者會再以 TWSE 即時報價對照市價，盤前尚未成交者不告警。過期資料不告警、不冒充即時。僅供參考，不下單。</div></section>
+<header><h1>台股 ETF 折溢價監控 v2.1</h1><div class="sub" id="meta">載入中…</div></header>
+<div class="cards" id="cards"></div>
+<div class="controls">
+<input id="q" placeholder="搜尋代號或名稱，例如 0050 / 台灣50">
+<select id="sort"><option value="abs">依 |折溢價| 排序</option>
+<option value="code">依代號排序</option><option value="pd">依折溢價排序</option></select>
+<button id="prev">上一頁</button><button id="next">下一頁</button>
+<button id="refresh">更新</button></div>
+<section><canvas id="chart"></canvas><div class="sub">點一列看該檔當日有效折溢價走勢（stale/anomaly/missing 不繪入）</div></section>
+<div class="wrap"><table><thead><tr><th>代號</th><th>名稱</th><th>成交價</th><th>預估淨值</th><th>折溢價</th><th>狀態</th><th>驗證</th><th>資料時間</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section><div class="sub" id="blind"></div>
+<div class="sub">折溢價=(成交價/預估淨值-1)×100%。突破 ±3% 須經當日成交價驗證才告警；
+未成交/未驗證/過期/異常一律不告警，並在此顯示為監控盲區。僅供參考，不下單。</div></section>
 <script>
-let data=null, sel=null;
+const PAGE=100; let data=null, page=0;
+function esc(s){const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML;}
+function token(){return sessionStorage.getItem('dash_token')||'';}
+async function api(path){
+  let r=await fetch(path,{headers:token()?{'Authorization':'Bearer '+token()}:{}});
+  if(r.status===401){
+    const t=prompt('請輸入儀表板 Token（DASHBOARD_TOKEN）');
+    if(t){sessionStorage.setItem('dash_token',t);
+      r=await fetch(path,{headers:{'Authorization':'Bearer '+t}});}
+  }
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function card(v,label,cls){return `<div class="card"><b class="${cls||''}">${esc(v)}</b><span>${esc(label)}</span></div>`;}
 async function load(){
-  const r=await fetch('/api/latest'); data=await r.json();
+  try{ data=await api('/api/latest'); }catch(e){
+    document.getElementById('meta').textContent='載入失敗：'+e.message; return; }
+  const age=data.last_fetch_ok_at?Math.max(0,Math.round((Date.now()-new Date(data.last_fetch_ok_at))/1000)):null;
   document.getElementById('meta').textContent=
-    `更新：${data.fetched_at||''} · 時段：${data.session||''} · 來源：${data.source||'TWSE'} · 延遲 ${data.latency_ms??''}ms`;
-  document.getElementById('c-total').textContent=data.total??'–';
-  document.getElementById('c-valid').textContent=`${data.valid??'–'} / ${(data.total??0)-(data.valid??0)}`;
-  const etfs=data.etfs||[];
-  document.getElementById('c-prem').textContent=etfs.filter(e=>e.premium_discount_pct>=3).length;
-  document.getElementById('c-disc').textContent=etfs.filter(e=>e.premium_discount_pct<=-3).length;
-  document.getElementById('c-hb').textContent=data.ok?'正常':'異常';
+    `時段：${data.session||''} · 來源狀態：${data.source_state||''} · 最後成功抓取：${data.last_fetch_ok_at||'無'}（${age??'未知'} 秒前） · 版本 ${data.version||''}`+
+    (data.live_fetch_enabled?'':' · ⚠️ 正式行情抓取未啟用（待資料來源授權）');
+  const c=data.status_counts||{};
+  document.getElementById('cards').innerHTML=
+    card(`${data.valid??0}/${data.expected??data.total??0}`,'有效 / 預期檔數')+
+    card((data.coverage_pct??'–')+'%','資料覆蓋率',(data.coverage_pct<98)?'warn':'ok')+
+    card((data.verify_coverage_pct??'–')+'%','價格驗證覆蓋率',(data.verify_coverage_pct<90)?'warn':'')+
+    card(data.premium_breach_count??0,'溢價突破','bad')+
+    card(data.discount_breach_count??0,'折價突破')+
+    card(data.urgent_count??0,'urgent','bad')+
+    card(data.day_max_premium?data.day_max_premium.code+' '+data.day_max_premium.pd.toFixed(2)+'%':'–','當日最高溢價')+
+    card(data.day_min_discount?data.day_min_discount.code+' '+data.day_min_discount.pd.toFixed(2)+'%':'–','當日最低折價')+
+    card(data.outbox_pending??0,'待發通知',(data.outbox_pending>0)?'warn':'ok')+
+    card(data.telegram_configured?'已設定':'未設定','Telegram',data.telegram_configured?'ok':'warn');
+  document.getElementById('blind').textContent=
+    `監控盲區：未成交 ${c.no_trade||0} · 未驗證 ${c.unverified||0} · 缺失 ${c.missing||0} · 異常 ${c.anomaly||0} · 過期 ${c.stale||0} · 延遲 ${c.delayed||0}`+
+    (data.plan?` · 輪替驗證掃描週期約 ${data.plan.rotation_scan_minutes} 分鐘`:'');
+  render();
+}
+function render(){
   const q=(document.getElementById('q').value||'').trim();
-  const list=etfs.filter(e=>!q||e.code.includes(q)||(e.name||'').includes(q))
-    .sort((a,b)=>Math.abs(b.premium_discount_pct||0)-Math.abs(a.premium_discount_pct||0)).slice(0,200);
-  document.getElementById('rows').innerHTML=list.map(e=>{
-    const pd=e.premium_discount_pct; const cls=pd>=0?'prem':'disc';
-    return `<tr onclick="chart('${e.code}')"><td>${e.code}</td><td style="white-space:normal;min-width:140px">${e.name||''}</td><td>${e.market_price??''}</td><td>${e.estimated_nav??''}</td><td class="${cls}">${pd==null?'N/A':pd.toFixed(2)+'%'}</td><td><span class="badge ${e.status==='ok'?'ok':'stale'}">${e.status}</span></td><td>${(e.data_time_iso||'').slice(11,19)}</td></tr>`}).join('');
+  const sort=document.getElementById('sort').value;
+  let list=(data.etfs||[]).filter(e=>!q||e.code.includes(q)||(e.name||'').includes(q));
+  if(sort==='code') list.sort((a,b)=>a.code.localeCompare(b.code));
+  else if(sort==='pd') list.sort((a,b)=>(b.premium_discount_pct??-999)-(a.premium_discount_pct??-999));
+  else list.sort((a,b)=>Math.abs(b.premium_discount_pct||0)-Math.abs(a.premium_discount_pct||0));
+  const pages=Math.max(1,Math.ceil(list.length/PAGE));
+  page=Math.min(page,pages-1);
+  const slice=list.slice(page*PAGE,(page+1)*PAGE);
+  document.getElementById('rows').innerHTML=slice.map(e=>{
+    const pd=e.premium_discount_pct; const cls=(pd??0)>=0?'prem':'disc';
+    const stCls=e.status==='ok'?'ok':(e.status==='delayed'||e.status==='unverified')?'warn':'bad';
+    return `<tr data-code="${esc(e.code)}"><td>${esc(e.code)}</td><td style="white-space:normal;min-width:130px">${esc(e.name)}</td><td>${e.market_price??''}</td><td>${e.estimated_nav??''}</td><td class="${cls}">${pd==null?'N/A':pd.toFixed(2)+'%'}</td><td><span class="badge ${stCls}">${esc(e.status)}</span></td><td>${e.verified?'已驗證':'未驗證'}</td><td>${esc((e.data_time_iso||'').slice(11,19))}</td></tr>`}).join('')
+    +`<tr><td colspan="8" style="text-align:center;color:#8b98a5">第 ${page+1}/${pages} 頁 · 共 ${list.length} 檔</td></tr>`;
+  document.querySelectorAll('#rows tr[data-code]').forEach(tr=>{
+    tr.addEventListener('click',()=>chart(tr.dataset.code));});
 }
 async function chart(code){
-  const r=await fetch('/api/history?code='+code); const h=await r.json();
+  const h=await api('/api/history?code='+encodeURIComponent(code));
   const cv=document.getElementById('chart'), ctx=cv.getContext('2d');
   cv.width=cv.clientWidth*2; cv.height=360;
-  ctx.clearRect(0,0,cv.width,cv.height); ctx.strokeStyle='#58a6ff'; ctx.lineWidth=2; ctx.beginPath();
-  const pts=h.points||[]; if(!pts.length){ctx.fillStyle='#8b98a5';ctx.font='28px sans-serif';ctx.fillText(code+' 當日尚無歷史',20,60);return;}
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const pts=h.points||[];
+  ctx.fillStyle='#8b98a5'; ctx.font='26px sans-serif';
+  if(!pts.length){ctx.fillText(code+' 當日尚無有效歷史',20,60);return;}
   const vs=pts.map(p=>p.pd), mn=Math.min(...vs,0), mx=Math.max(...vs,0), rg=(mx-mn)||1;
-  pts.forEach((p,i)=>{const x=20+i/(pts.length-1||1)*(cv.width-40), y=20+(1-(p.pd-mn)/rg)*300; i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-  ctx.stroke(); ctx.fillStyle='#8b98a5'; ctx.font='24px sans-serif';
-  ctx.fillText(`${code} 折溢價走勢 最高 ${mx.toFixed(2)}% / 最低 ${mn.toFixed(2)}%（${pts.length} 筆）`,20,40);
+  ctx.strokeStyle='#58a6ff'; ctx.lineWidth=2; ctx.beginPath();
+  pts.forEach((p,i)=>{const x=20+i/(pts.length-1||1)*(cv.width-40),
+    y=20+(1-(p.pd-mn)/rg)*300; i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+  ctx.fillText(`${code} 有效折溢價 最高 ${mx.toFixed(2)}% / 最低 ${mn.toFixed(2)}%（${pts.length} 筆）`,20,40);
 }
-load(); setInterval(load,20000);
+document.getElementById('refresh').addEventListener('click',load);
+document.getElementById('prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});
+document.getElementById('next').addEventListener('click',()=>{page+=1;render();});
+document.getElementById('q').addEventListener('input',()=>{page=0;render();});
+document.getElementById('sort').addEventListener('change',render);
+load(); setInterval(load,60000);
 </script></body></html>"""
 
 
+def csv_safe(value) -> str:
+    s = "" if value is None else str(value)
+    if s[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + s
+    return s
+
+
 class Handler(BaseHTTPRequestHandler):
+    monitor: Monitor | None = None
+    cfg: dict = DEFAULT_CONFIG
+    _rate: dict[str, deque] = {}
+    _rate_lock = threading.Lock()
+
     def log_message(self, *a):
         pass
 
-    def _send(self, code, body, ctype="application/json"):
+    def _send(self, code, body, ctype="application/json", extra=None):
         b = body.encode() if isinstance(body, str) else body
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(b)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(b)
 
     def _json(self, obj, code=200):
-        self._send(code, json.dumps(obj, ensure_ascii=False), "application/json")
+        self._send(code, json.dumps(obj, ensure_ascii=False, default=str))
+
+    def _rate_limited(self) -> bool:
+        ip = self.client_address[0]
+        now_m = time.monotonic()
+        with Handler._rate_lock:
+            q = Handler._rate.setdefault(ip, deque())
+            while q and now_m - q[0] >= 60:
+                q.popleft()
+            if len(q) >= 120:
+                return True
+            q.append(now_m)
+            return False
+
+    def _authorized(self) -> bool:
+        token = os.environ.get("DASHBOARD_TOKEN")
+        if not token:
+            # No token configured: localhost only, never public.
+            return self.client_address[0] in ("127.0.0.1", "::1")
+        header = self.headers.get("Authorization", "")
+        if not header.startswith("Bearer "):
+            return False
+        return hmac.compare_digest(header[7:], token)
 
     def do_GET(self):
+        if self._rate_limited():
+            self._json({"error": "rate limited"}, 429)
+            return
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
+        mon = Handler.monitor
         try:
-            if u.path in ("/", "/index.html"):
+            if u.path in ("/health/live",):
+                self._json({"ok": True, "version": VERSION})
+            elif u.path in ("/health/ready",):
+                h = mon.health()
+                # Minimal public health info only.
+                self._json({"ok": h["ready"], "session": h["session"],
+                            "fetch_age_seconds": h["fetch_age_seconds"],
+                            "version": VERSION},
+                           200 if h["ready"] else 503)
+            elif u.path in ("/", "/index.html"):
                 self._send(200, DASH_HTML, "text/html; charset=utf-8")
+            elif not self._authorized():
+                self._json({"error": "unauthorized"}, 401)
             elif u.path == "/health":
-                hb = json.loads(HEARTBEAT_PATH.read_text()) if HEARTBEAT_PATH.exists() else {}
-                age = None
-                if hb.get("at"):
-                    age = (now_taipei() - datetime.fromisoformat(hb["at"])).total_seconds()
-                ok = bool(hb.get("ok")) and (age is None or age < 600)
-                self._json({"ok": ok, "heartbeat": hb, "heartbeat_age_seconds": age})
+                h = mon.health()
+                self._json(h, 200 if h["ok"] else 503)
             elif u.path == "/api/latest":
-                self._send(200, LATEST_PATH.read_text() if LATEST_PATH.exists() else "{}", "application/json")
+                snap = mon._last_snapshot
+                if not snap and mon.latest_path.exists():
+                    snap = json.loads(mon.latest_path.read_text())
+                limit = q.get("limit", [None])[0]
+                if limit is not None:
+                    offset = int(q.get("offset", ["0"])[0])
+                    snap = {**snap, "etfs": snap.get("etfs", [])[offset:offset + int(limit)]}
+                self._json(snap)
             elif u.path == "/api/history":
                 code = (q.get("code") or [""])[0]
-                c = db()
-                rows = c.execute(
-                    "SELECT pd, fetched_at FROM ticks WHERE code=? AND date(fetched_at)=date('now','+8 hours') ORDER BY fetched_at",
-                    (code,)).fetchall()
-                c.close()
-                self._json({"code": code, "points": [{"pd": r[0], "at": r[1]} for r in rows if r[0] is not None]})
+                c = mon._db()
+                try:
+                    rows = c.execute(
+                        "SELECT pd, fetched_at FROM ticks WHERE code=? "
+                        "AND trading_date=? AND status='ok' ORDER BY fetched_at",
+                        (code, now_taipei().strftime("%Y-%m-%d"))).fetchall()
+                finally:
+                    c.close()
+                self._json({"code": code, "points": [
+                    {"pd": r[0], "at": r[1]} for r in rows if r[0] is not None]})
             elif u.path == "/api/alerts":
-                c = db()
-                rows = c.execute("SELECT code,name,direction,rate,notified_at,kind FROM alerts ORDER BY id DESC LIMIT 100").fetchall()
-                c.close()
-                self._json([{"code": r[0], "name": r[1], "direction": r[2], "rate": r[3], "at": r[4], "kind": r[5]} for r in rows])
+                c = mon._db()
+                try:
+                    rows = c.execute(
+                        "SELECT event_id,event_type,etf_code,severity,created_at,"
+                        "status,sent_at,telegram_message_id FROM outbox "
+                        "ORDER BY created_at DESC LIMIT 100").fetchall()
+                finally:
+                    c.close()
+                self._json([dict(r) for r in rows])
             elif u.path == "/api/errors":
-                c = db()
-                rows = c.execute("SELECT at,kind,detail FROM errors ORDER BY id DESC LIMIT 100").fetchall()
-                c.close()
-                self._json([{"at": r[0], "kind": r[1], "detail": r[2]} for r in rows])
+                c = mon._db()
+                try:
+                    rows = c.execute(
+                        "SELECT at,kind FROM errors ORDER BY id DESC LIMIT 100"
+                    ).fetchall()
+                finally:
+                    c.close()
+                # Error detail stays server-side; visitors get kinds only.
+                self._json([{"at": r[0], "kind": r[1]} for r in rows])
             elif u.path == "/api/export.csv":
-                snap = json.loads(LATEST_PATH.read_text()) if LATEST_PATH.exists() else {"etfs": []}
+                snap = mon._last_snapshot
                 buf = io.StringIO()
                 w = csv.writer(buf)
-                w.writerow(["code", "name", "price", "nav", "premium_discount_pct", "status", "data_time", "source"])
+                w.writerow(["code", "name", "price", "nav",
+                            "premium_discount_pct", "status", "verified",
+                            "data_time", "source"])
                 for e in snap.get("etfs", []):
-                    w.writerow([e.get("code"), e.get("name"), e.get("market_price"), e.get("estimated_nav"),
-                                e.get("premium_discount_pct"), e.get("status"), e.get("data_time_iso"), e.get("source")])
+                    w.writerow([csv_safe(e.get("code")), csv_safe(e.get("name")),
+                                e.get("market_price"), e.get("estimated_nav"),
+                                e.get("premium_discount_pct"), e.get("status"),
+                                e.get("verified"), e.get("data_time_iso"),
+                                csv_safe(e.get("source"))])
                 self._send(200, buf.getvalue(), "text/csv; charset=utf-8")
             else:
                 self._json({"error": "not found"}, 404)
-        except Exception as exc:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             log.exception("http error")
-            self._json({"error": str(exc)}, 500)
+            self._json({"error": "internal error"}, 500)
 
     def do_POST(self):
         u = urllib.parse.urlparse(self.path)
         if u.path == "/api/test-notify":
-            token = os.environ.get("DASHBOARD_TOKEN")
-            q = urllib.parse.parse_qs(u.query)
-            if token and q.get("token", [""])[0] != token:
+            if not Handler.cfg.get("test_notify_enabled"):
+                self._json({"error": "test notify disabled"}, 403)
+                return
+            if not self._authorized():
                 self._json({"error": "unauthorized"}, 401)
                 return
-            ok = telegram_send("🧪 ETF 折溢價監控測試通知\n系統運作正常。\n時間：" + now_taipei().isoformat())
-            self._json({"sent": ok})
+            ok, message_id, error, _ = telegram_send_once(
+                "🧪 ETF 折溢價監控測試通知\n系統運作正常。\n時間："
+                + now_taipei().isoformat())
+            self._json({"sent": ok, "message_id": message_id,
+                        "error": None if ok else "send failed"})
         else:
             self._json({"error": "not found"}, 404)
 
 
-def serve(cfg: dict, host: str, port: int):
-    def loop():
-        while True:
-            sess = session_state()
+# ---------- fixed-beat scheduler ----------
+def next_beat(start_mono: float, period: float, now_mono: float) -> tuple[float, int]:
+    """Next fixed beat time and how many beats were skipped.
+
+    Beats are anchored to `start_mono`; a slow cycle skips beats instead
+    of drifting or overlapping.
+    """
+    elapsed = now_mono - start_mono
+    k = int(elapsed // period) + 1
+    skipped = max(0, k - 1 - int(elapsed // period)) if elapsed >= period else 0
+    # skipped = beats that fully passed while the cycle was running
+    skipped = max(0, int(elapsed // period))
+    return start_mono + k * period, skipped
+
+
+class InstanceLock:
+    """Single-instance lock for every entry point that mutates state."""
+
+    def __init__(self, directory: Path):
+        self.path = Path(directory) / "server.lock"
+        self._fh = None
+
+    def acquire(self) -> bool:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._fh = open(self.path, "w")
+        try:
+            fcntl.flock(self._fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return True
+        except BlockingIOError:
+            self._fh.close()
+            self._fh = None
+            return False
+
+    def release(self):
+        if self._fh:
             try:
-                if sess in ("open", "pre_market"):
-                    run_cycle(cfg)
-                    time.sleep(cfg["poll_seconds"])
-                elif sess == "before_watch":
-                    # wake at 08:50
-                    now = now_taipei()
-                    target = now.replace(hour=8, minute=50, second=0, microsecond=0)
-                    time.sleep(max(10, min(300, (target - now).total_seconds())))
+                fcntl.flock(self._fh, fcntl.LOCK_UN)
+                self._fh.close()
+            except Exception:  # noqa: BLE001
+                pass
+            self._fh = None
+
+
+def serve(cfg: dict, host: str, port: int, monitor: Monitor | None = None):
+    mon = monitor or Monitor(cfg, data_dir())
+    sender = OutboxSender(mon)
+    sender.start()
+    stop = threading.Event()
+
+    def _signal(signum, frame):  # noqa: ARG001
+        log.info("signal %s received; shutting down", signum)
+        stop.set()
+
+    signal.signal(signal.SIGTERM, _signal)
+    signal.signal(signal.SIGINT, _signal)
+
+    def loop():
+        period = float(cfg["poll_seconds"])
+        anchor = time.monotonic()
+        beat = 0
+        last_prune_day = None
+        while not stop.is_set():
+            beat_start = anchor + beat * period
+            wait = beat_start - time.monotonic()
+            if wait > 0:
+                stop.wait(min(wait, float(cfg["heartbeat_seconds"])))
+                mon.process_heartbeat_at = mon.clock()
+                if time.monotonic() < beat_start:
+                    continue
+            try:
+                now = mon.clock()
+                sess = session_state(now, cfg)
+                if sess in ("pre_market", "open"):
+                    mon.run_cycle(now)
+                elif sess == "after_market":
+                    # One final close snapshot, then summary at 13:40.
+                    if mon._final_snapshot_date != now.strftime("%Y-%m-%d"):
+                        mon.run_cycle(now)
+                        mon._final_snapshot_date = now.strftime("%Y-%m-%d")
+                    mon.maybe_daily_summary(now)
                 else:
-                    run_cycle(cfg, notify=False)
-                    time.sleep(300)
+                    mon.process_heartbeat_at = now
+                if last_prune_day != now.date():
+                    mon.prune(now)
+                    last_prune_day = now.date()
             except Exception as exc:  # noqa: BLE001 - loop must never die
                 log.exception("cycle failed: %s", exc)
-                log_error("cycle", str(exc))
-                time.sleep(30)
-    threading.Thread(target=loop, daemon=True).start()
+            # Advance to the next fixed beat; count skipped beats.
+            now_mono = time.monotonic()
+            elapsed_beats = int((now_mono - anchor) // period)
+            if elapsed_beats > beat:
+                mon.skipped_beats += elapsed_beats - beat
+                log.warning("cycle overran; skipped %d beat(s)",
+                            elapsed_beats - beat)
+            beat = elapsed_beats + 1
+
+    thread = threading.Thread(target=loop, daemon=True, name="monitor-loop")
+    thread.start()
+    Handler.monitor = mon
+    Handler.cfg = cfg
     srv = ThreadingHTTPServer((host, port), Handler)
-    log.info("dashboard on http://%s:%d", host, port)
-    srv.serve_forever()
+    srv.timeout = 1.0
+    log.info("dashboard on http://%s:%d (version %s)", host, port, VERSION)
+    try:
+        while not stop.is_set():
+            srv.handle_request()
+    finally:
+        sender.stop()
+        srv.server_close()
+    return 0
 
 
+# ---------- selftest (offline) ----------
 def selftest() -> bool:
-    assert abs(premium(103, 100) - 3.0) < 1e-9
-    assert abs(premium(97, 100) + 3.0) < 1e-9
-    assert premium(100, 0) is None and premium(None, 100) is None
-    now = datetime(2026, 7, 10, 10, 0, tzinfo=TZ)
     cfg = dict(DEFAULT_CONFIG)
-    row = {"code": "0050", "name": "x", "market_price": 103.5, "estimated_nav": 100.0,
-           "official_pd": 3.5, "prev_nav": 100, "data_date": "20260710", "data_time": "10:00:00"}
+    cfg["live_fetch_enabled"] = True
+    assert premium_pct(103, 100) == Decimal("3.00")
+    assert premium_pct(97, 100) == Decimal("-3.00")
+    assert direction_of(Decimal("3.0"), cfg) == "premium"
+    assert direction_of(Decimal("-3.0"), cfg) == "discount"
+    assert is_urgent(Decimal("5.0"), cfg) and is_urgent(Decimal("-5.0"), cfg)
+    assert premium_pct(100, 0) is None and premium_pct(None, 100) is None
+    assert dec("NaN") is None and dec("Infinity") is None
+    now = datetime(2026, 12, 11, 10, 0, tzinfo=TZ)  # Friday
+    row = {"code": "00675L", "name": "x", "file_price": dec("208.6"),
+           "estimated_nav": dec("191.58"), "official_pd": dec("8.88"),
+           "prev_nav": None, "data_date": "20261211", "data_time": "09:59:50"}
     out = evaluate(row, cfg, now)
-    assert out["status"] == "ok" and out["alert_direction"] == "premium", out
-    bad = dict(row, official_pd=1.0)
-    assert evaluate(bad, cfg, now)["status"] == "anomaly"
-    stale = dict(row, data_time="09:00:00")
-    assert evaluate(stale, cfg, now)["status"] == "stale"
-    assert session_state(datetime(2026, 12, 12, 10, 0, tzinfo=TZ)) == "closed_day"  # Sat
-    # live price re-check: no trade yet -> no_trade, never alerts
-    cand = evaluate(row, cfg, now)
-    assert cand["alert_direction"] == "premium"
-    assert recheck_with_live(cand, {"price": None, "prev_close": 100.0}, cfg)["status"] == "no_trade"
-    assert recheck_with_live(cand, {"price": None, "prev_close": 100.0}, cfg)["alert_direction"] is None
-    # live price differs -> premium recomputed, direction follows live price
-    fixed = recheck_with_live(cand, {"price": 101.0, "prev_close": 100.0}, cfg)
-    assert fixed["market_price"] == 101.0 and abs(fixed["premium_discount_pct"] - 1.0) < 1e-9
-    assert fixed["alert_direction"] is None and fixed["price_source"] == "live_quote", fixed
-    # live price confirms the breach -> still alerts
-    kept = recheck_with_live(cand, {"price": 103.5, "prev_close": 100.0}, cfg)
-    assert kept["alert_direction"] == "premium" and kept["price_source"] == "live_quote"
-    # quote endpoint totally down before the open -> fail-closed, no alert
-    pre = datetime(2026, 7, 10, 8, 55, tzinfo=TZ)
-    pre_row = dict(row, data_time="08:49:00")
-    pre_cand = evaluate(pre_row, cfg, pre)
-    assert pre_cand["alert_direction"] == "premium", pre_cand
-    suppressed = apply_live_prices([pre_cand], cfg, pre, fetcher=lambda codes: {})
-    assert suppressed[0]["status"] == "unverified" and suppressed[0]["alert_direction"] is None, suppressed
-    # same outage after 09:15 -> file price (live by then) still alerts
-    late = datetime(2026, 7, 10, 10, 0, tzinfo=TZ)
-    kept_late = apply_live_prices([cand], cfg, late, fetcher=lambda codes: {})
-    assert kept_late[0]["alert_direction"] == "premium", kept_late
+    assert out["status"] == "ok" and out["alert_direction"] is None, out
+    # 00675L pre-open fake premium: no trade yet -> no_trade, never alerts
+    checked = apply_verification([dict(out)], {"00675L": {
+        "price": None, "price_kind": None, "prev_close": dec("208.6"),
+        "trade_date": "20261211", "trade_time": "09:59:00"}}, cfg, now)
+    assert checked[0]["status"] == "no_trade"
+    assert checked[0]["alert_direction"] is None
+    # live price confirms real premium is small
+    checked = apply_verification([dict(out)], {"00675L": {
+        "price": dec("192.29"), "price_kind": "latest",
+        "prev_close": dec("208.6"), "trade_date": "20261211",
+        "trade_time": "09:59:55"}}, cfg, now)
+    assert checked[0]["verified"] and checked[0]["alert_direction"] is None
+    # partial failure: missing code -> unverified (no 09:15 fail-open)
+    late = datetime(2026, 12, 11, 11, 0, tzinfo=TZ)
+    out2 = evaluate({**row, "data_time": "10:59:50"}, cfg, late)
+    checked = apply_verification([dict(out2)], {}, cfg, late)
+    assert checked[0]["status"] == "unverified"
+    # official g missing -> unverified, not silent pass
+    out3 = evaluate({**row, "official_pd": None}, cfg, now)
+    assert out3["status"] == "unverified"
+    # future timestamp -> anomaly
+    out4 = evaluate({**row, "data_time": "10:05:00"}, cfg, now)
+    assert out4["status"] == "anomaly"
+    # 2026-12-25 holiday, weekend closed
+    assert not is_trading_day(date(2026, 12, 25), cfg)
+    assert session_state(datetime(2026, 12, 12, 10, 0, tzinfo=TZ), cfg) == "closed_day"
+    # fixed-beat math: no drift, skips counted
+    nxt, skipped = next_beat(1000.0, 60.0, 1000.0 + 130.0)
+    assert nxt == 1000.0 + 180.0 and skipped == 2, (nxt, skipped)
     print("selftest OK")
     return True
 
 
-def main():
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--shadow", action="store_true",
+                    help="shadow mode: compute events, never touch formal state")
     ap.add_argument("--serve", action="store_true")
-    ap.add_argument("--test-notify", action="store_true")
     ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--backup", action="store_true")
+    ap.add_argument("--integrity-check", action="store_true")
+    ap.add_argument("--version", action="store_true")
+    ap.add_argument("--host", default=None)
     ap.add_argument("--port", type=int, default=0)
-    ap.add_argument("--no-notify", action="store_true")
-    args = ap.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+    ap.add_argument("--no-notify", action="store_true",
+                    help="compat: run as shadow (formal state untouched)")
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
     cfg = load_config()
+    if args.version:
+        print(VERSION)
+        return 0
     if args.selftest:
         return 0 if selftest() else 1
-    if args.test_notify:
-        print("sent:", telegram_send("🧪 ETF 折溢價監控測試通知\n時間：" + now_taipei().isoformat()))
-        return 0
-    # single-instance lock (only for long-running serve)
-    lock_f = None
-    if args.serve or not args.once:
-        lock_f = open(DATA_DIR / "server.lock", "w")
-        try:
-            fcntl.flock(lock_f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            print("another monitor instance is already running; exiting")
-            return 2
-    if args.once:
-        r = run_cycle(cfg, notify=not args.no_notify)
-        print(f"OK fetched_at={r.get('fetched_at')} session={r.get('session')} "
-              f"total={r.get('total')} valid={r.get('valid')} notified={len(r.get('notified') or [])} "
-              f"errors={r.get('errors')}")
-        return 0 if r.get("ok") else 1
-    serve(cfg, args.host, args.port or cfg["port"])
+    directory = data_dir()
+    if args.integrity_check:
+        result = integrity_check(directory / "monitor.db")
+        print(result)
+        return 0 if result == "ok" else 1
+    # Every mutating entry point takes the same single-instance lock.
+    lock = InstanceLock(directory)
+    if not lock.acquire():
+        print("another monitor instance is already running; exiting")
+        return 2
+    try:
+        if args.backup:
+            dest = backup_db(directory / "monitor.db",
+                             directory / "backups")
+            print(f"backup written: {dest}")
+            return 0
+        mon = Monitor(cfg, directory)
+        if args.once:
+            shadow = args.shadow or args.no_notify
+            r = mon.run_cycle(shadow=shadow)
+            print(f"OK fetched_at={r.get('fetched_at')} session={r.get('session')} "
+                  f"total={r.get('total')} valid={r.get('valid')} "
+                  f"verified={r.get('verified')} events={len(r.get('events') or [])} "
+                  f"errors={r.get('errors')}")
+            return 0 if r.get("ok") else 1
+        return serve(cfg, args.host or cfg["host"],
+                     args.port or cfg["port"], monitor=mon)
+    finally:
+        lock.release()
 
 
 if __name__ == "__main__":
